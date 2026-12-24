@@ -1,5 +1,10 @@
 # Novidades
 
+## 1.36.1 · 24 de dezembro de 2026
+
+- **O limite do Codex no painel ficou certo.** Ele podia ficar horas parado, porque o CRAUDE não percebia as chamadas do próprio Claude ao Codex. Agora atualiza uns 2 minutos depois de cada uso.
+- Conversas que já estavam abertas também passam a usar o Codex para procurar no código.
+
 ## 1.36.0 · 24 de dezembro de 2026
 
 - **O Codex agora também procura no código.** Quem assina o ChatGPT quase nunca gasta o limite do Codex, e ele se perde toda semana. Agora, quando o Claude precisa procurar em muitos arquivos, passa a busca para o Codex: mesma qualidade e mesmo tempo nos nossos testes, sem gastar o limite do Claude. Um aviso conta isso antes, e o botão **Tirar** desliga.
