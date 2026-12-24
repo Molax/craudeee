@@ -8,6 +8,7 @@ let vendoUltimas = false
 let arrumando = false
 let busca = null
 let eu = {}
+let rascunho = {}
 let gosto = {}
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')
@@ -58,7 +59,7 @@ function veredito(c, r, geral) {
 
 const MAIS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>'
 
-const PECAS = [['ritmo', 'Ritmo do gasto'], ['gasto', 'Gasto por minuto'], ...(COMPLETA ? [['todas', 'Todas as contas juntas']] : []),['contas', 'Limite de cada conta'], ['emails', 'E-mail das contas'], ['agentes', 'Ajudantes de cada conversa'], ['aviso', 'Aviso de que Ultracode e Máximo gastam mais']]
+const PECAS = [['ritmo', 'Ritmo do gasto'], ['gasto', 'Gasto por minuto'], ...(COMPLETA ? [['todas', 'Todas as contas juntas']] : []),['contas', 'Limite de cada conta'], ['emails', 'E-mail da conta'], ['agentes', 'Ajudantes de cada conversa'], ['aviso', 'Aviso de que Ultracode e Máximo gastam mais']]
 const some = p => (gosto.some || []).includes(p)
 const icone = (k, diz, d, liga, txt = '') => `<button class="lapis" data-${k} data-k="${k}" title="${diz}${liga ? ' (ligado)' : ''}" aria-label="${diz}"${liga == null ? '' : ` aria-pressed="${liga}"`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>${txt}</button>`
 const vez = (a, b) => {
@@ -115,12 +116,11 @@ function outro(o, agora) {
   const g = eu[o.id]
   if (!g || g.fora || some('contas')) return ''
   const parado = g.velha && o.parado(g)
-  const cheia5 = gosto.compacto && g.cinco && g.cinco.pct >= 100
+  const c5 = g.cinco && g.pct < 100 ? g.cinco.pct : 0
   const zera = g.zera ? `zera ${quando(g.zera, agora)}` : ''
-  const diz = parado ? parado[0] : g.pct >= 100 && g.zera ? `cheia, volta ${quando(g.zera, agora)}` : cheia5 ? `5 horas cheias, volta ${quando(g.cinco.zera, agora)}` : g.mins === 300 && zera ? `5 horas, ${zera}` : zera
+  const diz = parado ? parado[0] : g.pct >= 100 && g.zera ? `cheia, volta ${quando(g.zera, agora)}` : c5 >= 100 ? `5 horas cheias, volta ${quando(g.cinco.zera, agora)}` : c5 >= 75 ? `5 horas: ${por(c5)}` : g.mins === 300 && zera ? `5 horas, ${zera}` : zera
   const [abre, fecha] = parado ? [`button data-assina="${o.id}" data-k="o${o.id}"`, 'button'] : ['div', 'div']
-  return junto(`<${abre} class="conta" title="${esc(parado ? parado[1] : o.dica(g, agora))}">${placa(o, o.id)}<span class="meio">${diz ? `<span class="diz${g.pct >= 100 || cheia5 ? ' grave' : ''}">${diz}</span>` : ''}${g.velha ? '' : `<i class="regua" style="--p:${Math.min(100, g.pct)}%;--v:0%"></i>`}</span>${g.velha ? '' : `<b class="num ${nivel(g.pct, 90, 100)}">${por(g.pct)}</b>`}<i class="mais vaga"></i>${g.cinco && !gosto.compacto ? barra5(g.cinco, agora) : ''}</${fecha}>`,
-    gosto.compacto ? '' : `<div class="quem"><span>${o.sub(g)}</span>${tirar(o, arrumando ? o.id : 'f' + o.id)}</div>`)
+  return `<${abre} class="conta" title="${esc(parado ? parado[1] : o.dica(g, agora))}">${placa(o, o.id)}<span class="meio">${diz ? `<span class="diz ${g.pct >= 100 ? 'grave' : c5 >= 75 ? nivel(c5, 75, 90) : ''}">${diz}</span>` : ''}${g.velha ? '' : `<i class="regua" style="--p:${Math.min(100, g.pct)}%;--v:0%"></i>`}</span>${g.velha ? '' : `<b class="num ${nivel(g.pct, 90, 100)}">${por(g.pct)}</b>`}<i class="mais vaga"></i></${fecha}>`
 }
 function linha(o, so, agora) {
   if (so && some('contas')) return ''
@@ -140,9 +140,10 @@ function linha(o, so, agora) {
   return `<button class="conta${o.id === eu.primeira ? ' antes' : ''}" title="${esc(dica)}" data-${semEntrar(o) && !so ? `entra="${esc(o.id)}"` : 'nova'} data-conta="${esc(o.id)}" data-k="c${esc(o.id)}"${mais || semEntrar(o) ? '' : ' disabled'}>${miolo}</button>`
 }
 const email = o => (eu.emails || {})[o.id] || o.email || ''
-const quem = o => (gosto.compacto || some('emails') || !email(o) ? '' : `<div class="quem"><span title="${esc(email(o))}">${esc(email(o))}</span><button data-troca="${esc(o.id)}" data-k="t${esc(o.id)}" title="Entrar com outro e-mail nesta conta" aria-label="Trocar o e-mail de ${esc(o.nome)}">Trocar</button></div>`)
+const doEmail = o => (email(o) ? `<span title="${esc(email(o))}">${esc(email(o))}</span><button data-troca="${esc(o.id)}" data-k="t${esc(o.id)}" title="Entrar com outro e-mail nesta conta" aria-label="Trocar o e-mail de ${esc(o.nome)}">Trocar</button>` : '')
+const quem = (o, so) => (!so || gosto.compacto || some('emails') || !email(o) ? '' : `<div class="quem">${doEmail(o)}</div>`)
 const junto = (linha, quem) => (quem ? `<div class="dupla">${linha}${quem}</div>` : linha)
-const contas = (l, agora) => `<section class="contas${l.some(o => o.nome.length > 6) ? ' nomes' : ''}" data-k="contas">${l.map(o => junto(linha(o, l.length < 2, agora), quem(o))).join('')}${OUTROS.map(o => outro(o, agora)).join('')}${maisUma()}</section>`
+const contas = (l, agora) => `<section class="contas${l.some(o => o.nome.length > 6) ? ' nomes' : ''}" data-k="contas">${l.map(o => junto(linha(o, l.length < 2, agora), quem(o, l.length < 2))).join('')}${OUTROS.map(o => outro(o, agora)).join('')}${maisUma()}</section>`
 
 const daoConta = l => l.filter(o => o.limite && !parada(o) && !o.semLimite)
 function total(contas, agora) {
@@ -153,7 +154,7 @@ function total(contas, agora) {
   const ph = l.reduce((t, o) => t + ((o.previsao && o.previsao.agora.ph) || 0), 0)
   const r = ritmo(contas, agora)
   const acaba = r >= 1.1 && ph ? agora + (((100 - pct) * l.length) / ph) * 3600 : 0
-  const diz = !(pct >= 100) && !acaba ? `sobram ${100 - Math.round(pct)}%` : pct >= 100 ? `todas cheias, volta ${quando(Math.min(...l.map(o => o.limite.zera || Infinity)), agora)}` : `acaba ${quando(acaba, agora)}<em> nesse ritmo</em>`
+  const diz = !(pct >= 100) && !acaba ? '' : pct >= 100 ? `todas cheias, volta ${quando(Math.min(...l.map(o => o.limite.zera || Infinity)), agora)}` : `acaba ${quando(acaba, agora)}<em> nesse ritmo</em>`
   const cls = pct >= 100 ? 'grave' : acaba ? 'alerta' : ''
   const dica = `Cada cor é uma conta. Sobram ${100 - Math.round(pct)}%. ${acaba ? 'Nesse ritmo tudo acaba antes de zerar.' : 'Nesse ritmo dura até zerar.'}`
   return `<div class="todas" title="${esc(dica)}"><b>Todas</b><span class="meio"><i class="soma">${l.map(o => `<i style="--k:${o.cor};width:${usou(o) / l.length}%"><b>${esc(o.nome)}</b></i>`).join('')}</i>${diz ? `<span class="diz ${cls}">${diz}</span>` : ''}</span><b class="num ${cls}">${Math.round(pct)}%</b></div>`
@@ -279,12 +280,12 @@ function arruma({ l, fora }) {
   const so = l.length < 2, aqui = naLateral()
   const fixa = (o, botao) => `<div class="fixa">${placa({ ...o, cor: o.cor || o.tom })}${botao}</div>`
   const voltar = o => fixa(o, `<button data-volta="${esc(o.id)}" data-k="f${esc(o.id)}" aria-label="Voltar com ${esc(o.nome)} para o painel">Voltar</button>`)
-  const contas = l.map(o => so ? fixa(o, '') : `<div class="pega" role="group" tabindex="0" data-conta="${esc(o.id)}" data-k="o${esc(o.id)}" aria-label="${esc(o.nome)}, use as setas para mudar a ordem" title="Arraste, ou use as setas do teclado"><i class="alca" aria-hidden="true"></i>${placa(o)}${tirar(o, 'f' + o.id)}</div>`)
+  const contas = l.map(o => so ? fixa(o, '') : `<div class="pega" role="group" tabindex="0" data-conta="${esc(o.id)}" data-k="o${esc(o.id)}" aria-label="${esc(o.nome)}, use as setas para mudar a ordem" title="Arraste, ou use as setas do teclado"><i class="alca" aria-hidden="true"></i>${placa(o)}${doEmail(o)}${tirar(o, 'f' + o.id)}</div>`)
   const saidas = [...fora, ...OUTROS.filter(o => eu[o.id] && eu[o.id].fora)].map(voltar)
   const partes = [
-    (!so || aqui.length > 0) && [so ? 'Contas' : 'Ordem das contas', `<div class="ordem">${contas.join('')}${aqui.map(o => fixa(o, tirar(o, 'f' + o.id))).join('')}</div>`, !so && gosto.ordem ? '<button class="pronto" data-automatica data-k="auto" title="Volta a ordem de antes' + (COMPLETA ? ': primeiro a que zera antes' : '') + '">Automática</button>' : ''],
+    (!so || aqui.length > 0) && [so ? 'Contas' : 'Ordem das contas', `<div class="ordem">${contas.join('')}${aqui.map(o => fixa(o, `<span>${o.sub(eu[o.id])}</span>${tirar(o, 'f' + o.id)}`)).join('')}</div>`, !so && gosto.ordem ? '<button class="pronto" data-automatica data-k="auto" title="Volta a ordem de antes' + (COMPLETA ? ': primeiro a que zera antes' : '') + '">Automática</button>' : ''],
     saidas.length && ['Fora do painel', `<div class="ordem">${saidas.join('')}</div>`, ''],
-    ['O que mostrar aqui', `<div>${PECAS.filter(p => p[0] === 'todas' ? !so : !['agentes', 'emails'].includes(p[0]) || !gosto.compacto).map(([id, nome]) => `<button class="peca" role="switch" aria-checked="${!some(id)}" data-peca="${id}" data-k="p${id}"><span>${(so && { contas: 'Limite da semana', emails: 'E-mail da conta' }[id]) || nome}</span><i></i></button>`).join('')}</div>`, ''],
+    ['O que mostrar aqui', `<div>${PECAS.filter(p => p[0] === 'todas' ? !so : p[0] === 'emails' ? so && !gosto.compacto : p[0] !== 'agentes' || !gosto.compacto).map(([id, nome]) => `<button class="peca" role="switch" aria-checked="${!some(id)}" data-peca="${id}" data-k="p${id}"><span>${(so && { contas: 'Limite da semana' }[id]) || nome}</span><i></i></button>`).join('')}</div>`, ''],
   ].filter(Boolean)
   const app = eu.podeFora ? '<button class="soma1" data-abrefora data-k="abrefora" title="Abre o CRAUDE numa janela própria, sem o VS Code, e cria o atalho"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M7 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9M9.5 2.5h4v4M13.5 2.5 7.8 8.2"/></svg><span>Abrir fora do VS Code</span></button>' : ''
   return `<section class="abertas arruma"><div class="cartoes" data-k="lista">${partes.map(([titulo, corpo, mais], i) => `<h2><span>${titulo}</span>${mais}${i ? '' : '<button class="pronto" data-edita data-k="edita">Pronto</button>'}</h2>${corpo}`).join('')}${app}</div></section>`
@@ -307,13 +308,17 @@ function tela(m) {
   const e = m.estado
   const falha = m.erro || (e && e.erro)
   const cedo = NOVA + (eu.pasta ? `<h2>${botaoPasta()}</h2>` : '')
+  const folha = eu.conectores && typeof telaConectores === 'function' && telaConectores()
+  if (folha && (falha || !e || !e.contas)) return folha
   if (falha) return `${cedo}<div class="placar grave"><b>O medidor parou</b><span>Ele tenta de novo sozinho.</span><span class="fraco">${esc(falha)}</span></div>`
   if (!e || !e.contas) return `${cedo}<div class="fraco">Medindo. A primeira vez leva uns 10 segundos.</div>${'<div class="osso"></div>'.repeat(4)}`
   const agora = Date.now() / 1000
   const c = e.contas[e.mapa[eu.cfg]]
+  if (folha && !c) return folha
   if (!c) return `${cedo}<div class="fraco">Clique em Nova conversa para começar. O CRAUDE usa o Claude Code instalado neste computador, com o seu login.</div>`
   const todas = Object.values(e.contas)
   const geral = juntas(c, todas)
+  if (folha) return chama(geral) + folha
   const varias = geral.l.length > 1
   raiz.style.setProperty('--n', Math.max(eu.gemini && !eu.gemini.fora ? 6 : 5, ...geral.l.map(o => o.nome.length)))
   const r = ritmo(COMPLETA ? geral.l : [e.contas[eu.nova] || c], agora)
@@ -324,25 +329,26 @@ function tela(m) {
     .flatMap(([cfg, id]) => [{ cwd: eu.cwd }, ...(eu.pasta ? [eu.pasta] : [])].flatMap(p => (e.recentes[cfg + '|' + p.cwd] || []).map(x => ({ ...x, conta: e.contas[id], pasta: p.nome || x.pasta }))))
     .filter(x => !abertas.has(x.sid))
     .sort((x, y) => y.t - x.t)
+  const conecta = typeof telaConectores === 'function' ? CONECTORES : ''
   const passo = r == null ? '' : `Ritmo ${r.toFixed(1).replace('.', ',')}x: abaixo de 1x o limite dura até zerar, acima acaba antes.`
   const troca = m.trocando ? `<div class="troca" role="status"><b>Versão nova</b><span>Atualizando…</span></div>` : m.nova ? `<button class="troca" data-atualiza data-k="troca" title="Troca para a versão ${esc(m.nova)} sem recarregar a janela. Nenhuma conversa para"><b>Versão nova pronta</b><span>Atualizar agora</span></button>` : ''
   return `${varias || !some('contas') ? '' : NOVA}${troca}${agora - e.t > 20 ? `<div class="fraco">Números de ${agora - e.t < 60 ? Math.round(agora - e.t) + ' s' : dur(agora - e.t)} atrás. Atualizando.</div>` : ''}
-<section class="topo">${chama(geral)}${mudou()}${semLogin(geral.l)}<div class="fala ${cls}" title="${esc(`${frase}${frase && passo ? '. ' : ''}${passo}`)}"><b>${titulo}</b><span class="lado">${some('gasto') ? '' : vazao(geral)}</span><span class="frase">${gosto.compacto && !some('contas') ? '' : esc(frase)}</span></div>${varias && !some('todas') ? total(geral.l, agora) : ''}
+<section class="topo">${chama(geral)}${mudou()}${semLogin(geral.l)}<div class="fala ${cls}" title="${esc(`${frase}${frase && passo ? '. ' : ''}${passo}`)}"><b>${titulo}</b><span class="lado">${some('gasto') ? '' : vazao(geral)}</span><span class="frase">${some('contas') ? esc(frase) : ''}</span></div>${varias && !some('todas') ? total(geral.l, agora) : ''}
 ${contas(geral.l, agora)}${avisoSaiu(geral)}</section>
-${arrumando ? arruma(geral) : lista(geral, recentes, agora)}
-${recentes.length ? `<div class="ultimas">${vendoUltimas ? `<div class="lista" role="menu">${recentes.slice(0, 5).map(x => item(x, agora)).join('')}</div>` : ''}<button class="rodape" data-ultimas data-k="ultimas" aria-haspopup="menu" aria-expanded="${vendoUltimas}">Últimas conversas<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 9.5 3.5-3.5 3.5 3.5"/></svg></button></div>` : ''}`
+${PUXA}${arrumando ? arruma(geral) : lista(geral, recentes, agora)}
+${recentes.length || conecta ? `<div class="ultimas">${vendoUltimas ? `<div class="lista" role="menu">${recentes.slice(0, 5).map(x => item(x, agora)).join('')}</div>` : ''}${recentes.length ? `<button class="rodape" data-ultimas data-k="ultimas" aria-haspopup="menu" aria-expanded="${vendoUltimas}">Últimas conversas<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 9.5 3.5-3.5 3.5 3.5"/></svg></button>` : ''}${conecta}</div>` : ''}`
 }
 
 let rolado = {}
 let anotado, anotando
 const chave = e => (innerWidth < 760 || e.matches('.arv') ? '' : 'L') + e.dataset.k
-const rolam = () => raiz.querySelectorAll('.contas, .cartoes, .grupo, .velhas, .rola > .arv')
+const rolam = () => raiz.querySelectorAll('.contas, .cartoes, .grupo, .velhas, .rolo, .rola > .arv')
 function olhaRolado() {
   for (const e of rolam()) e.scrollTop || e.scrollLeft ? (rolado[chave(e)] = [e.scrollTop, e.scrollLeft]) : delete rolado[chave(e)]
 }
 function anota() {
   olhaRolado()
-  const lugar = { busca, ultimas: vendoUltimas, arruma: arrumando, rolado }
+  const lugar = { busca, ultimas: vendoUltimas, arruma: arrumando, rolado, ...(eu.conectores && eu.conectores.novo ? { conector: rascunho } : {}) }
   if (JSON.stringify(lugar) === anotado) return
   anotado = JSON.stringify(lugar)
   vs.setState(lugar)
@@ -359,6 +365,7 @@ function desenha() {
   anotaLogo()
   const h = tela(ultimo)
   for (const q of ['compacto', 'daltonico']) document.body.classList.toggle(q, gosto[q] === true)
+  raiz.style.setProperty('--alto', gosto.alto ? gosto.alto + 'vh' : '')
   document.body.classList.toggle('solto', !!eu.solto || (APP && name === 'solto'))
   if (h === posto) return
   raiz.innerHTML = posto = h
@@ -373,7 +380,7 @@ raiz.addEventListener('scroll', anotaLogo, true)
 addEventListener('message', ev => {
   const chegou = ev.data.eu && !(ultimo && ultimo.eu)
   ultimo = ev.data
-  if (chegou) ({ busca = null, ultimas: vendoUltimas = false, arruma: arrumando = false, rolado = {} } = ultimo.lugar || {})
+  if (chegou) ({ busca = null, ultimas: vendoUltimas = false, arruma: arrumando = false, rolado = {}, conector: rascunho = {} } = ultimo.lugar || {})
   desenha()
 })
 const doTopo = () => rolam().forEach(e => e.matches('.arv') || (e.scrollTop = e.scrollLeft = 0))
@@ -390,6 +397,7 @@ addEventListener('keydown', ev => {
   if ((ev.ctrlKey || ev.metaKey) && ev.key === 'f' && raiz.querySelector('[data-k="busca"]')) ev.preventDefault(), procura(true)
 })
 raiz.addEventListener('input', ev => {
+  if ((ev.target.dataset || {}).campo) return
   busca = ev.target.value
   if (!ev.isComposing) desenha()
 })
@@ -418,6 +426,27 @@ function tira(id, sim) {
   if (sim) clearTimeout(calando), (saiu = id), (calando = setTimeout(() => ((saiu = null), desenha()), 10000))
   guarda({ [onde]: sim ? [...l, id] : l })
 }
+const PUXA = '<div class="puxa" role="separator" aria-orientation="horizontal" tabindex="0" data-k="puxa" aria-label="Espaço das contas. Use as setas para mudar" title="Arraste para dividir o espaço. Dois cliques: automático"></div>'
+const doAlto = () => { const e = raiz.querySelector('.contas'); return e ? (e.getBoundingClientRect().height / innerHeight) * 100 / (Number(getComputedStyle(raiz).zoom) || 1) : 40 }
+const cabe = v => {
+  const e = raiz.querySelector('.contas')
+  return Math.round(Math.max(5, Math.min(85, (e.scrollHeight / innerHeight) * 100, v)) * 10) / 10
+}
+raiz.addEventListener('pointerdown', ev => {
+  const e = ev.target.closest('.puxa')
+  if (!e) return
+  const y = ev.clientY, de = doAlto(), z = Number(getComputedStyle(raiz).zoom) || 1
+  let v
+  e.setPointerCapture(ev.pointerId)
+  e.classList.add('indo')
+  e.onpointermove = m => raiz.style.setProperty('--alto', (v = cabe(de + ((m.clientY - y) / innerHeight) * 100 / z)) + 'vh')
+  e.onpointerup = e.onpointercancel = () => {
+    e.onpointermove = e.onpointerup = e.onpointercancel = null
+    e.classList.remove('indo')
+    if (v !== undefined) guarda({ alto: v })
+  }
+})
+raiz.addEventListener('dblclick', ev => ev.target.closest('.puxa') && guarda({ alto: undefined }))
 const naTela = () => [...raiz.querySelectorAll('.pega')].map(e => e.dataset.conta)
 raiz.addEventListener('pointerdown', ev => {
   const e = ev.target.closest('.pega')
@@ -441,6 +470,7 @@ raiz.addEventListener('keydown', ev => {
   const e = t.closest('.pega')
   const n = { ArrowUp: -1, ArrowDown: 1 }[ev.key]
   if (ev.key === 'Enter' && t.matches('.busca')) return ev.preventDefault(), (raiz.querySelector('.cartoes [data-ir]') || t).click()
+  if (n && t.matches('.puxa')) return ev.preventDefault(), guarda({ alto: cabe(doAlto() + 4 * n) })
   if (!n || t.closest('.arv')) return
   if (!e) {
     const l = [...raiz.querySelectorAll('.cartao, .item')].filter(x => t.compareDocumentPosition(x) & (n > 0 ? 4 : 2))

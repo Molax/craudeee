@@ -1,5 +1,12 @@
 # Novidades
 
+## 1.38.1 · 24 de dezembro de 2026
+
+- **Conectores por botão.** Ligue o Claude ao Notion, ao Sentry, ao HubSpot e a outros serviços sem digitar comando: adicionar, entrar pelo navegador e desligar, no botão **Conectores** do painel.
+- **Kit ServiceNow.** Instala o plugin oficial e a ferramenta da ServiceNow e abre o login da sua instância, passo a passo.
+- **Divida o painel do seu jeito.** Arraste a alça entre as contas e as conversas: cada parte rola sozinha. Dois cliques voltam ao automático.
+- **Contas em uma linha cada.** O painel ocupa bem menos altura. O e-mail e os botões Trocar e Tirar ficam no lápis.
+
 ## 1.37.1 · 24 de dezembro de 2026
 
 - **As abas não têm mais emojis.** O ícone da aba mostra o que a conversa está fazendo: um anel gira enquanto o Claude trabalha, um triângulo amarelo diz que ele espera você, uma bolinha verde diz que terminou.
