@@ -58,8 +58,9 @@ function veredito(c, r, geral) {
 }
 
 const MAIS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>'
+const PONTOS = '<i class="mais"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h.01M8 8h.01M12.5 8h.01"/></svg></i>'
 
-const PECAS = [['ritmo', 'Ritmo do gasto'], ['gasto', 'Gasto por minuto'], ...(COMPLETA ? [['todas', 'Todas as contas juntas']] : []),['contas', 'Limite de cada conta'], ['emails', 'E-mail da conta'], ['agentes', 'Ajudantes de cada conversa'], ['aviso', 'Aviso de que Ultracode e Máximo gastam mais']]
+const PECAS = [['ritmo', 'Ritmo do gasto'], ['gasto', 'Gasto por minuto'], ...(COMPLETA ? [['todas', 'Todas as contas juntas']] : []),['contas', 'Limite de cada conta'], ['emails', 'E-mail das contas'], ['agentes', 'Ajudantes de cada conversa'], ['aviso', 'Aviso de que Ultracode e Máximo gastam mais']]
 const some = p => (gosto.some || []).includes(p)
 const icone = (k, diz, d, liga, txt = '') => `<button class="lapis" data-${k} data-k="${k}" title="${diz}${liga ? ' (ligado)' : ''}" aria-label="${diz}"${liga == null ? '' : ` aria-pressed="${liga}"`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>${txt}</button>`
 const vez = (a, b) => {
@@ -77,15 +78,18 @@ const OUTROS = [
   {
     id: 'gemini', nome: 'Gemini', cor: '#4a6484', sai: 'Sai do painel, e as próximas conversas não usam mais o Gemini', sub: () => 'Áudio, vídeo e imagem',
     parado: g => (g.porque === 'fora' ? ['entre no Antigravity', 'Clique para entrar com sua conta do Google, pelo navegador'] : g.porque === 'quebrado' ? ['o Antigravity não abre', 'Está instalado, mas não roda neste computador. Clique para instalar de novo'] : ['atualize o Antigravity', 'Clique para atualizar']),
-    dica: g => `Antigravity, do Google: usou ${por(g.pct)} da semana. O Claude passa para ele áudio, vídeo e criação de imagem.`,
+    dica: g => `Antigravity, do Google: usou ${por(g.pct)} da semana. ${pausada('gemini') ? 'A ajuda está pausada.' : `O Claude passa para ele áudio, vídeo e criação de imagem, até ${trava('gemini')}% de uso.`}`,
   },
   {
     id: 'codex', nome: 'Codex', cor: 'color-mix(in srgb, var(--texto) 30%, #33363a)', sai: 'Sai do painel, e as próximas conversas não usam mais o Codex', sub: g => (g.plano && g.plano !== 'free' && !g.win && !g.porque ? 'Código e imagem' : PLANO(g.plano)),
     parado: g => (g.porque === 'fora' ? ['entre no Codex', 'Clique para entrar com sua conta do ChatGPT, pelo navegador'] : g.porque === 'quebrado' ? ['o Codex não abre', 'Está instalado, mas não roda neste computador. Clique para instalar de novo'] : ['atualize o Codex', 'Clique para atualizar']),
-    dica: (g, agora) => `Codex, da OpenAI${g.plano ? `, ${PLANO(g.plano)}` : ''}: usou ${por(g.pct)} ${g.mins === 10080 ? 'da semana' : g.mins === 300 ? 'do limite de 5 horas' : g.mins ? `do limite de ${Math.round(g.mins / 1440)} dias` : 'do limite'}.${g.cinco ? ` Limite de 5 horas: ${por(g.cinco.pct)}, zera ${hora(g.cinco.zera)}.` : ''}${agora - g.lido > 540 ? ` Lido há ${dur(agora - g.lido)}.` : ''}${g.plano && g.plano !== 'free' && !g.win ? ' Conversas novas passam para ele imagens (até 90% de uso), as buscas no código e a conferência de código de login, pagamento e dados (até 70%).' : ''}`,
+    dica: (g, agora) => `Codex, da OpenAI${g.plano ? `, ${PLANO(g.plano)}` : ''}: usou ${por(g.pct)} ${g.mins === 10080 ? 'da semana' : g.mins === 300 ? 'do limite de 5 horas' : g.mins ? `do limite de ${Math.round(g.mins / 1440)} dias` : 'do limite'}.${g.cinco ? ` Limite de 5 horas: ${por(g.cinco.pct)}, zera ${hora(g.cinco.zera)}.` : ''}${agora - g.lido > 540 ? ` Lido há ${dur(agora - g.lido)}.` : ''}${g.plano && g.plano !== 'free' && !g.win ? pausada('codex') ? ' A ajuda está pausada.' : ` O Claude passa para ele imagens (até ${trava('codex')}% de uso), as buscas no código e a conferência de código de login, pagamento e dados (até ${Math.min(70, trava('codex'))}%).` : ''}`,
   },
 ]
 const [GEMINI, CODEX] = OUTROS
+const pausada = id => (gosto.pausa || []).includes(id)
+const trava = id => (gosto.trava || {})[id] || 90
+const ajuda = (id, g) => !g.velha && (id === 'gemini' || !!(g.plano && g.plano !== 'free' && !g.win))
 const naLateral = () => OUTROS.filter(o => eu[o.id] && !eu[o.id].fora)
 const tirar = (o, k) => `<button data-tira="${esc(o.id)}" data-k="${esc(k)}" title="${o.sai || 'Sai do painel e das conversas novas. Continua com login, e nada é apagado'}. Para voltar, abra o lápis do painel" aria-label="Tirar ${esc(o.nome)} do painel">Tirar</button>`
 
@@ -118,9 +122,9 @@ function outro(o, agora) {
   const parado = g.velha && o.parado(g)
   const c5 = g.cinco && g.pct < 100 ? g.cinco.pct : 0
   const zera = g.zera ? `zera ${quando(g.zera, agora)}` : ''
-  const diz = parado ? parado[0] : g.pct >= 100 && g.zera ? `cheia, volta ${quando(g.zera, agora)}` : c5 >= 100 ? `5 horas cheias, volta ${quando(g.cinco.zera, agora)}` : c5 >= 75 ? `5 horas: ${por(c5)}` : g.mins === 300 && zera ? `5 horas, ${zera}` : zera
-  const [abre, fecha] = parado ? [`button data-assina="${o.id}" data-k="o${o.id}"`, 'button'] : ['div', 'div']
-  return `<${abre} class="conta" title="${esc(parado ? parado[1] : o.dica(g, agora))}">${placa(o, o.id)}<span class="meio">${diz ? `<span class="diz ${g.pct >= 100 ? 'grave' : c5 >= 75 ? nivel(c5, 75, 90) : ''}">${diz}</span>` : ''}${g.velha ? '' : `<i class="regua" style="--p:${Math.min(100, g.pct)}%;--v:0%"></i>`}</span>${g.velha ? '' : `<b class="num ${nivel(g.pct, 90, 100)}">${por(g.pct)}</b>`}<i class="mais vaga"></i></${fecha}>`
+  const parou = !parado && ajuda(o.id, g) && (pausada(o.id) ? 'ajuda pausada' : trava(o.id) < 90 && g.pct >= trava(o.id) ? `parou nos ${trava(o.id)}%` : '')
+  const diz = parado ? parado[0] : parou || (g.pct >= 100 && g.zera ? `cheia, volta ${quando(g.zera, agora)}` : c5 >= 100 ? `5 horas cheias, volta ${quando(g.cinco.zera, agora)}` : c5 >= 75 ? `5 horas: ${por(c5)}` : g.mins === 300 && zera ? `5 horas, ${zera}` : zera)
+  return `<button class="conta" title="${esc(parado ? parado[1] : o.dica(g, agora))}" ${botao(o.id, 'o')}>${placa(o, o.id)}<span class="meio">${diz ? `<span class="diz ${g.pct >= 100 ? 'grave' : c5 >= 75 ? nivel(c5, 75, 90) : ''}">${diz}</span>` : ''}${g.velha ? '' : `<i class="regua" style="--p:${Math.min(100, g.pct)}%;--v:0%"></i>`}</span>${g.velha ? '' : `<b class="num ${nivel(g.pct, 90, 100)}">${por(g.pct)}</b>`}${PONTOS}</button>`
 }
 function linha(o, so, agora) {
   if (so && some('contas')) return ''
@@ -131,13 +135,30 @@ function linha(o, so, agora) {
   const barrada = cls === 'grave' || parada(o)
   const vivo = !so && o.serie[o.serie.length - 1]
   const vai = q && q.zera && o.previsao ? Math.min(100, q.pct + o.previsao.agora.ph * Math.max(0, (q.zera - agora) / 3600)) : 0
-  const dica = `${!so && !barrada ? `Nova conversa na ${o.nome}. ` : so && mini ? 'Nova conversa. ' : ''}${vivo ? `Gasta ${k(vivo)} por minuto. ` : ''}${semEntrar(o) && !so ? `Entrar de novo na ${o.nome}. ` : ''}${email(o) || o.nome}${q ? `: usou ${por(q.pct)} da semana${q.zera ? ', zera ' + hora(q.zera) : ''}${q.idade_min > 9 ? `. Lido há ${dur(q.idade_min * 60)}` : ''}. A parte clara da barra é até onde vai nesse ritmo${o.id === eu.primeira && !so ? `. Sobram ${por(100 - q.pct)}, que se perdem quando zerar` : ''}${o.cinco ? `. Limite de 5 horas: ${por(o.cinco.pct)}, zera ${hora(o.cinco.zera)}` : ''}` : ''}.`
+  const dica = `Opções da ${o.nome}. ${vivo ? `Gasta ${k(vivo)} por minuto. ` : ''}${email(o) || o.nome}${q ? `: usou ${por(q.pct)} da semana${q.zera ? ', zera ' + hora(q.zera) : ''}${q.idade_min > 9 ? `. Lido há ${dur(q.idade_min * 60)}` : ''}. A parte clara da barra é até onde vai nesse ritmo${o.id === eu.primeira && !so ? `. Sobram ${por(100 - q.pct)}, que se perdem quando zerar` : ''}${o.cinco ? `. Limite de 5 horas: ${por(o.cinco.pct)}, zera ${hora(o.cinco.zera)}` : ''}` : ''}.`
   const c5 = q && o.cinco && !barrada ? o.cinco.pct : 0
   const [cor, txt] = barrada || (cls === 'alerta' && c5 < 90) ? [cls, diz]
     : c5 >= 75 && !cinco ? [nivel(c5, 75, 90), `5 horas: ${por(c5)}${mini ? '' : `<em>, zera ${quando(o.cinco.zera, agora)}</em>`}`] : [cls, some('contas') || (mini && q) ? '' : diz]
-  const mais = so || !barrada
-  const miolo = `${placa(so ? { ...o, cor: o.tom || o.cor } : o, 'claude')}<span class="meio">${txt ? `<span class="diz ${cor}">${txt}</span>` : ''}${q ? `<i class="regua" style="--p:${Math.min(100, q.pct)}%;--v:${Math.round(vai)}%"></i>` : ''}</span>${q ? `<b class="num ${aperto(o, agora)}">${por(q.pct)}</b>` : ''}${mais ? `<i class="mais">${MAIS}${mini ? '' : '<span>Nova</span>'}</i>` : ''}${cinco ? barra5(cinco, agora) : ''}`
-  return `<button class="conta${o.id === eu.primeira ? ' antes' : ''}" title="${esc(dica)}" data-${semEntrar(o) && !so ? `entra="${esc(o.id)}"` : 'nova'} data-conta="${esc(o.id)}" data-k="c${esc(o.id)}"${mais || semEntrar(o) ? '' : ' disabled'}>${miolo}</button>`
+  const eMail = so || mini || some('emails') || !email(o) ? '' : `<span class="mail">${esc(email(o))}</span>`
+  const miolo = `${placa(so ? { ...o, cor: o.tom || o.cor } : o, 'claude')}<span class="meio">${txt ? `<span class="diz ${cor}">${txt}</span>` : ''}${q ? `<i class="regua" style="--p:${Math.min(100, q.pct)}%;--v:${Math.round(vai)}%"></i>` : ''}</span>${q ? `<b class="num ${aperto(o, agora)}">${por(q.pct)}</b>` : ''}${PONTOS}${cinco ? barra5(cinco, agora) : ''}${eMail}`
+  return `<button class="conta" title="${esc(dica)}" ${botao(o.id)}>${miolo}</button>`
+}
+let aberta
+const botao = (id, k = 'c') => `data-opcoes="${esc(id)}" data-k="${k}${esc(id)}" aria-haspopup="menu" aria-expanded="${aberta === id}"`
+const opcao = (dados, nome, diz) => `<button role="menuitem" ${dados} data-k="op${dados.split('=')[0]}"><b>${nome}</b>${diz ? `<small>${diz}</small>` : ''}</button>`
+function opcoesDe(id) {
+  const o = OUTROS.find(x => x.id === id), g = o && eu[id]
+  if (o) {
+    if (!g || g.fora) return ''
+    const pede = g.velha && ({ fora: 'Entrar com sua conta', quebrado: 'Instalar de novo' }[g.porque] || 'Atualizar')
+    return `<p>${placa(o, id)}<span>${esc(o.sub(g))}</span></p>${pede ? opcao(`data-assina="${id}"`, pede) : ''}${!ajuda(id, g) ? '' : `<button role="menuitemcheckbox" aria-checked="${!pausada(id)}" class="peca" data-pausa="${id}" data-k="oppausa"><span><b>Ajudar o Claude</b><small>${pausada(id) ? 'Pausado: a cota não é gasta' : 'Desligue para guardar a cota'}</small></span><i></i></button>
+<div class="ate" role="group" aria-label="Usar só até"${pausada(id) ? ' inert' : ''}><b>Usar só até</b><span>${[25, 50, 75, 90].map(n => `<button role="menuitemradio" aria-checked="${n === trava(id)}" data-trava="${id} ${n}" data-k="op${n}">${n}%</button>`).join('')}</span><small>${g.mins === 10080 || id === 'gemini' ? 'Da semana. ' : ''}O resto fica para você.</small></div>`}${opcao(`data-tira="${id}"`, 'Tirar do painel', 'E o Claude não usa mais')}`
+  }
+  const l = Object.values(((ultimo || {}).estado || {}).contas || {}).filter(x => !x.saiu && (x.soma || x.id === ((ultimo.estado.mapa || {})[eu.cfg])))
+  const c = l.find(x => x.id === id)
+  if (!c) return ''
+  const cheia = c.limite && (c.limite.fora || c.limite.pct >= 100) || c.cinco && c.cinco.pct >= 100
+  return `<p>${placa(c, 'claude')}<span>${esc(email(c))}</span></p>${semEntrar(c) ? opcao(`data-entra="${esc(id)}"`, 'Entrar de novo') : cheia && l.length > 1 ? '' : opcao(`data-nova data-conta="${esc(id)}"`, 'Nova conversa nesta conta')}${opcao(`data-conecta="${esc(id)}"`, 'Conectores', 'Notion, Sentry e outros, nesta conta')}${opcao(`data-troca="${esc(id)}"`, 'Trocar o e-mail', 'Entrar com outra assinatura')}${l.length > 1 ? opcao(`data-tira="${esc(id)}"`, 'Tirar do painel', 'Continua com login, nada é apagado') : ''}`
 }
 const email = o => (eu.emails || {})[o.id] || o.email || ''
 const doEmail = o => (email(o) ? `<span title="${esc(email(o))}">${esc(email(o))}</span><button data-troca="${esc(o.id)}" data-k="t${esc(o.id)}" title="Entrar com outro e-mail nesta conta" aria-label="Trocar o e-mail de ${esc(o.nome)}">Trocar</button>` : '')
@@ -201,6 +222,8 @@ const XIS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 4.5 7 7M1
 const DITO = { indo: 'cancelando…', passo: 'vai parar<i> no próximo passo</i>', nao: 'não parou', ok: 'cancelado', fim: 'já tinha terminado' }
 const comX = x => !!x.x && (!x.x.st || x.x.st === 'nao')
 const botaoX = x => (comX(x) ? `<button class="corta" data-corta="${esc(x.id)}" data-k="x${esc(x.id)}" title="Cancelar este ajudante" aria-label="Cancelar o ajudante ${esc(x.nome)}">${XIS}</button>` : '')
+const fechavel = a => !a.oficial && a.entry !== 'claude-vscode' && !a.onde
+const fechar = (a, ativo) => (fechavel(a) ? `<button class="corta fecha" data-fecha="${esc(a.sid)}" data-conta="${esc(a.conta.id)}" data-k="q${esc(a.sid)}" title="Fechar${ativo ? '. Ela continua até terminar' : ' esta conversa'}" aria-label="Fechar a conversa ${esc(a.nome)}">${XIS}</button>` : '')
 const ramo = (x, ir) => `<span ${ir}${comX(x) ? ' class="comx"' : ''} title="${esc(x.nome)}. ${x.onde ? `Roda na ${esc(x.onde)}. ` : ''}${x.x && x.x.st === 'passo' ? 'Vai parar no próximo passo dele' : x.x && x.x.diz ? esc(x.x.diz) : gasta(x) ? 'Gasto no último minuto' : 'O gasto aparece quando ele fecha uma resposta'}"><span>${esc(x.nome)}</span>${x.onde ? `<small>${esc(x.onde)}</small>` : ''}${x.x && x.x.st ? `<b class="diz-x ${x.x.st}">${DITO[x.x.st] || ''}</b>` : gasta(x) ? `<b class="num">${k(gasta(x))}</b>` : ''}${botaoX(x)}</span>`
 const onde = (a, projeto) => (a.sid === eu.sid ? 'aqui' : a.pasta && a.pasta !== projeto ? a.pasta : '')
 function cartoes(c, serve) {
@@ -211,23 +234,24 @@ function cartoes(c, serve) {
       const aj = filhos.filter(f => (f.tipo === 'robo' ? f.dono : f.sid) === a.sid)
       return { a, aj, min: gasta(a) + aj.reduce((t, x) => t + gasta(x), 0), ativo: a.roda || aj.length + a.cinzas > 0 }
     })
-    .sort((x, y) => y.a.espera - x.a.espera || y.ativo - x.ativo || (y.a.sid === eu.sid) - (x.a.sid === eu.sid) || y.min - x.min)
-    .map(({ a, aj, min, ativo }) => {
+    .map(x => ({ ...x, pede: x.a.espera || (!x.a.roda && x.a.sinal === 'pede'), fim: !x.ativo && x.a.sinal === 'pronta' }))
+    .sort((x, y) => y.pede - x.pede || y.ativo - x.ativo || (y.a.sid === eu.sid) - (x.a.sid === eu.sid) || y.min - x.min)
+    .map(({ a, aj, min, ativo, pede: chama, fim }) => {
       const o = a.conta, conta = placa({ ...o, cor: o.cor || o.tom })
       const pct = a.ctx != null && a.teto ? Math.round((a.ctx / a.teto) * 100) : 0
       const cheio = pct < 60 ? '' : nivel(pct, 60, 85)
       const n = aj.length + a.cinzas
       const lugar = onde(a, c.projeto(a).nome)
-      const faz = a.espera ? 'esperando a sua resposta' : ativo ? 'trabalhando' : 'parada'
+      const faz = chama ? 'esperando a sua resposta' : ativo ? 'trabalhando' : fim ? 'terminou, e você ainda não viu' : 'parada'
       const muitos = aj.length > RAMOS
-      const estado = `${a.sid === eu.sid ? ' esta' : ''}${a.espera ? ' pede' : ''}`
+      const estado = `${a.sid === eu.sid ? ' esta' : ''}${chama ? ' pede' : ''}`
       const ir = `data-ir="${esc(a.sid)}" data-conta="${esc(a.conta.id)}"`
       const ramos = some('agentes') ? '' : aj.map(x => ramo(x, ir)).join('')
       const nomes = gosto.compacto && aj.length ? `. Ajudantes: ${aj.slice(0, RAMOS).map(x => esc(x.nome)).join(', ')}${muitos ? ` e mais ${aj.length - RAMOS}` : ''}` : ''
-      const comeco = `<button class="cartao${ativo || a.espera ? '' : ' quieta'}${estado}" ${ir} data-k="g${esc(a.sid)}" title="${a.sid === eu.sid ? 'Na sua frente' : 'Abrir'}: ${esc(a.nome)}${a.pasta ? `, projeto ${esc(a.pasta)}` : ''}, conta ${esc(o.nome)}${o.saiu ? ' (fora do painel)' : ''}. Agora: ${faz}${min ? `, gastando ${k(min)} por minuto` : ''}. Contexto: ${a.ctx == null ? 'começando' : `${k(a.ctx)} de ${k(a.teto || 0)}, ${pct}% cheio`}${nomes}"><i class="ponto ${a.espera ? 'pede' : ativo ? 'on' : ''}"></i><span class="l1"><b class="nome">${esc(a.nome)}</b>${lugar ? `<small>${esc(lugar)}</small>` : ''}`
-      const pede = a.espera ? '<span class="resp">responda</span>' : ''
-      if (gosto.compacto) return { a, html: `${comeco}${conta}</span><span class="l2">${n ? agentes(n) : ''}${pede}<b class="num pct ${cheio}">${a.ctx == null ? '–' : `${pct}%${pct >= 85 ? '<span class="cheia"> cheia</span>' : ''}`}</b></span></button>` }
-      const html = `${comeco}${a.cinzas || (n && some('agentes')) ? `<span class="num robos" title="${n} ${n1(n, 'ajudante')} desta conversa">${ROBO}${n}</span>` : ''}</span><span class="l2"><span class="num pct"><b>${a.ctx == null ? '–' : k(a.ctx)}</b>${a.ctx != null && a.teto ? `<span class="de"> de ${k(a.teto)}</span>` : ''}</span>${pede}${ativo && min ? `<span class="num">${k(min)}/min</span>` : ''}</span>${a.ctx == null ? `<span class="enche">${conta}</span>` : `<span class="enche ${cheio}">${conta}<i class="regua" style="--p:${Math.min(100, pct)}%"></i><b class="num">${pct}%</b></span>`}</button>${ramos && muitos ? `<div class="rola${estado}"><b>${aj.length} ajudantes</b><div class="arv" tabindex="0" role="group" aria-label="${aj.length} ajudantes desta conversa" data-k="m${esc(a.sid)}">${ramos}</div></div>` : ramos ? `<div class="rola poucos${estado}"><div class="arv">${ramos}</div></div>` : ''}`
+      const comeco = `<button class="cartao${ativo || chama || fim ? '' : ' quieta'}${estado}" ${ir} data-k="g${esc(a.sid)}" title="${a.sid === eu.sid ? 'Na sua frente' : 'Abrir'}: ${esc(a.nome)}${a.pasta ? `, projeto ${esc(a.pasta)}` : ''}, conta ${esc(o.nome)}${o.saiu ? ' (fora do painel)' : ''}. Agora: ${faz}${min ? `, gastando ${k(min)} por minuto` : ''}. Contexto: ${a.ctx == null ? 'começando' : `${k(a.ctx)} de ${k(a.teto || 0)}, ${pct}% cheio`}${nomes}"><i class="ponto ${chama ? 'pede' : ativo ? 'on' : fim ? 'fim' : ''}"></i><span class="l1"><b class="nome">${esc(a.nome)}</b>${lugar ? `<small>${esc(lugar)}</small>` : ''}`
+      const pede = chama ? '<span class="resp">responda</span>' : fim ? '<span class="resp fim">terminou</span>' : ''
+      if (gosto.compacto) return { a, html: `${comeco}${conta}</span><span class="l2">${n ? agentes(n) : ''}${pede}<b class="num pct ${cheio}">${a.ctx == null ? '–' : `${pct}%${pct >= 85 ? '<span class="cheia"> cheia</span>' : ''}`}</b></span></button>${fechar(a, ativo || a.espera)}` }
+      const html = `${comeco}${a.cinzas || (n && some('agentes')) ? `<span class="num robos" title="${n} ${n1(n, 'ajudante')} desta conversa">${ROBO}${n}</span>` : ''}</span><span class="l2"><span class="num pct"><b>${a.ctx == null ? '–' : k(a.ctx)}</b>${a.ctx != null && a.teto ? `<span class="de"> de ${k(a.teto)}</span>` : ''}</span>${pede}${ativo && min ? `<span class="num">${k(min)}/min</span>` : ''}</span>${a.ctx == null ? `<span class="enche">${conta}</span>` : `<span class="enche ${cheio}">${conta}<i class="regua" style="--p:${Math.min(100, pct)}%"></i><b class="num">${pct}%</b></span>`}</button>${ramos && muitos ? `<div class="rola${estado}"><b>${aj.length} ajudantes</b><div class="arv" tabindex="0" role="group" aria-label="${aj.length} ajudantes desta conversa" data-k="m${esc(a.sid)}">${ramos}</div></div>` : ramos ? `<div class="rola poucos${estado}"><div class="arv">${ramos}</div></div>` : ''}${fechar(a, ativo || a.espera)}`
       return { a, html }
     })
 }
@@ -285,7 +309,7 @@ function arruma({ l, fora }) {
   const partes = [
     (!so || aqui.length > 0) && [so ? 'Contas' : 'Ordem das contas', `<div class="ordem">${contas.join('')}${aqui.map(o => fixa(o, `<span>${o.sub(eu[o.id])}</span>${tirar(o, 'f' + o.id)}`)).join('')}</div>`, !so && gosto.ordem ? '<button class="pronto" data-automatica data-k="auto" title="Volta a ordem de antes' + (COMPLETA ? ': primeiro a que zera antes' : '') + '">Automática</button>' : ''],
     saidas.length && ['Fora do painel', `<div class="ordem">${saidas.join('')}</div>`, ''],
-    ['O que mostrar aqui', `<div>${PECAS.filter(p => p[0] === 'todas' ? !so : p[0] === 'emails' ? so && !gosto.compacto : p[0] !== 'agentes' || !gosto.compacto).map(([id, nome]) => `<button class="peca" role="switch" aria-checked="${!some(id)}" data-peca="${id}" data-k="p${id}"><span>${(so && { contas: 'Limite da semana' }[id]) || nome}</span><i></i></button>`).join('')}</div>`, ''],
+    ['O que mostrar aqui', `<div>${PECAS.filter(p => p[0] === 'todas' ? !so : !['agentes', 'emails'].includes(p[0]) || !gosto.compacto).map(([id, nome]) => `<button class="peca" role="switch" aria-checked="${!some(id)}" data-peca="${id}" data-k="p${id}"><span>${(so && { contas: 'Limite da semana', emails: 'E-mail da conta' }[id]) || nome}</span><i></i></button>`).join('')}</div>`, ''],
   ].filter(Boolean)
   const app = eu.podeFora ? '<button class="soma1" data-abrefora data-k="abrefora" title="Abre o CRAUDE numa janela própria, sem o VS Code, e cria o atalho"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M7 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9M9.5 2.5h4v4M13.5 2.5 7.8 8.2"/></svg><span>Abrir fora do VS Code</span></button>' : ''
   return `<section class="abertas arruma"><div class="cartoes" data-k="lista">${partes.map(([titulo, corpo, mais], i) => `<h2><span>${titulo}</span>${mais}${i ? '' : '<button class="pronto" data-edita data-k="edita">Pronto</button>'}</h2>${corpo}`).join('')}${app}</div></section>`
@@ -332,7 +356,7 @@ function tela(m) {
   const conecta = typeof telaConectores === 'function' ? CONECTORES : ''
   const passo = r == null ? '' : `Ritmo ${r.toFixed(1).replace('.', ',')}x: abaixo de 1x o limite dura até zerar, acima acaba antes.`
   const troca = m.trocando ? `<div class="troca" role="status"><b>Versão nova</b><span>Atualizando…</span></div>` : m.nova ? `<button class="troca" data-atualiza data-k="troca" title="Troca para a versão ${esc(m.nova)} sem recarregar a janela. Nenhuma conversa para"><b>Versão nova pronta</b><span>Atualizar agora</span></button>` : ''
-  return `${varias || !some('contas') ? '' : NOVA}${troca}${agora - e.t > 20 ? `<div class="fraco">Números de ${agora - e.t < 60 ? Math.round(agora - e.t) + ' s' : dur(agora - e.t)} atrás. Atualizando.</div>` : ''}
+  return `${NOVA}${troca}${agora - e.t > 20 ? `<div class="fraco">Números de ${agora - e.t < 60 ? Math.round(agora - e.t) + ' s' : dur(agora - e.t)} atrás. Atualizando.</div>` : ''}
 <section class="topo">${chama(geral)}${mudou()}${semLogin(geral.l)}<div class="fala ${cls}" title="${esc(`${frase}${frase && passo ? '. ' : ''}${passo}`)}"><b>${titulo}</b><span class="lado">${some('gasto') ? '' : vazao(geral)}</span><span class="frase">${some('contas') ? esc(frase) : ''}</span></div>${varias && !some('todas') ? total(geral.l, agora) : ''}
 ${contas(geral.l, agora)}${avisoSaiu(geral)}</section>
 ${PUXA}${arrumando ? arruma(geral) : lista(geral, recentes, agora)}
@@ -367,13 +391,64 @@ function desenha() {
   for (const q of ['compacto', 'daltonico']) document.body.classList.toggle(q, gosto[q] === true)
   raiz.style.setProperty('--alto', gosto.alto ? gosto.alto + 'vh' : '')
   document.body.classList.toggle('solto', !!eu.solto || (APP && name === 'solto'))
-  if (h === posto) return
+  if (h === posto) return poeOpcoes()
   raiz.innerHTML = posto = h
   for (const e of rolam()) if (rolado[chave(e)]) [e.scrollTop, e.scrollLeft] = rolado[chave(e)]
-  const el = foco && raiz.querySelector(`[data-k="${CSS.escape(foco)}"]`)
+  const vai = vaiPara && raiz.querySelector(`[data-k="${CSS.escape(vaiPara)}"]`)
+  if (vai) vaiPara = undefined
+  const el = vai || (foco && raiz.querySelector(`[data-k="${CSS.escape(foco)}"]`))
   if (el) el.focus({ preventScroll: true })
   if (el && letra != null && el.setSelectionRange) el.setSelectionRange(letra, letra)
+  poeOpcoes()
 }
+let folha, vaiPara
+function poeOpcoes() {
+  if (aberta === undefined) return
+  const linha = raiz.querySelector(`[data-opcoes="${CSS.escape(aberta)}"]`), h = linha ? opcoesDe(aberta) : ''
+  if (!h) return fechaOpcoes()
+  if (folha.dito !== h) {
+    const k = folha.contains(document.activeElement) && document.activeElement.dataset.k
+    folha.innerHTML = folha.dito = h
+    const e = k && folha.querySelector(`[data-k="${CSS.escape(k)}"]`)
+    if (e) e.focus({ preventScroll: true })
+  }
+  folha.hidden = false
+  const r = linha.getBoundingClientRect(), v = linha.closest('.contas').getBoundingClientRect()
+  if (r.bottom < v.top + 4 || r.top > v.bottom - 4) return fechaOpcoes()
+  const a = folha.offsetHeight
+  folha.style.top = Math.max(4, r.bottom + a + 6 > innerHeight ? (r.top - a - 2 > 4 ? r.top - a - 2 : innerHeight - a - 4) : r.bottom + 2) + 'px'
+  folha.style.left = Math.max(8, r.right - folha.offsetWidth) + 'px'
+}
+function abreOpcoes(id) {
+  if (!folha) {
+    document.body.append(Object.assign((folha = document.createElement('div')), { id: 'opcoes', hidden: true }))
+    folha.setAttribute('role', 'menu')
+    folha.addEventListener('click', clique)
+    folha.addEventListener('keydown', ev => {
+      const n = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -1, ArrowRight: 1 }[ev.key], l = [...folha.querySelectorAll('button')].filter(b => !b.closest('[inert]'))
+      if (ev.key === 'Tab') return fechaOpcoes(true)
+      if (n) ev.preventDefault(), l.at((l.indexOf(document.activeElement) + n) % l.length).focus()
+    })
+  }
+  fechaOpcoes()
+  aberta = id
+  poeOpcoes()
+  for (const e of raiz.querySelectorAll('[data-opcoes]')) e.setAttribute('aria-expanded', e.dataset.opcoes === id)
+  const e = folha.querySelector('button')
+  if (e) e.focus({ preventScroll: true })
+}
+function fechaOpcoes(volta) {
+  if (aberta === undefined) return
+  const linha = raiz.querySelector(`[data-opcoes="${CSS.escape(aberta)}"]`)
+  aberta = undefined
+  folha.hidden = true
+  if (linha) linha.setAttribute('aria-expanded', false)
+  if (linha && volta) linha.focus({ preventScroll: true })
+}
+addEventListener('pointerdown', ev => aberta !== undefined && !ev.target.closest('#opcoes, [data-opcoes]') && fechaOpcoes())
+addEventListener('resize', () => fechaOpcoes())
+addEventListener('blur', () => fechaOpcoes())
+raiz.addEventListener('scroll', ev => aberta !== undefined && ev.target.matches && ev.target.matches('.contas') && poeOpcoes(), true)
 
 raiz.addEventListener('scroll', anotaLogo, true)
 
@@ -393,7 +468,7 @@ function procura(sim) {
   if (el) el.focus({ preventScroll: true })
 }
 addEventListener('keydown', ev => {
-  if (ev.key === 'Escape') return vendoUltimas ? ultimas(false) : busca != null && procura(false)
+  if (ev.key === 'Escape') return aberta !== undefined ? fechaOpcoes(true) : vendoUltimas ? ultimas(false) : busca != null && procura(false)
   if ((ev.ctrlKey || ev.metaKey) && ev.key === 'f' && raiz.querySelector('[data-k="busca"]')) ev.preventDefault(), procura(true)
 })
 raiz.addEventListener('input', ev => {
@@ -490,10 +565,23 @@ function corta(id) {
   desenha()
   vs.postMessage({ tipo: 'corta', id })
 }
-raiz.addEventListener('click', ev => {
+function fecha(sid, conta) {
+  for (const c of Object.values((ultimo.estado || {}).contas || {})) c.agentes = c.agentes.filter(a => a.sid !== sid || a.tipo !== 'conversa' || a.roda || a.espera || c.agentes.some(f => f.tipo !== 'conversa' && (f.tipo === 'robo' ? f.dono : f.sid) === sid))
+  apertado = false
+  desenha()
+  vs.postMessage({ tipo: 'fecha', sid, conta })
+}
+function clique(ev) {
   const b = ev.target.closest('button, .rola [data-ir]')
   if (!b) return
+  const { opcoes, pausa, trava: ate, conecta } = b.dataset
+  if (opcoes) return (apertado = false), aberta === opcoes ? fechaOpcoes(true) : abreOpcoes(opcoes)
+  if (pausa) return guarda({ pausa: pausada(pausa) ? gosto.pausa.filter(x => x !== pausa) : [...(gosto.pausa || []), pausa] })
+  if (ate) return guarda({ trava: { ...gosto.trava, [ate.split(' ')[0]]: Number(ate.split(' ')[1]) } })
+  if (folha && folha.contains(b)) fechaOpcoes(true), b.dataset.tira && (vaiPara = 'f' + b.dataset.tira)
+  if (conecta) return vs.postMessage({ tipo: 'conectores', faz: 'abre', conta: conecta })
   if (b.dataset.corta) return corta(b.dataset.corta)
+  if (b.dataset.fecha) return fecha(b.dataset.fecha, b.dataset.conta)
   if (b.dataset.tira || b.dataset.volta) return tira(b.dataset.tira || b.dataset.volta, !!b.dataset.tira)
   if ('edita' in b.dataset) return (arrumando = !arrumando), (apertado = false), doTopo(), desenha()
   if ('busca' in b.dataset) return procura(busca == null)
@@ -516,6 +604,7 @@ raiz.addEventListener('click', ev => {
   else if (b.dataset.certo) vs.postMessage({ tipo: 'certo', pasta: b.dataset.certo })
   else if (b.dataset.entra) vs.postMessage({ tipo: 'entra', conta: b.dataset.entra })
   else if (b.dataset.ir) vs.postMessage({ tipo: 'ir', sid: b.dataset.ir, conta: b.dataset.conta })
-})
+}
+raiz.addEventListener('click', clique)
 raiz.innerHTML = tela({})
 vs.postMessage({ tipo: 'pronto' })

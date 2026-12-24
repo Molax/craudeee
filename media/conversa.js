@@ -381,8 +381,8 @@ function desenha(forca, parada) {
       nos.set(k, n)
     }
     if (n.h !== h) {
-      n.el.innerHTML = h
-      n.h = h
+      const poe = () => (n.el.innerHTML = n.h = h)
+      k === 'pede' ? pergCampo(n.el, poe) : poe()
       if (/ data-(mini|auto)/.test(h)) for (const x of n.el.querySelectorAll('[data-mini], [data-auto]')) olho.observe(x)
     }
     const lugar = antes ? antes.nextSibling : lista.firstChild

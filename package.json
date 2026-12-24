@@ -8,7 +8,7 @@
   },
   "homepage": "https://joaoamorim.dev",
   "publisher": "molax",
-  "version": "1.38.1",
+  "version": "1.40.0",
   "icon": "media/icone.png",
   "license": "SEE LICENSE IN LICENSE.txt",
   "pricing": "Free",
@@ -333,6 +333,7 @@
       }
     }
   },
+  "edicao": "loja",
   "repository": {
     "type": "git",
     "url": "https://github.com/Molax/craudeee.git"

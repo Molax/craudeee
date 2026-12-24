@@ -1,11 +1,27 @@
 # Novidades
 
-## 1.38.1 · 24 de dezembro de 2026
+## 1.40.0 · 24 de dezembro de 2026
+
+- **Fechou, sumiu.** Conversa fechada sai da lista na hora, também depois de recarregar a janela.
+- **Feche pela lista.** Clique no X ao lado de cada conversa.
+- **"Responda" e "terminou" na lista.** Você vê quem espera por você e quem acabou. O aviso some quando você abre a conversa.
+- **O CRAUDE sem o VS Code.** Um programa só dele, com instalador e atualização própria, para Windows, Linux e Mac. No Mac, ainda falta testar em um de verdade.
+- **Ultracode mostra a verdade.** Em conversa longa, depois de recarregar a janela, o botão podia aparecer ligado com ele desligado, e a conversa voltava ligada. Corrigido.
+
+## 1.39.0 · 24 de dezembro de 2026
+
+- **Opções em cada conta.** O botão de três pontos abre tudo de uma conta: nova conversa nela, conectores, trocar o e-mail e tirar do painel.
+- **Você manda na cota do Codex e do Gemini.** Pause a ajuda com um clique, ou escolha até quanto o Claude pode usar: 25, 50, 75 ou 90%.
+- **Nova conversa sempre no topo.**
+- **Responda com as suas palavras.** Pergunta com opções agora tem um campo próprio para escrever.
+- **`/resume` mostra a lista.** Suas conversas de antes, de todas as pastas e contas, com busca.
+
+## 1.38.2 · 24 de dezembro de 2026
 
 - **Conectores por botão.** Ligue o Claude ao Notion, ao Sentry, ao HubSpot e a outros serviços sem digitar comando: adicionar, entrar pelo navegador e desligar, no botão **Conectores** do painel.
 - **Kit ServiceNow.** Instala o plugin oficial e a ferramenta da ServiceNow e abre o login da sua instância, passo a passo.
 - **Divida o painel do seu jeito.** Arraste a alça entre as contas e as conversas: cada parte rola sozinha. Dois cliques voltam ao automático.
-- **Contas em uma linha cada.** O painel ocupa bem menos altura. O e-mail e os botões Trocar e Tirar ficam no lápis.
+- **Contas mais enxutas.** O painel ocupa bem menos altura, com o e-mail de cada conta sempre à vista. Os botões Trocar e Tirar ficam no lápis.
 
 ## 1.37.1 · 24 de dezembro de 2026
 

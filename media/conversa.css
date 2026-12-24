@@ -356,7 +356,10 @@ body.vscode-high-contrast .pv-c, body.vscode-high-contrast-light .pv-c { -webkit
 .perg .coluna [aria-pressed=true] span, .perg .coluna label:has(:checked) span { color: var(--texto); }
 .perg .lado { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); } .perg .lado > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .previa { overflow: auto; max-height: 200px; border-radius: 6px; } .previa pre { margin: 0; padding: 10px 12px; width: max-content; min-width: 100%; font-size: var(--fm); line-height: 1.35; white-space: pre; }
-.perg .leve { background: none; color: var(--fraco); } .perg .leve:hover { color: var(--texto); }
+.perg .leve { background: none; color: var(--fraco); } .perg .leve:hover, .perg .leve[aria-pressed=true] { color: var(--texto); }
+.perg .outra { display: block; margin-top: 8px; padding: 9px 13px; border: 1px solid var(--linha); border-radius: 6px; font-size: var(--fp); line-height: 20px; cursor: text; } .perg .outra > span { display: flex; flex-wrap: wrap; gap: 0 10px; font-weight: 600; } .perg .outra i { font-style: normal; font-weight: 400; color: var(--fraco); }
+.perg .outra textarea { display: block; width: 100%; max-height: 160px; field-sizing: content; resize: none; border: 0; outline: 0; padding: 0; background: none; color: var(--texto); font: inherit; } .perg .outra textarea::placeholder { color: var(--fraco); }
+.perg .outra:focus-within { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; } .perg .outra.vale, .perg .leve[aria-pressed=true] { background: color-mix(in srgb, var(--cheio) 16%, transparent); box-shadow: inset 0 0 0 1px var(--cheio); } .perg .outra.vale i { color: var(--texto); }
 .perg .coluna button:has(> i) { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; } .perg .coluna button > i { grid-area: 1 / 2 / 3; align-self: center; font-style: normal; color: var(--fraco); }
 #naofoi { padding: 0 4px 8px; font-size: var(--fp); line-height: 20px; color: var(--alerta-t); } #naofoi:empty { display: none; }
 
@@ -375,6 +378,20 @@ body:is(.vscode-high-contrast, .vscode-high-contrast-light) #digita button { out
 body:is(.vscode-high-contrast, .vscode-high-contrast-light) #digita button[aria-selected="true"] { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
 #espelho { position: absolute; visibility: hidden; padding: 2px 8px; font: inherit; line-height: inherit; white-space: pre-wrap; overflow-wrap: break-word; pointer-events: none; }
 @media (max-width: 520px) { #digita { left: 14px; right: 14px; width: auto; max-height: min(400px, 50vh); } #digita button { grid-template-columns: minmax(0, 1fr) auto; } #digita small { grid-column: 1 / -1; grid-row: 2; } #digita em { grid-column: 2; grid-row: 1; } }
+
+#retoma { display: flex; flex-direction: column; bottom: 100%; left: 24px; width: min(620px, calc(100% - 48px)); height: min(520px, 66vh); padding: 6px; }
+#retoma > div:first-child { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 6px 10px; } #retoma label { font-weight: 600; } #retoma > p { flex: none; margin: 0; padding: 6px 10px; font-size: var(--fm); color: var(--fraco); } #retoma > p:empty { display: none; }
+#rt-so[aria-pressed="true"] { background: color-mix(in srgb, var(--azul) 24%, transparent); color: var(--texto); }
+#rt-q { flex: none; margin: 0 4px 6px; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--texto) 22%, transparent); border-radius: 6px; background: var(--fundo); color: var(--texto); font: inherit; line-height: 20px; } #rt-q::placeholder { color: var(--fraco); } #rt-q:focus { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+#rt-l { flex: 1; min-height: 0; overflow-y: auto; scroll-padding: 6px; } #rt-l h2, #rt-l p { margin: 0; padding: 6px 10px; font-size: var(--fm); font-weight: 600; color: var(--fraco); } #rt-l p { font-weight: 400; }
+#rt-l [role="option"] { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 6px 10px; background: none; color: var(--texto); text-align: left; } #rt-l [role="option"]:hover { background: var(--toque); }
+#rt-l [role="option"] > :is(span, small) { overflow: hidden; text-overflow: ellipsis; } #rt-l :is(em, small) { font-size: var(--fm); font-style: normal; color: var(--fraco); } #rt-l small { grid-column: 1 / -1; }
+#rt-l [aria-disabled="true"] { cursor: default; } #rt-l [aria-disabled="true"] > span { color: var(--fraco); }
+#rt-l [aria-selected="true"] { background: color-mix(in srgb, var(--azul) 24%, transparent); } #rt-l [aria-selected="true"] > :is(span, em, small) { color: var(--texto); }
+#rt-l small i { display: inline-block; min-width: 16px; margin-right: 6px; padding: 0 4px; border-radius: 4px; background: color-mix(in oklab, var(--k) var(--pk), var(--vscode-editor-background)); color: color-mix(in oklab, var(--k) var(--pt), var(--pc)); font-size: 11px; font-style: normal; font-weight: 700; line-height: 16px; text-align: center; }
+#rt-l button[data-rt="mais"], #rt-l p + button { margin: 6px 10px; }
+body:is(.vscode-high-contrast, .vscode-high-contrast-light) #rt-l [aria-selected="true"] { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+@media (max-width: 520px) { #retoma { left: 14px; right: 14px; width: auto; } }
 
 .bc:not(:first-child) { margin-top: 28px; }
 .espera { opacity: 1; } .espera > div { opacity: .75; } .espera > small { display: block; text-align: right; }
