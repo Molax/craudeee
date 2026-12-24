@@ -4,32 +4,33 @@
 
 **[Instalar pela loja do VS Code](https://marketplace.visualstudio.com/items?itemName=molax.craude)** · [baixar o pacote (.vsix)](https://github.com/Molax/craudeee/releases/latest/download/craude.vsix)
 
-![O painel com as contas e as conversas, ao lado de uma conversa com os passos e a resposta](https://joaoamorim.dev/craude/loja-1.webp?v=1.35.2)
+![O painel com as contas e as conversas, ao lado de uma conversa com os passos e a resposta](https://joaoamorim.dev/craude/loja-1.webp?v=1.35.3)
 
 Uma tela fácil de ler, em português, para o Claude Code dentro do VS Code. Quem trabalha continua sendo o primo famoso; o CRAUDE segura a carteira. É grátis e independente: **não é feito pela Anthropic**. [In English](#in-english)
 
 ## Token diet: a conta do primo
 
-![A notinha com 17% e 14% ao lado da conversa, onde você escolhe até onde ela cresce](https://joaoamorim.dev/craude/loja-2.webp?v=1.35.2)
+![A notinha com 36% e 62% ao lado da conversa, onde você escolhe até onde ela cresce](https://joaoamorim.dev/craude/loja-2.webp?v=1.35.3)
 
 | De onde vem | Quanto | Como medimos |
 |---|---|---|
-| Responde curto e lê só o pedaço que precisa | **17% mais barato** por pedido | Três tarefas, 12 vezes cada, com e sem o CRAUDE. O resultado continuou certo. |
+| Uma tarde de trabalho, do começo ao fim | **36% mais barato** | Os mesmos 20 pedidos seguidos, no mesmo projeto, no plano Max com o Opus 5.6: 12 vezes com o CRAUDE, 12 só com o Claude Code. Preço da tabela da API. Certos: 240 de 240 com, 239 de 240 sem. |
+| Começa a conversa sem bagagem | **62% menos tokens** na largada | No plano Max, o Claude Code carrega 32 mil tokens antes do seu primeiro oi, e relê tudo a cada passo. O primo deixa na gaveta o que você não pediu e sai com 12 mil. Pediu, ele busca. |
 | Resume a conversa antes de virar novela | **14% mais barato** | Quase 300 conversas de verdade, refeitas com resumo aos 250 mil tokens em vez dos 400 mil do Claude Code. Não conta o que ele relê depois. |
 | Olhar o painel o dia inteiro | **0 token** | Ele lê o que o Claude Code já gravou no seu computador. |
 | O CRAUDE | **R$ 0** | Não achamos jeito de baixar mais. |
 
-Os 17% não se somam com os 14%: o primo é econômico, não é mágico.
+As porcentagens não se somam: o primo é econômico, não é mágico.
 
 ## O limite em cima da mesa
 
-![O painel com o limite da semana e o das 5 horas](https://joaoamorim.dev/craude/loja-3.webp?v=1.35.2)
+![O painel com o limite da semana e o das 5 horas](https://joaoamorim.dev/craude/loja-3.webp?v=1.35.3)
 
 Quanto você já usou, quando volta a zero e se dá até lá: do Claude e, se você assina, do Codex e do Antigravity. Acabou no meio? A conversa diz a hora e quase sempre continua sozinha; quando não, um botão deixa isso marcado.
 
 ## Agilidade: mande e vá passar um café
 
-![Uma permissão que virou botão, uma mensagem na fila e os quatro atalhos](https://joaoamorim.dev/craude/loja-4.webp?v=1.35.2)
+![Uma permissão que virou botão, uma mensagem na fila e os quatro atalhos](https://joaoamorim.dev/craude/loja-4.webp?v=1.35.3)
 
 - Cada passo em palavras simples, e a resposta já desenhada: tabela, foto, página, o que mudou.
 - Permissão e pergunta viram botão. Mensagem nova entra na fila.
@@ -45,11 +46,11 @@ Quanto você já usou, quando volta a zero e se dá até lá: do Claude e, se vo
 
 ## Código de sênior
 
-**Feito por João Amorim, engenheiro de software sênior: mais de 14 anos de estrada, onze produtos no ar em seis meses.**
+**Feito por João Amorim, engenheiro de software sênior: mais de 14 anos de estrada, doze produtos no ar em seis meses.**
 
-- **Leve.** 250 KB, nenhuma biblioteca de fora, nenhum rastreador. Quatro conversas trabalhando usam cerca de 2% de um núcleo do processador.
+- **Leve.** 250 KB, nenhuma biblioteca de fora, nenhum rastreador. Quatro conversas trabalhando usam menos de 1% de um núcleo do processador.
 - **Testado.** Mais de 30 baterias automáticas e um VS Code de verdade usado do começo ao fim.
-- **Medido.** Cada economia foi provada em conversa de verdade. A que não economizou saiu, mesmo já pronta.
+- **Medido.** Cada economia tem número, e a página diz como ele saiu. A que não economizou foi embora, mesmo já pronta.
 - **À vista.** O código está no [GitHub](https://github.com/Molax/craudeee), para você conferir o que o primo anda fazendo.
 
 Gostou do cuidado? Os outros moram em **[joaoamorim.dev](https://joaoamorim.dev)**, e o próximo pode ser o seu.
@@ -67,12 +68,15 @@ Precisa do VS Code 1.90 e do [Claude Code](https://code.claude.com/docs/pt/setup
 - **Onde funciona.** No Windows com WSL ele é usado todo dia. No Linux e no Windows sem WSL, passa nos testes, mas falta uso. No Mac, ainda falta testar em um de verdade. Conte como foi: contato@joaoamorim.dev.
 - **O que muda no VS Code.** As abas encolhem e passam para outra linha, e Ctrl+C só copia em um terminal com o Claude, também no que você mesmo abriu. Ao desinstalar, volta ao que era.
 - **O que gasta.** Dar um nome curto a cada conversa usa um pouco do Haiku, o modelo menor. Para desligar: `craude.liveTitles`.
+- **O que fica na gaveta.** Publicar página no claude.ai, `/loop` e vários agentes de uma vez só entram quando você pede: aparece o botão **Pegar e continuar**. Quer tudo sempre ligado? Desligue `craude.saveTokens`.
 - **Codex e Antigravity.** Clique em **Adicionar assinatura** e escolha: o primo instala, se faltar, abre o login e põe o limite no painel. Daí em diante eles ajudam o Claude. Para parar, clique em **Tirar**. No Windows sem WSL, isso vale para as conversas novas: feche as que já estavam abertas.
 - **Privacidade.** Para nós não vem nada, e ele não usa, não copia nem envia a chave do seu login. [O que vai para quem, e quando](https://joaoamorim.dev/craude/privacidade.html).
 
 ## In English
 
 CRAUDE is a free screen, in Brazilian Portuguese, for the Claude Code already on your computer, with your own login. Independent project: not made, endorsed or sponsored by Anthropic, Google, OpenAI or Microsoft.
+
+**What it saves.** On a Max plan, Claude Code sends 32k tokens before your first word and re-reads them at every step; with CRAUDE it is 12k, and the tools left out come back when you ask. The same 20 requests in one conversation came out 36% cheaper (Max plan, Opus 5.6, 12 runs each way, at API prices).
 
 **Your data.** We receive nothing: no telemetry, no account with us. What you write and what Claude reads go to Anthropic through your own Claude Code. In the background, at most every 10 minutes, the conversation's titles and a summary of your last requests and steps also go there, to give it a name (`craude.liveTitles` turns it off), and your login is checked. If Google Antigravity or OpenAI Codex is installed, CRAUDE asks it for your quota, and Claude may send it audio, video, picture requests, questions or code to review (**Tirar**, in the panel, turns each one off; on Windows without WSL, only for new conversations). Picking a Git folder runs `git fetch`. The microphone uses Windows' or your Mac's own dictation: on Windows, CRAUDE presses Win+H for you. The pictures on this page come from joaoamorim.dev.
 

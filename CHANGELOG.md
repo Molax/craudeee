@@ -1,5 +1,15 @@
 # Novidades
 
+## 1.35.3 · 23 de dezembro de 2026
+
+- **Token diet de verdade.** No plano Max, o Claude Code carrega 32 mil tokens antes do seu primeiro oi e relê tudo a cada passo. Com o CRAUDE, a conversa começa com 12 mil: o que você não pediu fica na gaveta. Em uma tarde de trabalho medida, saiu 36% mais barato.
+- Precisa do que está na gaveta (publicar página no claude.ai, `/loop`, vários agentes)? É só pedir. Aparece o botão **Pegar e continuar**, e a conversa segue de onde estava, com tudo.
+- O Claude Code não gasta mais com sugestões e resumos que só apareciam no terminal escondido, nem com os dos ajudantes.
+- **`/code-review`:** o que a revisão achou aparece na conversa como uma lista fácil de ler, com o arquivo, a linha e quando o problema acontece.
+- **Adicionar assinatura:** fechar o VS Code no meio da instalação não faz o instalador rodar de novo sozinho.
+- Feito para o VS Code, agora provado também no Windsurf, no VSCodium e no Antigravity: acha o Codex instalado por eles, e as mensagens dizem o nome do programa em que você está.
+- No Cursor, procurar um arquivo na conversa ficou rápido.
+
 ## 1.35.2 · 23 de dezembro de 2026
 
 - **Adicionar assinatura** agora aceita também o Codex e o Antigravity. Se faltar instalar, o CRAUDE roda o instalador oficial, depois que você confirma, e abre o login.

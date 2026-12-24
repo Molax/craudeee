@@ -8,7 +8,7 @@
   },
   "homepage": "https://joaoamorim.dev",
   "publisher": "molax",
-  "version": "1.35.2",
+  "version": "1.35.3",
   "icon": "media/icone.png",
   "license": "SEE LICENSE IN LICENSE.txt",
   "pricing": "Free",
@@ -235,7 +235,7 @@
         "craude.saveTokens": {
           "type": "boolean",
           "default": true,
-          "description": "O Claude lê arquivo grande por partes, não despeja pastas inteiras na conversa, guarda em um arquivo a saída comprida de um comando e recebe menor a imagem gigante que você cola. Quando precisa do arquivo todo, ele lê. Os ajudantes não herdam o esforço que você escolhe para a conversa. Vale para conversas abertas a partir de agora."
+          "description": "O Claude lê arquivo grande por partes, não despeja pastas inteiras na conversa, guarda em um arquivo a saída comprida de um comando e recebe menor a imagem gigante que você cola. Quando precisa do arquivo todo, ele lê. Ferramentas raras (publicar página no claude.ai, /loop, vários agentes) ficam de fora até alguém pedir: mande /loop, ultracode ou \"ferramentas completas\" e elas voltam. Os ajudantes não herdam o esforço que você escolhe para a conversa. Vale para conversas abertas a partir de agora."
         },
         "craude.notices": {
           "type": "string",
