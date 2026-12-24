@@ -79,9 +79,9 @@ const OUTROS = [
     dica: g => `Antigravity, do Google: usou ${por(g.pct)} da semana. O Claude passa para ele áudio, vídeo e criação de imagem.`,
   },
   {
-    id: 'codex', nome: 'Codex', cor: 'color-mix(in srgb, var(--texto) 30%, #33363a)', sai: 'Sai do painel, e as próximas conversas não usam mais o Codex', sub: g => PLANO(g.plano),
+    id: 'codex', nome: 'Codex', cor: 'color-mix(in srgb, var(--texto) 30%, #33363a)', sai: 'Sai do painel, e as próximas conversas não usam mais o Codex', sub: g => (g.plano && g.plano !== 'free' && !g.win && !g.porque ? 'Código e imagem' : PLANO(g.plano)),
     parado: g => (g.porque === 'fora' ? ['entre no Codex', 'Clique para entrar com sua conta do ChatGPT, pelo navegador'] : g.porque === 'quebrado' ? ['o Codex não abre', 'Está instalado, mas não roda neste computador. Clique para instalar de novo'] : ['atualize o Codex', 'Clique para atualizar']),
-    dica: (g, agora) => `Codex, da OpenAI: usou ${por(g.pct)} ${g.mins === 10080 ? 'da semana' : g.mins === 300 ? 'do limite de 5 horas' : g.mins ? `do limite de ${Math.round(g.mins / 1440)} dias` : 'do limite'}.${g.cinco ? ` Limite de 5 horas: ${por(g.cinco.pct)}, zera ${hora(g.cinco.zera)}.` : ''}${agora - g.lido > 540 ? ` Lido há ${dur(agora - g.lido)}.` : ''}${g.plano && g.plano !== 'free' && !g.win ? ' Conversas novas passam para ele imagens (até 90% de uso) e a conferência de código de login, pagamento e dados (até 70%).' : ''}`,
+    dica: (g, agora) => `Codex, da OpenAI${g.plano ? `, ${PLANO(g.plano)}` : ''}: usou ${por(g.pct)} ${g.mins === 10080 ? 'da semana' : g.mins === 300 ? 'do limite de 5 horas' : g.mins ? `do limite de ${Math.round(g.mins / 1440)} dias` : 'do limite'}.${g.cinco ? ` Limite de 5 horas: ${por(g.cinco.pct)}, zera ${hora(g.cinco.zera)}.` : ''}${agora - g.lido > 540 ? ` Lido há ${dur(agora - g.lido)}.` : ''}${g.plano && g.plano !== 'free' && !g.win ? ' Conversas novas passam para ele imagens (até 90% de uso), as buscas no código e a conferência de código de login, pagamento e dados (até 70%).' : ''}`,
   },
 ]
 const [GEMINI, CODEX] = OUTROS
