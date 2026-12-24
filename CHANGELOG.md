@@ -1,5 +1,9 @@
 # Novidades
 
+## 1.35.4 · 24 de dezembro de 2026
+
+- **Bem mais leve na memória.** O CRAUDE guardava sem precisar o texto inteiro de cada conversa aberta. Uma conversa longa que ocupava 120 MB agora ocupa 6, e abre mais rápido.
+
 ## 1.35.3 · 23 de dezembro de 2026
 
 - **Token diet de verdade.** No plano Max, o Claude Code carrega 32 mil tokens antes do seu primeiro oi e relê tudo a cada passo. Com o CRAUDE, a conversa começa com 12 mil: o que você não pediu fica na gaveta. Em uma tarde de trabalho medida, saiu 36% mais barato.
