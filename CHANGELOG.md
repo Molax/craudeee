@@ -1,5 +1,14 @@
 # Novidades
 
+## 1.35.2 · 23 de dezembro de 2026
+
+- **Adicionar assinatura** agora aceita também o Codex e o Antigravity. Se faltar instalar, o CRAUDE roda o instalador oficial, depois que você confirma, e abre o login.
+- No Mac, a conversa abre logo depois de instalar o Claude, os avisos aparecem também dentro do VS Code, e as imagens de mais lugares abrem.
+- No Mac e no Linux, Ctrl+C com texto selecionado no terminal do Claude copia, em vez de parar o trabalho.
+- Procurar um arquivo com acento no nome agora acha.
+- Em modo restrito, a pasta aberta não escolhe mais a conta que o CRAUDE usa.
+- As mensagens antigas que você busca na caixa são só as da conta daquela conversa.
+
 ## 1.35.1 · 23 de dezembro de 2026
 
 - Atalhos novos: Alt+N abre uma conversa, Alt+P vai para a que espera você e Alt+Shift+M começa uma conversa por voz. Alt+M continua sendo o microfone. Eles aparecem na tela de conversa nova.

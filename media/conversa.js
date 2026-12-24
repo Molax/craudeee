@@ -148,7 +148,7 @@ const LUGAR = /^(?:[A-Za-z]:[\\/]|~\/|\/|\.{1,2}\/)|\.(?:png|jpe?g|gif|webp|svg|
 function achadas(i) {
   if (!vistas.has(i.n)) {
     const t = i.txt.replace(/```[\s\S]*?```/g, '')
-    const refs = [...t.matchAll(/`([^`\n]+)`|\]\(([^)\s]+)\)|((?:[A-Za-z]:\\|~\/|\/(?:home|mnt|tmp)\/)[^\s`"'<>()]+)/g)]
+    const refs = [...t.matchAll(/`([^`\n]+)`|\]\(([^)\s]+)\)|((?:[A-Za-z]:\\|~\/|\/(?:home|mnt|tmp|Users|Volumes|private|var)\/)[^\s`"'<>()]+)/g)]
       .map(m => m[1] || m[2] || m[3]).concat(t.match(COLADA) || []).map(r => r.trim().replace(/[.,;:]+$/, '')).filter(r => LUGAR.test(r) && !/^https?:/.test(r))
     vistas.set(i.n, [])
     if (refs.length) vs.postMessage({ tipo: 'ver', n: i.n, refs: [...new Set(refs)].slice(0, 12) })
@@ -422,7 +422,7 @@ function cabeca() {
   $('trava').hidden = info.chega || (!info.trava && !info.cego && !fora && !fechou)
   $('verTrava').hidden = fechou === 'fim'
   $('verTrava').textContent = fechou ? 'Continuar de onde parou' : fora ? info.solta ? 'Parar e continuar aqui' : 'Continuar aqui' : 'Ver terminal'
-  $('porque').innerHTML = fechou ? `Você fechou o terminal desta conversa${fechou === 'meio' ? ' e o Claude parou no meio' : '. Escreva e ele abre de novo'}.` : fora ? (info.solta ? deAntes(info.antes || {}) : 'Esta conversa está aberta em outra janela ou no terminal.') : info.cego ? 'O Claude respondeu, mas esta versão dele escreve de um jeito que o CRAUDE ainda não lê. A resposta está no terminal.' : info.estreia ? 'É a primeira vez que o Claude abre aqui. Clique em Ver terminal, responda o que ele pergunta e entre na sua conta.' : 'O Claude pode estar esperando uma escolha no terminal.'
+  $('porque').innerHTML = fechou === 'saiu' ? 'O Claude parou no meio do trabalho.' : fechou ? `Você fechou o terminal desta conversa${fechou === 'meio' ? ' e o Claude parou no meio' : '. Escreva e ele abre de novo'}.` : fora ? (info.solta ? deAntes(info.antes || {}) : 'Esta conversa está aberta em outra janela ou no terminal.') : info.cego ? 'O Claude respondeu, mas esta versão dele escreve de um jeito que o CRAUDE ainda não lê. A resposta está no terminal.' : info.estreia ? 'É a primeira vez que o Claude abre aqui. Clique em Ver terminal, responda o que ele pergunta e entre na sua conta.' : 'O Claude pode estar esperando uma escolha no terminal.'
   pintaBarra()
 }
 const deAntes = a => a.pergunta ? 'O Claude parou numa pergunta que não dá mais para responder. Use “Parar e continuar aqui”.' : a.marcado ? 'O Claude marcou de continuar sozinho mais tarde. O que você escrever espera ele acabar. Para não esperar, use “Parar e continuar aqui”.' : `${a.fundo ? 'Algo ainda roda ao fundo' : 'Ainda trabalha'}${a.desde ? `, há <time data-desde="${a.desde}">${relogio(a.desde) || 'pouco'}</time>` : ''}${a.ajudantes ? `, com ${a.ajudantes > 1 ? a.ajudantes + ' ajudantes' : '1 ajudante'}` : ''}. Escreva: vai em seguida.`

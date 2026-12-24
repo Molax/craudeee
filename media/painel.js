@@ -48,7 +48,7 @@ function veredito(c, r, geral) {
   if (c.cinco && c.cinco.pct >= 100) return ['grave', 'Limite de 5 horas cheio', `${na}volta ${hora(c.cinco.zera)}`]
   const passo = r == null || some('ritmo') ? '' : `Ritmo ${r.toFixed(1).replace('.', ',')}x`
   if (l && c.previsao.agora.acaba) return [r >= 1.1 ? nivel(r, 1.1, 1.4) : 'alerta', passo || 'Acaba antes de zerar', `${na}acaba ${hora(c.previsao.agora.acaba)}`]
-  if (r >= 1.1) return [nivel(r, 1.1, 1.4), passo || 'Acaba antes de zerar', !some('todas') && daoConta(geral.l).length > 1 ? '' : 'nesse ritmo acaba antes de zerar']
+  if (r >= 1.1) return [nivel(r, 1.1, 1.4), passo || 'Acaba antes de zerar', COMPLETA && !some('todas') && daoConta(geral.l).length > 1 ? '' : 'nesse ritmo acaba antes de zerar']
   if (!geral.min && !geral.sem_registro && !geral.vps && !geral.agentes.some(a => a.roda)) return ['', 'Nada rodando', '']
   if (c.semLimite) return ['bom', 'Tudo normal', 'sem limite da semana']
   if (!l && c.desligado) return ['', 'Limite não lido', 'a leitura está desligada nas configurações']
@@ -58,12 +58,12 @@ function veredito(c, r, geral) {
 
 const MAIS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>'
 
-const PECAS = [['ritmo', 'Ritmo do gasto'], ['gasto', 'Tokens por minuto'], ['todas', 'Todas as contas juntas'], ['contas', 'Limite de cada conta'], ['emails', 'E-mail das contas'], ['agentes', 'Ajudantes de cada conversa'], ['aviso', 'Aviso de que Ultracode e Máximo gastam mais']]
+const PECAS = [['ritmo', 'Ritmo do gasto'], ['gasto', 'Gasto por minuto'], ...(COMPLETA ? [['todas', 'Todas as contas juntas']] : []),['contas', 'Limite de cada conta'], ['emails', 'E-mail das contas'], ['agentes', 'Ajudantes de cada conversa'], ['aviso', 'Aviso de que Ultracode e Máximo gastam mais']]
 const some = p => (gosto.some || []).includes(p)
 const icone = (k, diz, d, liga, txt = '') => `<button class="lapis" data-${k} data-k="${k}" title="${diz}${liga ? ' (ligado)' : ''}" aria-label="${diz}"${liga == null ? '' : ` aria-pressed="${liga}"`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>${txt}</button>`
 const vez = (a, b) => {
   const p = o => { const i = (gosto.ordem || []).indexOf(o.id); return i < 0 ? 99 : i }
-  return p(a) - p(b) || vence(a) - vence(b)
+  return p(a) - p(b) || (COMPLETA ? vence(a) - vence(b) : a.nome.localeCompare(b.nome))
 }
 const semEntrar = o => /^está/.test((eu.login || {})[o.id])
 const parada = o => semEntrar(o) || !!(o.limite && o.limite.fora)
@@ -75,12 +75,12 @@ const PLANO = p => 'ChatGPT' + (!p ? '' : p === 'free' ? ' grátis' : p === 'go'
 const OUTROS = [
   {
     id: 'gemini', nome: 'Gemini', cor: '#4a6484', sai: 'Sai do painel, e as próximas conversas não usam mais o Gemini', sub: () => 'Áudio, vídeo e imagem',
-    parado: g => (g.porque === 'fora' ? ['entre no Antigravity', `Abra um terminal, rode ${g.terminal} e entre com sua conta do Google`] : g.porque === 'quebrado' ? ['o Antigravity não abre', 'Está instalado, mas não roda neste computador. Instale de novo pelo site antigravity.google'] : ['atualize o Antigravity', `Abra um terminal e rode: ${g.terminal || 'agy'} update`]),
+    parado: g => (g.porque === 'fora' ? ['entre no Antigravity', 'Clique para entrar com sua conta do Google, pelo navegador'] : g.porque === 'quebrado' ? ['o Antigravity não abre', 'Está instalado, mas não roda neste computador. Clique para instalar de novo'] : ['atualize o Antigravity', 'Clique para atualizar']),
     dica: g => `Antigravity, do Google: usou ${por(g.pct)} da semana. O Claude passa para ele áudio, vídeo e criação de imagem.`,
   },
   {
     id: 'codex', nome: 'Codex', cor: 'color-mix(in srgb, var(--texto) 30%, #33363a)', sai: 'Sai do painel, e as próximas conversas não usam mais o Codex', sub: g => PLANO(g.plano),
-    parado: g => (g.porque === 'fora' ? ['entre no Codex', 'Abra o Codex, no terminal ou no VS Code, e entre com sua conta do ChatGPT'] : g.porque === 'quebrado' ? ['o Codex não abre', 'Está instalado, mas não roda neste computador. Instale de novo pelo site developers.openai.com/codex'] : ['atualize o Codex', 'Atualize o Codex pelo mesmo caminho que você usou para instalar']),
+    parado: g => (g.porque === 'fora' ? ['entre no Codex', 'Clique para entrar com sua conta do ChatGPT, pelo navegador'] : g.porque === 'quebrado' ? ['o Codex não abre', 'Está instalado, mas não roda neste computador. Clique para instalar de novo'] : ['atualize o Codex', 'Clique para atualizar']),
     dica: (g, agora) => `Codex, da OpenAI: usou ${por(g.pct)} ${g.mins === 10080 ? 'da semana' : g.mins === 300 ? 'do limite de 5 horas' : g.mins ? `do limite de ${Math.round(g.mins / 1440)} dias` : 'do limite'}.${g.cinco ? ` Limite de 5 horas: ${por(g.cinco.pct)}, zera ${hora(g.cinco.zera)}.` : ''}${agora - g.lido > 540 ? ` Lido há ${dur(agora - g.lido)}.` : ''}${g.plano && g.plano !== 'free' && !g.win ? ' Conversas novas passam para ele imagens (até 90% de uso) e a conferência de código de login, pagamento e dados (até 70%).' : ''}`,
   },
 ]
@@ -118,7 +118,8 @@ function outro(o, agora) {
   const cheia5 = gosto.compacto && g.cinco && g.cinco.pct >= 100
   const zera = g.zera ? `zera ${quando(g.zera, agora)}` : ''
   const diz = parado ? parado[0] : g.pct >= 100 && g.zera ? `cheia, volta ${quando(g.zera, agora)}` : cheia5 ? `5 horas cheias, volta ${quando(g.cinco.zera, agora)}` : g.mins === 300 && zera ? `5 horas, ${zera}` : zera
-  return junto(`<div class="conta" title="${esc(parado ? parado[1] : o.dica(g, agora))}">${placa(o, o.id)}<span class="meio">${diz ? `<span class="diz${g.pct >= 100 || cheia5 ? ' grave' : ''}">${diz}</span>` : ''}${g.velha ? '' : `<i class="regua" style="--p:${Math.min(100, g.pct)}%;--v:0%"></i>`}</span>${g.velha ? '' : `<b class="num ${nivel(g.pct, 90, 100)}">${por(g.pct)}</b>`}<i class="mais vaga"></i>${g.cinco && !gosto.compacto ? barra5(g.cinco, agora) : ''}</div>`,
+  const [abre, fecha] = parado ? [`button data-assina="${o.id}" data-k="o${o.id}"`, 'button'] : ['div', 'div']
+  return junto(`<${abre} class="conta" title="${esc(parado ? parado[1] : o.dica(g, agora))}">${placa(o, o.id)}<span class="meio">${diz ? `<span class="diz${g.pct >= 100 || cheia5 ? ' grave' : ''}">${diz}</span>` : ''}${g.velha ? '' : `<i class="regua" style="--p:${Math.min(100, g.pct)}%;--v:0%"></i>`}</span>${g.velha ? '' : `<b class="num ${nivel(g.pct, 90, 100)}">${por(g.pct)}</b>`}<i class="mais vaga"></i>${g.cinco && !gosto.compacto ? barra5(g.cinco, agora) : ''}</${fecha}>`,
     gosto.compacto ? '' : `<div class="quem"><span>${o.sub(g)}</span>${tirar(o, arrumando ? o.id : 'f' + o.id)}</div>`)
 }
 function linha(o, so, agora) {
@@ -146,7 +147,7 @@ const contas = (l, agora) => `<section class="contas${l.some(o => o.nome.length 
 const daoConta = l => l.filter(o => o.limite && !parada(o) && !o.semLimite)
 function total(contas, agora) {
   const l = daoConta(contas)
-  if (l.length < 2) return ''
+  if (l.length < 2 || !COMPLETA) return ''
   const usou = o => Math.min(100, o.limite.pct)
   const pct = l.reduce((t, o) => t + usou(o), 0) / l.length
   const ph = l.reduce((t, o) => t + ((o.previsao && o.previsao.agora.ph) || 0), 0)
@@ -173,13 +174,13 @@ function juntas(c, todas) {
 function vazao(c) {
   const vivo = c.serie[c.serie.length - 1]
   const max = Math.max(1, ...c.serie)
-  const dica = `Gasto no último minuto. Média de 10 minutos: ${k(c.min)}. O que o Claude relê do que já sabia conta só um décimo.${c.vps_min ? ` Na VPS: ${k(c.vps_min)} por minuto.` : ''}`
+  const dica = `Gasto no último minuto. Média de 10 minutos: ${k(c.min)}. O que o Claude escreve pesa mais, e o que ele relê pesa menos.${c.vps_min ? ` Em outro computador: ${k(c.vps_min)} por minuto.` : ''}`
   return `<span class="gasto" title="${esc(dica)}"><span class="num"><b>${k(vivo)}</b>/min</span><span class="serie">${c.serie.slice(-30).map(v => `<i style="height:${(v / max) * 100}%"></i>`).join('')}</span></span>`
 }
 
 function quantas(c, n) {
   const conta = f => c.agentes.filter(f).length
-  const l = [[conta(a => a.tipo === 'ajudante' && !a.onde), 'de dentro das conversas'], [conta(a => a.tipo === 'robo' && !a.onde) + c.sem_registro, 'rodando sozinhos neste PC'], [c.vps || conta(a => a.onde), 'na VPS']].filter(x => x[0])
+  const l = [[conta(a => a.tipo === 'ajudante' && !a.onde), 'de dentro das conversas'], [conta(a => a.tipo === 'robo' && !a.onde) + c.sem_registro, 'rodando sozinhos neste PC'], [c.vps || conta(a => a.onde), 'em outro computador']].filter(x => x[0])
   const ag = l.reduce((t, x) => t + x[0], 0)
   return `<span title="${l.map(x => x.join(' ')).join(', ')}">${n ? falas(n) : 'Nenhuma conversa'}${ag ? `, ${agentes(ag)}` : ''}</span>`
 }
@@ -233,7 +234,7 @@ function cartoes(c, serve) {
 }
 function maisUma() {
   const [diz, dica] = eu.assinando ? [`Termine o login da ${eu.assinando}`, 'O navegador está esperando você. Clique para ver o terminal desse login']
-    : eu.parou ? [`Continuar o login da ${eu.parou}`, 'Esse login parou no meio. Clique para continuar, ou para dar outro nome'] : ['Adicionar assinatura', 'Entrar com mais uma conta do Claude, pelo navegador']
+    : eu.parou ? [`Continuar o login da ${eu.parou}`, 'Esse login parou no meio. Clique para continuar, ou para dar outro nome'] : ['Adicionar assinatura', 'Mais uma conta do Claude, o Codex ou o Antigravity']
   return `<button class="soma1" data-assina data-k="assina" title="${dica}">${MAIS}<span>${esc(diz)}</span></button>`
 }
 function rotulo(o, n) {
@@ -251,7 +252,7 @@ function lista(c, recentes, agora) {
     return dela.length ? `<div class="grupo" data-k="w${esc(o.id)}"${o.cor ? ` style="--k:${o.cor}"` : ''}>${rotulo(o, dela.length)}${html(dela)}</div>` : ''
   }).join('')
   const achadas = acha ? recentes.filter(x => serve(x.nome, x.pasta, x.conta.nome)).map(x => item(x, agora)).join('') : ''
-  const topo = busca == null ? `<h2>${quantas(c, cards.length)}${botaoPasta()}${cards.length + recentes.length ? icone('busca', 'Achar uma conversa pelo nome (Ctrl+F)', 'M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0zM10.3 10.3l3.4 3.4') : ''}${icone('compacto', 'Modo compacto: cabe mais na tela', 'M3 8h10M8 1.8v3.4M6.2 3.6 8 5.4l1.8-1.8M8 14.2v-3.4M6.2 12.4 8 10.6l1.8 1.8', gosto.compacto === true)}${icone('daltonico', 'Cores para daltônicos', 'M1.6 8S3.9 3.9 8 3.9 14.4 8 14.4 8 12.1 12.1 8 12.1 1.6 8 1.6 8zM9.9 8a1.9 1.9 0 1 1-3.8 0 1.9 1.9 0 0 1 3.8 0z', gosto.daltonico === true)}${icone('edita', 'Mudar as contas, a ordem e o que aparece aqui', 'm3 13 .6-2.8 7-7a1.2 1.2 0 0 1 1.7 0l.5.5a1.2 1.2 0 0 1 0 1.7l-7 7z')}${eu.solto ? icone('lado', LADO, 'M2.5 3.5h11v9h-11zM6 3.5v9M12 8H8.4M9.9 6.4 8.3 8l1.6 1.6', undefined, `<span>${LADO}</span>`) : APP ? icone('casa', 'Mais opções', 'M4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM8.5 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM13 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z') : eu.topo ? '' : icone('solta', 'Soltar o painel em uma janela só dele', 'M7 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9M9.5 2.5h4v4M13.5 2.5 7.8 8.2')}</h2>`
+  const topo = busca == null ? `<h2>${quantas(c, cards.length)}${botaoPasta()}${cards.length + recentes.length ? icone('busca', `Achar uma conversa pelo nome (${/Mac/.test(navigator.platform) ? 'Cmd' : 'Ctrl'}+F)`, 'M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0zM10.3 10.3l3.4 3.4') : ''}${icone('compacto', 'Modo compacto: cabe mais na tela', 'M3 8h10M8 1.8v3.4M6.2 3.6 8 5.4l1.8-1.8M8 14.2v-3.4M6.2 12.4 8 10.6l1.8 1.8', gosto.compacto === true)}${icone('daltonico', 'Cores para daltônicos', 'M1.6 8S3.9 3.9 8 3.9 14.4 8 14.4 8 12.1 12.1 8 12.1 1.6 8 1.6 8zM9.9 8a1.9 1.9 0 1 1-3.8 0 1.9 1.9 0 0 1 3.8 0z', gosto.daltonico === true)}${icone('edita', 'Mudar as contas, a ordem e o que aparece aqui', 'm3 13 .6-2.8 7-7a1.2 1.2 0 0 1 1.7 0l.5.5a1.2 1.2 0 0 1 0 1.7l-7 7z')}${eu.solto ? icone('lado', LADO, 'M2.5 3.5h11v9h-11zM6 3.5v9M12 8H8.4M9.9 6.4 8.3 8l1.6 1.6', undefined, `<span>${LADO}</span>`) : APP ? icone('casa', 'Mais opções', 'M4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM8.5 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM13 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z') : eu.topo ? '' : icone('solta', 'Soltar o painel em uma janela só dele', 'M7 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9M9.5 2.5h4v4M13.5 2.5 7.8 8.2')}</h2>`
     : `<h2><input class="busca" data-k="busca" placeholder="Nome da conversa" aria-label="Achar uma conversa pelo nome" spellcheck="false" value="${esc(busca)}"><button class="pronto" data-busca data-k="fecha">Fechar</button></h2>`
   return `<section class="abertas">${topo}<div class="cartoes" data-k="lista">${grupos + (achadas && `<div class="velhas" data-k="w">${achadas}</div>`) || (acha ? '<div class="fraco">Nenhuma conversa com esse nome.</div>' : busca == null && !c.agentes.length && !c.sem_registro && !c.vps ? '<div class="fraco">Silêncio não gasta token.</div>' : '')}</div></section>`
 }
@@ -267,7 +268,7 @@ function arruma({ l, fora }) {
   const contas = l.map(o => so ? fixa(o, '') : `<div class="pega" role="group" tabindex="0" data-conta="${esc(o.id)}" data-k="o${esc(o.id)}" aria-label="${esc(o.nome)}, use as setas para mudar a ordem" title="Arraste, ou use as setas do teclado"><i class="alca" aria-hidden="true"></i>${placa(o)}${tirar(o, 'f' + o.id)}</div>`)
   const saidas = [...fora, ...OUTROS.filter(o => eu[o.id] && eu[o.id].fora)].map(voltar)
   const partes = [
-    (!so || aqui.length > 0) && [so ? 'Contas' : 'Ordem das contas', `<div class="ordem">${contas.join('')}${aqui.map(o => fixa(o, tirar(o, 'f' + o.id))).join('')}</div>`, !so && gosto.ordem ? '<button class="pronto" data-automatica data-k="auto" title="Volta a ordem de antes: primeiro a que zera antes">Automática</button>' : ''],
+    (!so || aqui.length > 0) && [so ? 'Contas' : 'Ordem das contas', `<div class="ordem">${contas.join('')}${aqui.map(o => fixa(o, tirar(o, 'f' + o.id))).join('')}</div>`, !so && gosto.ordem ? '<button class="pronto" data-automatica data-k="auto" title="Volta a ordem de antes' + (COMPLETA ? ': primeiro a que zera antes' : '') + '">Automática</button>' : ''],
     saidas.length && ['Fora do painel', `<div class="ordem">${saidas.join('')}</div>`, ''],
     ['O que mostrar aqui', `<div>${PECAS.filter(p => p[0] === 'todas' ? !so : !['agentes', 'emails'].includes(p[0]) || !gosto.compacto).map(([id, nome]) => `<button class="peca" role="switch" aria-checked="${!some(id)}" data-peca="${id}" data-k="p${id}"><span>${(so && { contas: 'Limite da semana', emails: 'E-mail da conta' }[id]) || nome}</span><i></i></button>`).join('')}</div>`, ''],
   ].filter(Boolean)
@@ -301,7 +302,7 @@ function tela(m) {
   const geral = juntas(c, todas)
   const varias = geral.l.length > 1
   raiz.style.setProperty('--n', Math.max(eu.gemini && !eu.gemini.fora ? 6 : 5, ...geral.l.map(o => o.nome.length)))
-  const r = ritmo(geral.l, agora)
+  const r = ritmo(COMPLETA ? geral.l : [e.contas[eu.nova] || c], agora)
   const [cls, titulo, frase] = veredito(e.contas[eu.nova] || c, r, geral)
   const abertas = new Set(geral.agentes.map(a => a.sid))
   const recentes = Object.entries(e.mapa)
@@ -453,7 +454,7 @@ raiz.addEventListener('click', ev => {
   if ('edita' in b.dataset) return (arrumando = !arrumando), (apertado = false), doTopo(), desenha()
   if ('busca' in b.dataset) return procura(busca == null)
   for (const q of ['compacto', 'daltonico']) if (q in b.dataset) return guarda({ [q]: !gosto[q] })
-  if ('assina' in b.dataset) return vs.postMessage({ tipo: 'assina' })
+  if ('assina' in b.dataset) return vs.postMessage({ tipo: 'assina', qual: b.dataset.assina || undefined })
   if ('abrefora' in b.dataset) return vs.postMessage({ tipo: 'abrefora' })
   if ('solta' in b.dataset || 'lado' in b.dataset) return anota(), vs.postMessage({ tipo: 'solta' in b.dataset ? 'solta' : 'lado' })
   if ('casa' in b.dataset) return vs.postMessage({ tipo: 'casa', faz: 'mais' })

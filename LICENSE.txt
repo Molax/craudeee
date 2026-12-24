@@ -16,7 +16,7 @@ As lojas em que nós publicamos o CRAUDE podem guardar, exibir e distribuir as c
 
 O CRAUDE é entregue como está, sem garantia. Até onde a lei permite, não respondemos por danos causados pelo uso. Nada aqui tira direitos que a lei garante a você.
 
-Partes feitas por outros têm as próprias licenças, que valem para elas. Quando vêm no pacote, estão em casa/editor/LICENSE e casa/editor/ThirdPartyNotices.txt.
+Partes feitas por outros têm as próprias licenças, que valem para elas.
 
 Projeto independente, não é feito pela Anthropic.
 
@@ -40,6 +40,6 @@ The stores where we publish CRAUDE may store, display and distribute the copies 
 
 CRAUDE is provided "as is", without warranty of any kind. To the extent permitted by law, we are not liable for damages arising from its use. Nothing here removes rights the law gives you.
 
-Parts made by others are under their own licenses, which prevail for those parts. When they come in the package, see casa/editor/LICENSE and casa/editor/ThirdPartyNotices.txt.
+Parts made by others are under their own licenses, which prevail for those parts.
 
 Independent project, not made by Anthropic.

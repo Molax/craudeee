@@ -1,14 +1,14 @@
 {
   "name": "craude",
   "displayName": "CRAUDE",
-  "description": "O primo econômico do Claude: token diet medida, limite à vista e tela em português no VS Code. Feito por João Amorim, dev sênior, 14+ anos. Grátis. Independent, not made by Anthropic. Sends us nothing; your text goes to Anthropic (also in background) and to Google/OpenAI if you use their tools.",
+  "description": "O primo econômico do Claude: token diet medida, limite à vista e tela em português no VS Code. Feito por João Amorim, dev sênior, 14+ anos. Grátis. Independent, not made by Anthropic. Sends us nothing; your text goes to Anthropic (also in background) and to Google/OpenAI if you have their tools.",
   "author": {
     "name": "João Amorim",
     "url": "https://joaoamorim.dev"
   },
   "homepage": "https://joaoamorim.dev",
   "publisher": "molax",
-  "version": "1.35.1",
+  "version": "1.35.2",
   "icon": "media/icone.png",
   "license": "SEE LICENSE IN LICENSE.txt",
   "pricing": "Free",
@@ -183,6 +183,12 @@
         "when": "config.craude.ctrlCOnlyCopies && terminalFocus && craude.terminalClaude && !terminalTextSelected && !terminalTextSelectedInFocused"
       },
       {
+        "mac": "ctrl+c",
+        "linux": "ctrl+c",
+        "command": "workbench.action.terminal.copySelection",
+        "when": "config.craude.ctrlCOnlyCopies && terminalFocus && craude.terminalClaude && terminalTextSelected"
+      },
+      {
         "key": "ctrl+`",
         "command": "workbench.action.terminal.new",
         "when": "craude.soNossos && !terminalFocus && !view.terminal.visible"
@@ -205,7 +211,7 @@
         "craude.ctrlCOnlyCopies": {
           "type": "boolean",
           "default": true,
-          "description": "No terminal do Claude, Ctrl+C só copia e nunca para o trabalho. Para parar, use Parar ou Esc."
+          "description": "Em um terminal com o Claude aberto, também o que você mesmo abriu, Ctrl+C só copia e não para o trabalho. Para parar, use Parar ou Esc."
         },
         "craude.shortAnswers": {
           "type": "boolean",

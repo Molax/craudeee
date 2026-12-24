@@ -4,13 +4,13 @@
 
 **[Instalar pela loja do VS Code](https://marketplace.visualstudio.com/items?itemName=molax.craude)** · [baixar o pacote (.vsix)](https://github.com/Molax/craudeee/releases/latest/download/craude.vsix)
 
-![O painel com as contas e as conversas, ao lado de uma conversa com os passos e a resposta](https://joaoamorim.dev/craude/loja-1.webp)
+![O painel com as contas e as conversas, ao lado de uma conversa com os passos e a resposta](https://joaoamorim.dev/craude/loja-1.webp?v=1.35.2)
 
 Uma tela fácil de ler, em português, para o Claude Code dentro do VS Code. Quem trabalha continua sendo o primo famoso; o CRAUDE segura a carteira. É grátis e independente: **não é feito pela Anthropic**. [In English](#in-english)
 
 ## Token diet: a conta do primo
 
-![A conversa enchendo, com o quanto já gastou à vista](https://joaoamorim.dev/craude/loja-2.webp)
+![A notinha com 17% e 14% ao lado da conversa, onde você escolhe até onde ela cresce](https://joaoamorim.dev/craude/loja-2.webp?v=1.35.2)
 
 | De onde vem | Quanto | Como medimos |
 |---|---|---|
@@ -23,13 +23,13 @@ Os 17% não se somam com os 14%: o primo é econômico, não é mágico.
 
 ## O limite em cima da mesa
 
-![O painel com o limite da semana e o das 5 horas](https://joaoamorim.dev/craude/loja-3.webp)
+![O painel com o limite da semana e o das 5 horas](https://joaoamorim.dev/craude/loja-3.webp?v=1.35.2)
 
-Quanto você já usou, quando volta a zero e se dá até lá. Acabou no meio? A conversa diz a hora e, se você quiser, continua sozinha.
+Quanto você já usou, quando volta a zero e se dá até lá: do Claude e, se você assina, do Codex e do Antigravity. Acabou no meio? A conversa diz a hora e quase sempre continua sozinha; quando não, um botão deixa isso marcado.
 
 ## Agilidade: mande e vá passar um café
 
-![Uma permissão que virou botão e uma mensagem na fila](https://joaoamorim.dev/craude/loja-4.webp)
+![Uma permissão que virou botão, uma mensagem na fila e os quatro atalhos](https://joaoamorim.dev/craude/loja-4.webp?v=1.35.2)
 
 - Cada passo em palavras simples, e a resposta já desenhada: tabela, foto, página, o que mudou.
 - Permissão e pergunta viram botão. Mensagem nova entra na fila.
@@ -65,15 +65,15 @@ Precisa do VS Code 1.90 e do [Claude Code](https://code.claude.com/docs/pt/setup
 ## Bom saber
 
 - **Onde funciona.** No Windows com WSL ele é usado todo dia. No Linux e no Windows sem WSL, passa nos testes, mas falta uso. No Mac, ainda falta testar em um de verdade. Conte como foi: contato@joaoamorim.dev.
-- **O que muda no VS Code.** As abas encolhem e passam para outra linha, e Ctrl+C só copia em um terminal com o Claude. Ao desinstalar, volta ao que era.
+- **O que muda no VS Code.** As abas encolhem e passam para outra linha, e Ctrl+C só copia em um terminal com o Claude, também no que você mesmo abriu. Ao desinstalar, volta ao que era.
 - **O que gasta.** Dar um nome curto a cada conversa usa um pouco do Haiku, o modelo menor. Para desligar: `craude.liveTitles`.
-- **Gemini e Codex** ajudam sozinhos, se você já tem. Para parar, clique em **Tirar**, no painel.
-- **Privacidade.** Para nós não vem nada, e ele nunca abre a chave do seu login. [O que vai para quem, e quando](https://joaoamorim.dev/craude/privacidade.html).
+- **Codex e Antigravity.** Clique em **Adicionar assinatura** e escolha: o primo instala, se faltar, abre o login e põe o limite no painel. Daí em diante eles ajudam o Claude. Para parar, clique em **Tirar**. No Windows sem WSL, isso vale para as conversas novas: feche as que já estavam abertas.
+- **Privacidade.** Para nós não vem nada, e ele não usa, não copia nem envia a chave do seu login. [O que vai para quem, e quando](https://joaoamorim.dev/craude/privacidade.html).
 
 ## In English
 
 CRAUDE is a free screen, in Brazilian Portuguese, for the Claude Code already on your computer, with your own login. Independent project: not made, endorsed or sponsored by Anthropic, Google, OpenAI or Microsoft.
 
-**Your data.** We receive nothing: no telemetry, no account with us. What you write and what Claude reads go to Anthropic through your own Claude Code. In the background, at most every 10 minutes, a summary of your last requests also goes there to name the conversation (`craude.liveTitles` turns it off), and your login is checked. If Google Antigravity or OpenAI Codex is installed, CRAUDE asks it for your quota, and Claude may send it audio, video, picture requests, questions or code to review (**Tirar**, in the panel, turns each one off). Picking a Git folder runs `git fetch`. The microphone uses Windows' or your Mac's own dictation. The pictures on this page come from joaoamorim.dev.
+**Your data.** We receive nothing: no telemetry, no account with us. What you write and what Claude reads go to Anthropic through your own Claude Code. In the background, at most every 10 minutes, the conversation's titles and a summary of your last requests and steps also go there, to give it a name (`craude.liveTitles` turns it off), and your login is checked. If Google Antigravity or OpenAI Codex is installed, CRAUDE asks it for your quota, and Claude may send it audio, video, picture requests, questions or code to review (**Tirar**, in the panel, turns each one off; on Windows without WSL, only for new conversations). Picking a Git folder runs `git fetch`. The microphone uses Windows' or your Mac's own dictation: on Windows, CRAUDE presses Win+H for you. The pictures on this page come from joaoamorim.dev.
 
-**Your computer.** CRAUDE runs `claude`, `git` and tools of your system, gives Claude Code extra instructions only in its own conversations, and keeps usage numbers, names and pasted pictures in `~/.cache/craude`. It installs nothing by itself. [Full privacy policy, and everything it runs and changes](https://joaoamorim.dev/craude/privacidade.html#in-english).
+**Your computer.** CRAUDE runs `claude`, `git` and tools of your system, gives Claude Code extra instructions only in its own conversations, and keeps usage numbers, names, account e-mails and pasted pictures in `~/.cache/craude`. Messages waiting to be sent, and the permission requests of about the last day, stay in VS Code's own storage. It installs nothing by itself: **Adicionar assinatura** runs OpenAI's or Google's own installer only after you click **Instalar**. [Full privacy policy, and everything it runs and changes](https://joaoamorim.dev/craude/privacidade.html#in-english).
