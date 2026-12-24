@@ -1,0 +1,79 @@
+# CRAUDE
+
+**O primo econômico do Claude.** O famoso fala inglês e gasta sem olhar. Este fala português e confere a conta.
+
+**[Instalar pela loja do VS Code](https://marketplace.visualstudio.com/items?itemName=molax.craude)** · [baixar o pacote (.vsix)](https://github.com/Molax/craudeee/releases/latest/download/craude.vsix)
+
+![O painel com as contas e as conversas, ao lado de uma conversa com os passos e a resposta](https://joaoamorim.dev/craude/loja-1.webp)
+
+Uma tela fácil de ler, em português, para o Claude Code dentro do VS Code. Quem trabalha continua sendo o primo famoso; o CRAUDE segura a carteira. É grátis e independente: **não é feito pela Anthropic**. [In English](#in-english)
+
+## Token diet: a conta do primo
+
+![A conversa enchendo, com o quanto já gastou à vista](https://joaoamorim.dev/craude/loja-2.webp)
+
+| De onde vem | Quanto | Como medimos |
+|---|---|---|
+| Responde curto e lê só o pedaço que precisa | **17% mais barato** por pedido | Três tarefas, 12 vezes cada, com e sem o CRAUDE. O resultado continuou certo. |
+| Resume a conversa antes de virar novela | **14% mais barato** | Quase 300 conversas de verdade, refeitas com resumo aos 250 mil tokens em vez dos 400 mil do Claude Code. Não conta o que ele relê depois. |
+| Olhar o painel o dia inteiro | **0 token** | Ele lê o que o Claude Code já gravou no seu computador. |
+| O CRAUDE | **R$ 0** | Não achamos jeito de baixar mais. |
+
+Os 17% não se somam com os 14%: o primo é econômico, não é mágico.
+
+## O limite em cima da mesa
+
+![O painel com o limite da semana e o das 5 horas](https://joaoamorim.dev/craude/loja-3.webp)
+
+Quanto você já usou, quando volta a zero e se dá até lá. Acabou no meio? A conversa diz a hora e, se você quiser, continua sozinha.
+
+## Agilidade: mande e vá passar um café
+
+![Uma permissão que virou botão e uma mensagem na fila](https://joaoamorim.dev/craude/loja-4.webp)
+
+- Cada passo em palavras simples, e a resposta já desenhada: tabela, foto, página, o que mudou.
+- Permissão e pergunta viram botão. Mensagem nova entra na fila.
+- Deu errado? Volte a conversa, os arquivos ou os dois.
+- Um aviso chama você quando ele termina ou precisa de resposta.
+
+| Tecla | No Mac | O que faz |
+|---|---|---|
+| Alt+N | Ctrl+Option+N | Nova conversa |
+| Alt+P | Ctrl+Option+P | A conversa que espera você |
+| Alt+M | Option+M | Falar em vez de escrever |
+| Alt+Shift+M | Option+Shift+M | Conversa por voz |
+
+## Código de sênior
+
+**Feito por João Amorim, engenheiro de software sênior: mais de 14 anos de estrada, onze produtos no ar em seis meses.**
+
+- **Leve.** 250 KB, nenhuma biblioteca de fora, nenhum rastreador. Quatro conversas trabalhando usam cerca de 2% de um núcleo do processador.
+- **Testado.** Mais de 30 baterias automáticas e um VS Code de verdade usado do começo ao fim.
+- **Medido.** Cada economia foi provada em conversa de verdade. A que não economizou saiu, mesmo já pronta.
+- **À vista.** O código está no [GitHub](https://github.com/Molax/craudeee), para você conferir o que o primo anda fazendo.
+
+Gostou do cuidado? Os outros moram em **[joaoamorim.dev](https://joaoamorim.dev)**, e o próximo pode ser o seu.
+
+## Instalar
+
+1. Em **Extensões** (Ctrl+Shift+X; no Mac, Cmd+Shift+X), procure por **CRAUDE** e clique em **Instalar**.
+2. Abra a pasta do seu projeto e confie nela, se o VS Code perguntar.
+3. Clique no ícone do CRAUDE, na barra ao lado, e em **Nova conversa**.
+
+Precisa do VS Code 1.90 e do [Claude Code](https://code.claude.com/docs/pt/setup) 2.1.315, ou mais novos, e de uma conta do Claude (plano pago ou API). Primeira vez do Claude neste computador? Na conversa, clique em **Ver terminal** e entre na sua conta. Seu Claude fica no WSL? Abra antes uma pasta do WSL.
+
+## Bom saber
+
+- **Onde funciona.** No Windows com WSL ele é usado todo dia. No Linux e no Windows sem WSL, passa nos testes, mas falta uso. No Mac, ainda falta testar em um de verdade. Conte como foi: contato@joaoamorim.dev.
+- **O que muda no VS Code.** As abas encolhem e passam para outra linha, e Ctrl+C só copia em um terminal com o Claude. Ao desinstalar, volta ao que era.
+- **O que gasta.** Dar um nome curto a cada conversa usa um pouco do Haiku, o modelo menor. Para desligar: `craude.liveTitles`.
+- **Gemini e Codex** ajudam sozinhos, se você já tem. Para parar, clique em **Tirar**, no painel.
+- **Privacidade.** Para nós não vem nada, e ele nunca abre a chave do seu login. [O que vai para quem, e quando](https://joaoamorim.dev/craude/privacidade.html).
+
+## In English
+
+CRAUDE is a free screen, in Brazilian Portuguese, for the Claude Code already on your computer, with your own login. Independent project: not made, endorsed or sponsored by Anthropic, Google, OpenAI or Microsoft.
+
+**Your data.** We receive nothing: no telemetry, no account with us. What you write and what Claude reads go to Anthropic through your own Claude Code. In the background, at most every 10 minutes, a summary of your last requests also goes there to name the conversation (`craude.liveTitles` turns it off), and your login is checked. If Google Antigravity or OpenAI Codex is installed, CRAUDE asks it for your quota, and Claude may send it audio, video, picture requests, questions or code to review (**Tirar**, in the panel, turns each one off). Picking a Git folder runs `git fetch`. The microphone uses Windows' or your Mac's own dictation. The pictures on this page come from joaoamorim.dev.
+
+**Your computer.** CRAUDE runs `claude`, `git` and tools of your system, gives Claude Code extra instructions only in its own conversations, and keeps usage numbers, names and pasted pictures in `~/.cache/craude`. It installs nothing by itself. [Full privacy policy, and everything it runs and changes](https://joaoamorim.dev/craude/privacidade.html#in-english).

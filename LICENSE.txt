@@ -1,0 +1,45 @@
+LICENÇA DE USO DO CRAUDE
+
+Copyright (c) 2026 molax. Contato: contato@joaoamorim.dev
+
+O CRAUDE é grátis. Você pode:
+- instalar e usar em quantos computadores quiser, também no trabalho;
+- ler o código;
+- compartilhar o link da página oficial.
+
+Sem autorização por escrito, você não pode:
+- vender ou alugar o CRAUDE, inteiro ou em parte;
+- publicar ou distribuir cópias, iguais ou modificadas;
+- apresentar o CRAUDE, ou parte dele, como outro produto ou como seu.
+
+As lojas em que nós publicamos o CRAUDE podem guardar, exibir e distribuir as cópias que enviamos a elas.
+
+O CRAUDE é entregue como está, sem garantia. Até onde a lei permite, não respondemos por danos causados pelo uso. Nada aqui tira direitos que a lei garante a você.
+
+Partes feitas por outros têm as próprias licenças, que valem para elas. Quando vêm no pacote, estão em casa/editor/LICENSE e casa/editor/ThirdPartyNotices.txt.
+
+Projeto independente, não é feito pela Anthropic.
+
+----------------------------------------------------------------------
+
+CRAUDE LICENSE (translation; if the two differ, the Portuguese text above prevails)
+
+Copyright (c) 2026 molax. Contact: contato@joaoamorim.dev
+
+CRAUDE is free of charge. You may:
+- install and use it on any number of computers, also at work;
+- read the code;
+- share the link to the official page.
+
+Without written permission, you may not:
+- sell or rent CRAUDE, in whole or in part;
+- publish or distribute copies, modified or not;
+- present CRAUDE, or any part of it, as another product or as your own.
+
+The stores where we publish CRAUDE may store, display and distribute the copies we submit to them.
+
+CRAUDE is provided "as is", without warranty of any kind. To the extent permitted by law, we are not liable for damages arising from its use. Nothing here removes rights the law gives you.
+
+Parts made by others are under their own licenses, which prevail for those parts. When they come in the package, see casa/editor/LICENSE and casa/editor/ThirdPartyNotices.txt.
+
+Independent project, not made by Anthropic.

@@ -1,0 +1,334 @@
+{
+  "name": "craude",
+  "displayName": "CRAUDE",
+  "description": "O primo econômico do Claude: token diet medida, limite à vista e tela em português no VS Code. Feito por João Amorim, dev sênior, 14+ anos. Grátis. Independent, not made by Anthropic. Sends us nothing; your text goes to Anthropic (also in background) and to Google/OpenAI if you use their tools.",
+  "author": {
+    "name": "João Amorim",
+    "url": "https://joaoamorim.dev"
+  },
+  "homepage": "https://joaoamorim.dev",
+  "publisher": "molax",
+  "version": "1.35.1",
+  "icon": "media/icone.png",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "pricing": "Free",
+  "galleryBanner": {
+    "color": "#202020",
+    "theme": "dark"
+  },
+  "bugs": {
+    "email": "contato@joaoamorim.dev",
+    "url": "https://github.com/Molax/craudeee/issues"
+  },
+  "qna": false,
+  "keywords": [
+    "claude code",
+    "ia",
+    "ai",
+    "inteligência artificial",
+    "chat",
+    "conversa",
+    "assistente",
+    "assistant",
+    "agente",
+    "agent",
+    "programar com ia",
+    "português",
+    "portuguese",
+    "pt-br",
+    "brasil",
+    "limite de uso",
+    "usage",
+    "voz",
+    "wsl"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "O painel funciona. O Claude só abre depois que você confiar na pasta."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "O Claude precisa de uma pasta que esteja no computador."
+    }
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onWebviewPanel:craude.conversa",
+    "onWebviewPanel:craude.painelSolto"
+  ],
+  "scripts": {
+    "vscode:uninstall": "node ./lib/tirada.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "craude.nova",
+        "title": "Nova conversa",
+        "category": "CRAUDE",
+        "icon": "$(add)"
+      },
+      {
+        "command": "craude.entrar",
+        "title": "Entrar de novo em uma conta",
+        "category": "CRAUDE",
+        "icon": "$(key)"
+      },
+      {
+        "command": "craude.proxima",
+        "title": "Ir para a conversa que espera você",
+        "category": "CRAUDE"
+      },
+      {
+        "command": "craude.assinatura",
+        "title": "Adicionar assinatura",
+        "category": "CRAUDE"
+      },
+      {
+        "command": "craude.compacto",
+        "title": "Ligar ou desligar o painel compacto",
+        "category": "CRAUDE"
+      },
+      {
+        "command": "craude.daltonico",
+        "title": "Ligar ou desligar as cores para daltônicos",
+        "category": "CRAUDE"
+      },
+      {
+        "command": "craude.soltar",
+        "title": "Soltar o painel em uma janela só dele",
+        "category": "CRAUDE",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "craude.voltar",
+        "title": "Voltar para a lateral",
+        "category": "CRAUDE",
+        "icon": "$(layout-sidebar-left)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "craude",
+          "title": "CRAUDE",
+          "icon": "media/icone.svg"
+        }
+      ]
+    },
+    "views": {
+      "craude": [
+        {
+          "type": "webview",
+          "id": "craude.painel",
+          "name": "Painel",
+          "icon": "media/icone.svg"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [],
+      "view/title": [
+        {
+          "command": "craude.nova",
+          "when": "view == craude.painel",
+          "group": "navigation@1"
+        },
+        {
+          "command": "craude.entrar",
+          "when": "view == craude.painel",
+          "group": "navigation@2"
+        },
+        {
+          "command": "craude.soltar",
+          "when": "view == craude.painel",
+          "group": "navigation@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "craude.voltar",
+          "when": "activeWebviewPanelId == craude.painelSolto",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "craude.nova",
+        "key": "alt+n",
+        "mac": "ctrl+alt+n",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "craude.proxima",
+        "key": "alt+p",
+        "mac": "ctrl+alt+p",
+        "when": "!terminalFocus"
+      },
+      {
+        "key": "ctrl+c",
+        "command": "workbench.action.terminal.clearSelection",
+        "when": "config.craude.ctrlCOnlyCopies && terminalFocus && craude.terminalClaude && !terminalTextSelected && !terminalTextSelectedInFocused"
+      },
+      {
+        "key": "ctrl+`",
+        "command": "workbench.action.terminal.new",
+        "when": "craude.soNossos && !terminalFocus && !view.terminal.visible"
+      },
+      {
+        "key": "ctrl+j",
+        "mac": "cmd+j",
+        "command": "workbench.action.terminal.new",
+        "when": "craude.soNossos && !panelVisible"
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.editor.tabSizing": "shrink",
+      "workbench.editor.wrapTabs": true,
+      "workbench.editor.tabActionReserveSpace": false
+    },
+    "configuration": {
+      "title": "CRAUDE",
+      "properties": {
+        "craude.ctrlCOnlyCopies": {
+          "type": "boolean",
+          "default": true,
+          "description": "No terminal do Claude, Ctrl+C só copia e nunca para o trabalho. Para parar, use Parar ou Esc."
+        },
+        "craude.shortAnswers": {
+          "type": "boolean",
+          "default": true,
+          "description": "O Claude responde curto e em palavras simples, só o que você precisa saber. Peça detalhes quando quiser mais. Vale para conversas abertas a partir de agora."
+        },
+        "craude.liveTitles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Dá a cada conversa um nome curto que diz o que ela está fazendo agora. Renova no máximo a cada 10 minutos, só enquanto ela trabalha, com o Haiku da própria conta. Cada nome gasta de mil a dois mil tokens do Haiku, menos de um centavo."
+        },
+        "craude.liveTitlesExclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine",
+          "description": "Pastas em que o nome automático, o Gemini e o Codex não são usados."
+        },
+        "craude.saveTokens": {
+          "type": "boolean",
+          "default": true,
+          "description": "O Claude lê arquivo grande por partes, não despeja pastas inteiras na conversa, guarda em um arquivo a saída comprida de um comando e recebe menor a imagem gigante que você cola. Quando precisa do arquivo todo, ele lê. Os ajudantes não herdam o esforço que você escolhe para a conversa. Vale para conversas abertas a partir de agora."
+        },
+        "craude.notices": {
+          "type": "string",
+          "enum": [
+            "all",
+            "questions",
+            "off"
+          ],
+          "enumDescriptions": [
+            "Quando terminar e quando precisar de você",
+            "Só quando precisar de você",
+            "Nenhum aviso"
+          ],
+          "default": "all",
+          "description": "Avisar quando um Claude termina ou espera a sua resposta. Nunca avisa da conversa que você está olhando."
+        },
+        "craude.readLimits": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostrar o limite da conta, quando o próprio Claude informa. Não gasta tokens nem usa a internet."
+        },
+        "craude.configDirs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine",
+          "description": "Pastas de contas fora do padrão. As pastas ~/.claude e ~/.claude-* são achadas sozinhas."
+        },
+        "craude.accountColors": {
+          "type": "object",
+          "default": {},
+          "scope": "machine",
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "azul",
+              "roxo",
+              "agua",
+              "rosa",
+              "laranja",
+              "dourado",
+              "verde",
+              "vermelho"
+            ]
+          },
+          "description": "Cor de cada conta. O nome é o final da pasta: para ~/.claude-trabalho, use trabalho. Sem escolha, cada conta ganha uma cor sozinha."
+        },
+        "craude.claudePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Caminho do programa claude, se ele não for achado sozinho."
+        },
+        "craude.environment": {
+          "type": "object",
+          "default": {},
+          "scope": "machine",
+          "description": "Variáveis de ambiente das conversas abertas pelo CRAUDE."
+        },
+        "craude.externalCollector": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine",
+          "description": "Avançado: comando que gera os números no lugar do medidor do CRAUDE."
+        },
+        "craude.externalStop": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine",
+          "description": "Avançado: comando que para um ajudante de outro computador (o número dele vai como última palavra). Vazio: eles ficam sem o X de cancelar."
+        },
+        "craude.hiddenModels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine",
+          "description": "Modelos que não aparecem na lista. Vale a família (haiku) ou o nome completo."
+        },
+        "craude.dataDir": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Avançado: pasta dos números. Vazio usa ~/.cache/craude."
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Molax/craudeee.git"
+  }
+}
