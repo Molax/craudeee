@@ -1111,6 +1111,7 @@ document.addEventListener('click', async e => {
   if (b.dataset.tira) { anexos.splice(Number(b.dataset.tira), 1); fechaLupa(); $('txt').focus(); return bandeja() }
   if (b.dataset.op) {
     b.closest('.quer').classList.add('foi')
+    if (b.dataset.id === perg.id) pergAcabou()
     return vs.postMessage({ tipo: 'responde', id: b.dataset.id, op: b.dataset.op, txt: motivo(b.dataset.op) })
   }
   if ('terminal' in b.dataset) return vs.postMessage({ tipo: 'terminal' })

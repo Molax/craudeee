@@ -8,7 +8,7 @@
   },
   "homepage": "https://joaoamorim.dev",
   "publisher": "molax",
-  "version": "1.40.0",
+  "version": "1.41.0",
   "icon": "media/icone.png",
   "license": "SEE LICENSE IN LICENSE.txt",
   "pricing": "Free",
@@ -329,6 +329,22 @@
           "default": "",
           "scope": "machine",
           "description": "Avançado: pasta dos números. Vazio usa ~/.cache/craude."
+        },
+        "craude.freeMemory": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "always",
+            "never"
+          ],
+          "enumDescriptions": [
+            "Perguntar quando faltar",
+            "Devolver sempre que faltar",
+            "Nunca"
+          ],
+          "default": "ask",
+          "scope": "application",
+          "description": "No Windows com WSL: quando falta memória no Windows, devolve a que o Linux ocupa só com arquivos que já leu. Nada é fechado nem perdido. Para isso roda um comando como administrador do Linux (wsl.exe -u root)."
         }
       }
     }

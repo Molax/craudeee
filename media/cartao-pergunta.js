@@ -60,9 +60,13 @@ naoFoi.setAttribute('role', 'status')
 document.getElementById('form').before(naoFoi)
 const avisaCaixa = t => { naoFoi.textContent = t }
 
+function pergAcabou() {
+  if (guarda.perg && !guarda.perg.foi) salva({ perg: { ...guarda.perg, foi: true } })
+}
 let pergVez = ''
 addEventListener('message', ({ data: m }) => {
   if (!m.info) return
+  if (['busy', 'idle'].includes(m.info.status)) pergAcabou()
   const p = m.info.status === 'waiting' && (m.info.pede || { tipo: 'nada' })
   const k = p ? p.id || p.tipo : ''
   if (k === pergVez) return

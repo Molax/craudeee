@@ -241,20 +241,20 @@ svg .cheia { fill: currentColor; stroke: none; }
 #dica.fria { color: var(--texto); }
 #dica button { padding: 0; background: none; color: var(--link); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-:is(#menu, #menutopo) { width: min(360px, calc(100% - 48px)); max-height: min(440px, 70vh); overflow-y: auto; padding: 6px; }
+:is(#menu, #menutopo, #rt-op) { width: min(360px, calc(100% - 48px)); max-height: min(440px, 70vh); overflow-y: auto; padding: 6px; }
 #menutopo { top: calc(100% + 4px); right: 24px; } @media (min-width: 521px) { #menutopo.esq { right: auto; left: min(var(--x), 100% - 24px - min(360px, 100% - 48px)); } }
 #menu { bottom: 100%; left: 24px; }
 #pe .meio { position: relative; }
 #menu.dir { left: auto; right: 24px; }
-:is(#menu, #menutopo) h2 { margin: 0; padding: 8px 10px 6px; font-size: var(--fm); font-weight: 600; color: var(--fraco); }
-:is(#menu, #menutopo) button { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; width: 100%; padding: 7px 10px; background: none; color: var(--texto); text-align: left; white-space: normal; }
-:is(#menu, #menutopo) button:hover, :is(#menu, #menutopo) button:focus-visible { background: var(--toque); outline: 0; }
-:is(#menu, #menutopo) button small { grid-column: 1 / -1; font-size: var(--fm); line-height: 1.4; color: var(--fraco); }
-:is(#menu, #menutopo) button em { grid-row: 1; grid-column: 2; font-style: normal; font-size: var(--fm); color: var(--fraco); }
-:is(#menu, #menutopo) button[aria-checked="true"] :is(small, em) { color: color-mix(in srgb, var(--texto) 90%, var(--fundo)); }
-:is(#menu, #menutopo) button[aria-checked="true"] { background: color-mix(in srgb, var(--azul) 20%, transparent); }
-:is(#menu, #menutopo) hr { margin: 6px 10px; }
-:is(#menu, #menutopo) p { margin: 0; padding: 6px 10px 8px; font-size: var(--fm); color: var(--fraco); }
+:is(#menu, #menutopo, #rt-op) h2 { margin: 0; padding: 8px 10px 6px; font-size: var(--fm); font-weight: 600; color: var(--fraco); }
+:is(#menu, #menutopo, #rt-op) button { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; width: 100%; padding: 7px 10px; background: none; color: var(--texto); text-align: left; white-space: normal; }
+:is(#menu, #menutopo, #rt-op) button:hover, :is(#menu, #menutopo, #rt-op) button:focus-visible { background: var(--toque); outline: 0; }
+:is(#menu, #menutopo, #rt-op) button small { grid-column: 1 / -1; font-size: var(--fm); line-height: 1.4; color: var(--fraco); }
+:is(#menu, #menutopo, #rt-op) button em { grid-row: 1; grid-column: 2; font-style: normal; font-size: var(--fm); color: var(--fraco); }
+:is(#menu, #menutopo, #rt-op) button[aria-checked="true"] :is(small, em) { color: color-mix(in srgb, var(--texto) 90%, var(--fundo)); }
+:is(#menu, #menutopo, #rt-op) button[aria-checked="true"] { background: color-mix(in srgb, var(--azul) 20%, transparent); }
+:is(#menu, #menutopo, #rt-op) hr { margin: 6px 10px; }
+:is(#menu, #menutopo, #rt-op) p { margin: 0; padding: 6px 10px 8px; font-size: var(--fm); color: var(--fraco); }
 body.vscode-high-contrast .folha, body.vscode-high-contrast-light .folha { border-color: var(--vscode-contrastBorder); }
 
 @media (max-width: 520px) {
@@ -381,8 +381,9 @@ body:is(.vscode-high-contrast, .vscode-high-contrast-light) #digita button[aria-
 
 #retoma { display: flex; flex-direction: column; bottom: 100%; left: 24px; width: min(620px, calc(100% - 48px)); height: min(520px, 66vh); padding: 6px; }
 #retoma > div:first-child { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 6px 10px; } #retoma label { font-weight: 600; } #retoma > p { flex: none; margin: 0; padding: 6px 10px; font-size: var(--fm); color: var(--fraco); } #retoma > p:empty { display: none; }
-#rt-so[aria-pressed="true"] { background: color-mix(in srgb, var(--azul) 24%, transparent); color: var(--texto); }
-#rt-q { flex: none; margin: 0 4px 6px; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--texto) 22%, transparent); border-radius: 6px; background: var(--fundo); color: var(--texto); font: inherit; line-height: 20px; } #rt-q::placeholder { color: var(--fraco); } #rt-q:focus { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+:is(#rt-so[aria-pressed="true"], #rt-mais.tem) { background: color-mix(in srgb, var(--azul) 24%, transparent); color: var(--texto); }
+#rt-b { position: relative; flex: none; display: flex; gap: 6px; margin: 0 4px 6px; } #rt-op { top: calc(100% + 4px); right: 0; width: min(300px, 100%); max-height: min(380px, 48vh); }
+#rt-q { flex: 1; min-width: 0; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--texto) 22%, transparent); border-radius: 6px; background: var(--fundo); color: var(--texto); font: inherit; line-height: 20px; } #rt-q::placeholder { color: var(--fraco); } #rt-q:focus { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
 #rt-l { flex: 1; min-height: 0; overflow-y: auto; scroll-padding: 6px; } #rt-l h2, #rt-l p { margin: 0; padding: 6px 10px; font-size: var(--fm); font-weight: 600; color: var(--fraco); } #rt-l p { font-weight: 400; }
 #rt-l [role="option"] { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 6px 10px; background: none; color: var(--texto); text-align: left; } #rt-l [role="option"]:hover { background: var(--toque); }
 #rt-l [role="option"] > :is(span, small) { overflow: hidden; text-overflow: ellipsis; } #rt-l :is(em, small) { font-size: var(--fm); font-style: normal; color: var(--fraco); } #rt-l small { grid-column: 1 / -1; }

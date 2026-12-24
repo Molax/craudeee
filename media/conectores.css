@@ -35,4 +35,4 @@
 .vai { padding: 0 8px; color: var(--fraco); font-size: var(--pq); } .vai b { color: var(--texto); }
 .espera { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 32px; color: var(--fraco); }
 
-@media (max-width: 262px) { .dentro li { grid-template-columns: 18px minmax(0, 1fr); } .dentro li > button { grid-column: 2; justify-self: start; margin-top: 4px; } .con h2 > span { overflow: visible; white-space: normal; line-height: 1.2; } .con h2 > span b { overflow-wrap: anywhere; } }
+@media (max-width: 262px) { .dentro li { grid-template-columns: 18px minmax(0, 1fr); } .dentro li > button { grid-column: 2; justify-self: start; margin-top: 4px; } .con h2 > span { overflow: visible; white-space: normal; line-height: 1.2; min-width: min-content; } }

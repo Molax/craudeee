@@ -226,8 +226,10 @@ const fechavel = a => !a.oficial && a.entry !== 'claude-vscode' && !a.onde
 const fechar = (a, ativo) => (fechavel(a) ? `<button class="corta fecha" data-fecha="${esc(a.sid)}" data-conta="${esc(a.conta.id)}" data-k="q${esc(a.sid)}" title="Fechar${ativo ? '. Ela continua até terminar' : ' esta conversa'}" aria-label="Fechar a conversa ${esc(a.nome)}">${XIS}</button>` : '')
 const ramo = (x, ir) => `<span ${ir}${comX(x) ? ' class="comx"' : ''} title="${esc(x.nome)}. ${x.onde ? `Roda na ${esc(x.onde)}. ` : ''}${x.x && x.x.st === 'passo' ? 'Vai parar no próximo passo dele' : x.x && x.x.diz ? esc(x.x.diz) : gasta(x) ? 'Gasto no último minuto' : 'O gasto aparece quando ele fecha uma resposta'}"><span>${esc(x.nome)}</span>${x.onde ? `<small>${esc(x.onde)}</small>` : ''}${x.x && x.x.st ? `<b class="diz-x ${x.x.st}">${DITO[x.x.st] || ''}</b>` : gasta(x) ? `<b class="num">${k(gasta(x))}</b>` : ''}${botaoX(x)}</span>`
 const onde = (a, projeto) => (a.sid === eu.sid ? 'aqui' : a.pasta && a.pasta !== projeto ? a.pasta : '')
+const visto = new Map()
 function cartoes(c, serve) {
   const filhos = c.agentes.filter(a => a.tipo !== 'conversa')
+  for (const a of c.agentes) if (a.tipo === 'conversa' && !visto.has(a.sid)) visto.set(a.sid, visto.size)
   return c.agentes
     .filter(a => a.tipo === 'conversa' && serve(a.nome, a.pasta, a.conta.nome))
     .map(a => {
@@ -235,7 +237,7 @@ function cartoes(c, serve) {
       return { a, aj, min: gasta(a) + aj.reduce((t, x) => t + gasta(x), 0), ativo: a.roda || aj.length + a.cinzas > 0 }
     })
     .map(x => ({ ...x, pede: x.a.espera || (!x.a.roda && x.a.sinal === 'pede'), fim: !x.ativo && x.a.sinal === 'pronta' }))
-    .sort((x, y) => y.pede - x.pede || y.ativo - x.ativo || (y.a.sid === eu.sid) - (x.a.sid === eu.sid) || y.min - x.min)
+    .sort((x, y) => y.pede - x.pede || y.ativo - x.ativo || (y.a.sid === eu.sid) - (x.a.sid === eu.sid) || visto.get(x.a.sid) - visto.get(y.a.sid))
     .map(({ a, aj, min, ativo, pede: chama, fim }) => {
       const o = a.conta, conta = placa({ ...o, cor: o.cor || o.tom })
       const pct = a.ctx != null && a.teto ? Math.round((a.ctx / a.teto) * 100) : 0
@@ -375,7 +377,8 @@ function anota() {
   const lugar = { busca, ultimas: vendoUltimas, arruma: arrumando, rolado, ...(eu.conectores && eu.conectores.novo ? { conector: rascunho } : {}) }
   if (JSON.stringify(lugar) === anotado) return
   anotado = JSON.stringify(lugar)
-  vs.setState(lugar)
+  const { url, ...resto } = lugar.conector || {}
+  vs.setState(lugar.conector ? { ...lugar, conector: resto } : lugar)
   vs.postMessage({ tipo: 'lugar', lugar })
 }
 const anotaLogo = () => (clearTimeout(anotando), (anotando = setTimeout(anota, 200)))
@@ -566,7 +569,9 @@ function corta(id) {
   vs.postMessage({ tipo: 'corta', id })
 }
 function fecha(sid, conta) {
-  for (const c of Object.values((ultimo.estado || {}).contas || {})) c.agentes = c.agentes.filter(a => a.sid !== sid || a.tipo !== 'conversa' || a.roda || a.espera || c.agentes.some(f => f.tipo !== 'conversa' && (f.tipo === 'robo' ? f.dono : f.sid) === sid))
+  const l = [...raiz.querySelectorAll('.cartao')].map(e => e.dataset.k), i = l.indexOf('g' + sid), contas = Object.values((ultimo.estado || {}).contas || {})
+  for (const c of contas) c.agentes = c.agentes.filter(a => a.sid !== sid || a.tipo !== 'conversa' || a.roda || a.espera || c.agentes.some(f => f.tipo !== 'conversa' && (f.tipo === 'robo' ? f.dono : f.sid) === sid))
+  if (!contas.some(c => c.agentes.some(a => a.sid === sid && a.tipo === 'conversa'))) vaiPara = l[i + 1] || l[i - 1] || 'nova'
   apertado = false
   desenha()
   vs.postMessage({ tipo: 'fecha', sid, conta })
@@ -581,7 +586,7 @@ function clique(ev) {
   if (folha && folha.contains(b)) fechaOpcoes(true), b.dataset.tira && (vaiPara = 'f' + b.dataset.tira)
   if (conecta) return vs.postMessage({ tipo: 'conectores', faz: 'abre', conta: conecta })
   if (b.dataset.corta) return corta(b.dataset.corta)
-  if (b.dataset.fecha) return fecha(b.dataset.fecha, b.dataset.conta)
+  if (b.dataset.fecha) return ev.detail > 1 ? undefined : fecha(b.dataset.fecha, b.dataset.conta)
   if (b.dataset.tira || b.dataset.volta) return tira(b.dataset.tira || b.dataset.volta, !!b.dataset.tira)
   if ('edita' in b.dataset) return (arrumando = !arrumando), (apertado = false), doTopo(), desenha()
   if ('busca' in b.dataset) return procura(busca == null)

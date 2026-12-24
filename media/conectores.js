@@ -39,7 +39,10 @@ function conector(c) {
     return `<p>${c.host ? `Fala com <b>${esc(c.host)}</b>` : 'Roda neste computador'}</p>${EXPLICA[c.st] ? `<p>${c.st === 'falhou' && !c.host ? 'O programa dele não abriu.' : EXPLICA[c.st]}</p>` : ''}${c.st === 'falhou' && c.porque ? `<p class="cru">O Claude disse: ${esc(c.porque)}</p>` : ''}${!c.meu && c.st === 'bom' ? '<p>Este não é só seu. Na tela do Claude, escolha o conector e depois “Disable”.</p>' : ''}${c.indo ? '' : `<div class="acoes">${acoes.filter(Boolean).join('')}</div>`}`
   })
 }
-const desligado = c => linhaCon(c.nome, c.nome, ['', 'Desligado', bot('liga', 'Ligar', c.nome)], deCon(c), c, () => `<p>Fala com <b>${esc(c.host)}</b></p><p>Ao ligar, ele pode pedir seu login de novo.</p><div class="acoes">${bot('esquece', 'Tirar da lista', c.nome)}</div>`)
+function desligado(c) {
+  const chave = c.nome + '\n' + c.de
+  return linhaCon(chave, c.nome, ['', 'Desligado', bot('liga', 'Ligar', chave)], deCon(c), c, () => `<p>Fala com <b>${esc(c.host)}</b></p><p>Ao ligar, ele pode pedir seu login de novo.</p><div class="acoes">${bot('esquece', 'Tirar da lista', chave)}</div>`)
+}
 
 function kitCon(x) {
   const passos = x.passos || [], conta = passos.filter(p => !p.opcional), feitos = conta.filter(p => p.feito).length, tudo = feitos === conta.length
@@ -113,7 +116,7 @@ raiz.addEventListener('click', ev => {
   if (faz === 'entra') vendoCon = nome
   focaCon = { abre: 'con-fecha-', fecha: 'conectores', novo: 'con-url', desiste: 'con-novo-' }[faz]
   if (faz === 'ver-terminal') {
-    const c = eu.conectores.lista.find(x => x.nome === nome)
+    const c = (eu.conectores.lista || []).find(x => x.nome === nome)
     return c ? manda({ faz: c.indo, nome }) : manda({ faz: 'kit', id: nome.slice(1) })
   }
   manda({ faz, nome, id: b.dataset.id, passo: b.dataset.passo })

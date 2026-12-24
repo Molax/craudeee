@@ -1,5 +1,19 @@
 # Novidades
 
+## 1.41.0 · 24 de dezembro de 2026
+
+- **Devolve memória ao Windows.** No WSL, o Linux segura memória com arquivos que já leu. Quando o Windows fica com pouca, o CRAUDE pergunta e devolve. No nosso computador, de 0,7 a 2,2 GB em menos de um minuto, sem fechar nada.
+- **Não pesa mais com o tempo.** Cada **Atualizar agora** deixava a versão antiga na memória da janela. Daqui em diante, ela sai.
+- **Sem pausas.** A procura pelo Codex e pelo Gemini parava o VS Code por até 0,4 segundo, a cada 5 minutos, no Windows com WSL. Não para mais.
+- **Fechou, encerrou.** O X vale também para a conversa que está com o terminal escondido. Se ela continuar, um aviso diz onde, com o botão **Encerrar**.
+- **A lista não troca de lugar embaixo do mouse.** Cada conversa fica onde estava, e dois cliques no X fecham uma só.
+- **Mensagem na fila não some calada.** Depois de recarregar a janela, o aviso do que ficou sem enviar aparece sempre.
+- **`/resume` melhor de usar.** A lista diz que ainda está procurando, não pula enquanto você lê e abre a conversa na conta e na pasta certas. Em **Mais opções**: esconder as que não abrem mais, mais antigas primeiro, só de uma conta e repetir a última busca.
+- **Pasta deixada de fora fica de fora.** No Windows, a pasta escolhida em `craude.liveTitlesExclude` só valia se escrita com a mesma letra maiúscula ou minúscula do editor. Agora vale sempre.
+- **Conectores mais cuidadosos.** Chave escrita no endereço é recusada, e o CRAUDE pergunta antes de desligar o que ele não saberia ligar de volta igual.
+- **O programa sem VS Code.** Uma instalação interrompida não trava mais as próximas. No Windows, o do WSL ganhou ícone próprio, "CRAUDE (WSL)", e os dois podem conviver.
+- **A janela do programa baixa 85 MB a menos.** O navegador que a desenha trazia da internet listas e modelos de IA que ela nunca usa. Não traz mais.
+
 ## 1.40.0 · 24 de dezembro de 2026
 
 - **Fechou, sumiu.** Conversa fechada sai da lista na hora, também depois de recarregar a janela.

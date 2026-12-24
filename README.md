@@ -4,13 +4,13 @@
 
 **[Instalar pela loja do VS Code](https://marketplace.visualstudio.com/items?itemName=molax.craude)** · [baixar o pacote (.vsix)](https://github.com/Molax/craudeee/releases/latest/download/craude.vsix)
 
-![O painel com as contas e as conversas, ao lado de uma conversa com os passos e a resposta](https://joaoamorim.dev/craude/loja-1.webp?v=1.40.0)
+![O painel com as contas e as conversas, ao lado de uma conversa com os passos e a resposta](https://joaoamorim.dev/craude/loja-1.webp?v=1.41.0)
 
 Uma tela fácil de ler, em português, para o Claude Code dentro do VS Code. Quem trabalha continua sendo o primo famoso; o CRAUDE segura a carteira. É grátis e independente: **não é feito pela Anthropic**. [In English](#in-english)
 
 ## Token diet: a conta do primo
 
-![A notinha com 36% e 62% ao lado da conversa, onde você escolhe até onde ela cresce](https://joaoamorim.dev/craude/loja-2.webp?v=1.40.0)
+![A notinha com 36% e 62% ao lado da conversa, onde você escolhe até onde ela cresce](https://joaoamorim.dev/craude/loja-2.webp?v=1.41.0)
 
 | De onde vem | Quanto | Como medimos |
 |---|---|---|
@@ -24,13 +24,13 @@ As porcentagens não se somam: o primo é econômico, não é mágico.
 
 ## O limite em cima da mesa
 
-![O painel com o limite da semana e o das 5 horas](https://joaoamorim.dev/craude/loja-3.webp?v=1.40.0)
+![O painel com o limite da semana e o das 5 horas](https://joaoamorim.dev/craude/loja-3.webp?v=1.41.0)
 
 Quanto você já usou, quando volta a zero e se dá até lá: do Claude e, se você assina, do Codex e do Antigravity. Acabou no meio? A conversa diz a hora e quase sempre continua sozinha; quando não, um botão deixa isso marcado.
 
 ## Agilidade: mande e vá passar um café
 
-![Uma permissão que virou botão, uma mensagem na fila e os quatro atalhos](https://joaoamorim.dev/craude/loja-4.webp?v=1.40.0)
+![Uma permissão que virou botão, uma mensagem na fila e os quatro atalhos](https://joaoamorim.dev/craude/loja-4.webp?v=1.41.0)
 
 - Cada passo em palavras simples, e a resposta já desenhada: tabela, foto, página, o que mudou.
 - Permissão e pergunta viram botão. Mensagem nova entra na fila.
@@ -73,6 +73,7 @@ Precisa do VS Code 1.90 e do [Claude Code](https://code.claude.com/docs/pt/setup
 - **O que fica na gaveta.** Publicar página no claude.ai, `/loop` e vários agentes de uma vez só entram quando você pede: aparece o botão **Pegar e continuar**. Quer tudo sempre ligado? Desligue `craude.saveTokens`.
 - **Codex e Antigravity.** Clique em **Adicionar assinatura** e escolha: o primo instala, se faltar, abre o login e põe o limite no painel. Daí em diante eles ajudam o Claude. Nos três pontos da linha de cada um você pausa, escolhe até quanto da cota eles usam ou tira do painel. No Windows sem WSL, isso vale para as conversas novas: feche as que já estavam abertas.
 - **Conectores.** No botão **Conectores** do painel você liga o Claude ao Notion, ao Sentry, ao HubSpot e a outros serviços, sem digitar comando. O login é no site de cada um, e o que o Claude busca lá passa pela conversa. Para quem trabalha com ServiceNow há um kit que instala as ferramentas oficiais, passo a passo.
+- **Memória no WSL.** O Linux do Windows segura memória com arquivos que já leu e só devolve quando o computador descansa. Quando o Windows fica com pouca, o CRAUDE pergunta se pode devolver, e daí em diante cuida disso sozinho. Nada é fechado. Para desligar: `craude.freeMemory`.
 - **Privacidade.** Para nós não vem nada, e ele não usa, não copia nem envia a chave do seu login. [O que vai para quem, e quando](https://joaoamorim.dev/craude/privacidade.html).
 
 ## In English
@@ -83,4 +84,4 @@ CRAUDE is a free screen, in Brazilian Portuguese, for the Claude Code already on
 
 **Your data.** We receive nothing: no telemetry, no account with us. What you write and what Claude reads go to Anthropic through your own Claude Code. In the background, at most every 10 minutes, the conversation's titles and a summary of your last requests and steps also go there, to give it a name (`craude.liveTitles` turns it off), and your login is checked. If Google Antigravity or OpenAI Codex is installed, CRAUDE asks it for your quota, and Claude may send it audio, video, picture requests, questions, or the project's code to search or review (the three dots on its line pause it, cap its share or remove it; on Windows without WSL, only for new conversations). Picking a Git folder runs `git fetch`. The microphone uses Windows' or your Mac's own dictation: on Windows, CRAUDE presses Win+H for you. The pictures on this page come from joaoamorim.dev.
 
-**Your computer.** CRAUDE runs `claude`, `git` and tools of your system, gives Claude Code extra instructions only in its own conversations, and keeps usage numbers, names, account e-mails and pasted pictures in `~/.cache/craude`. Messages waiting to be sent, and the permission requests of about the last day, stay in VS Code's own storage. It installs nothing by itself: **Adicionar assinatura** runs OpenAI's or Google's own installer only after you click **Instalar**, and the ServiceNow kit runs npm and Claude Code's own plugin command, one click per step. **Conectores** adds an MCP server through Claude Code itself: what Claude reads or writes there goes between your computer, that service and Anthropic. [Full privacy policy, and everything it runs and changes](https://joaoamorim.dev/craude/privacidade.html#in-english).
+**Your computer.** CRAUDE runs `claude`, `git` and tools of your system (in WSL, only if you say yes, `wsl.exe -u root` to drop the file cache when Windows runs short of memory), gives Claude Code extra instructions only in its own conversations, and keeps usage numbers, names, account e-mails and pasted pictures in `~/.cache/craude`. Messages waiting to be sent, and the permission requests of about the last day, stay in VS Code's own storage. It installs nothing by itself: **Adicionar assinatura** runs OpenAI's or Google's own installer only after you click **Instalar**, and the ServiceNow kit runs npm and Claude Code's own plugin command, one click per step. **Conectores** adds an MCP server through Claude Code itself: what Claude reads or writes there goes between your computer, that service and Anthropic. [Full privacy policy, and everything it runs and changes](https://joaoamorim.dev/craude/privacidade.html#in-english).
