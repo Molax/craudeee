@@ -1,5 +1,10 @@
 # Novidades
 
+## 1.37.1 · 24 de dezembro de 2026
+
+- **As abas não têm mais emojis.** O ícone da aba mostra o que a conversa está fazendo: um anel gira enquanto o Claude trabalha, um triângulo amarelo diz que ele espera você, uma bolinha verde diz que terminou.
+- O ícone da aba não some mais no tema escuro depois de uma atualização.
+
 ## 1.37.0 · 24 de dezembro de 2026
 
 - **As conversas agora ficam juntas por projeto.** Cada pasta tem o seu título, com a quantidade de conversas, uma seta para recolher e um **+** que abre outra conversa ali mesmo.
