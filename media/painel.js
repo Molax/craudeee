@@ -201,10 +201,7 @@ const DITO = { indo: 'cancelando…', passo: 'vai parar<i> no próximo passo</i>
 const comX = x => !!x.x && (!x.x.st || x.x.st === 'nao')
 const botaoX = x => (comX(x) ? `<button class="corta" data-corta="${esc(x.id)}" data-k="x${esc(x.id)}" title="Cancelar este ajudante" aria-label="Cancelar o ajudante ${esc(x.nome)}">${XIS}</button>` : '')
 const ramo = (x, ir) => `<span ${ir}${comX(x) ? ' class="comx"' : ''} title="${esc(x.nome)}. ${x.onde ? `Roda na ${esc(x.onde)}. ` : ''}${x.x && x.x.st === 'passo' ? 'Vai parar no próximo passo dele' : x.x && x.x.diz ? esc(x.x.diz) : gasta(x) ? 'Gasto no último minuto' : 'O gasto aparece quando ele fecha uma resposta'}"><span>${esc(x.nome)}</span>${x.onde ? `<small>${esc(x.onde)}</small>` : ''}${x.x && x.x.st ? `<b class="diz-x ${x.x.st}">${DITO[x.x.st] || ''}</b>` : gasta(x) ? `<b class="num">${k(gasta(x))}</b>` : ''}${botaoX(x)}</span>`
-function onde(a) {
-  if (a.sid === eu.sid) return 'aqui'
-  return a.pasta && a.pasta !== eu.cwd.split(/[\\/]/).pop() ? a.pasta : ''
-}
+const onde = (a, projeto) => (a.sid === eu.sid ? 'aqui' : a.pasta && a.pasta !== projeto ? a.pasta : '')
 function cartoes(c, serve) {
   const filhos = c.agentes.filter(a => a.tipo !== 'conversa')
   return c.agentes
@@ -215,21 +212,22 @@ function cartoes(c, serve) {
     })
     .sort((x, y) => y.a.espera - x.a.espera || y.ativo - x.ativo || (y.a.sid === eu.sid) - (x.a.sid === eu.sid) || y.min - x.min)
     .map(({ a, aj, min, ativo }) => {
+      const o = a.conta, conta = placa({ ...o, cor: o.cor || o.tom })
       const pct = a.ctx != null && a.teto ? Math.round((a.ctx / a.teto) * 100) : 0
       const cheio = pct < 60 ? '' : nivel(pct, 60, 85)
       const n = aj.length + a.cinzas
-      const lugar = onde(a)
+      const lugar = onde(a, c.projeto(a).nome)
       const faz = a.espera ? 'esperando a sua resposta' : ativo ? 'trabalhando' : 'parada'
       const muitos = aj.length > RAMOS
       const estado = `${a.sid === eu.sid ? ' esta' : ''}${a.espera ? ' pede' : ''}`
       const ir = `data-ir="${esc(a.sid)}" data-conta="${esc(a.conta.id)}"`
       const ramos = some('agentes') ? '' : aj.map(x => ramo(x, ir)).join('')
       const nomes = gosto.compacto && aj.length ? `. Ajudantes: ${aj.slice(0, RAMOS).map(x => esc(x.nome)).join(', ')}${muitos ? ` e mais ${aj.length - RAMOS}` : ''}` : ''
-      const comeco = `<button class="cartao${ativo || a.espera ? '' : ' quieta'}${estado}" ${ir} data-k="g${esc(a.sid)}" title="${a.sid === eu.sid ? 'Na sua frente' : 'Abrir'}: ${esc(a.nome)}${a.pasta ? `, projeto ${esc(a.pasta)}` : ''}${a.conta.cor ? `, conta ${esc(a.conta.nome)}` : ''}. Agora: ${faz}${min ? `, gastando ${k(min)} por minuto` : ''}. Contexto: ${a.ctx == null ? 'começando' : `${k(a.ctx)} de ${k(a.teto || 0)}, ${pct}% cheio`}${nomes}"><i class="ponto ${a.espera ? 'pede' : ativo ? 'on' : ''}"></i><span class="l1"><b class="nome">${esc(a.nome)}</b>${lugar ? `<small>${esc(lugar)}</small>` : ''}`
+      const comeco = `<button class="cartao${ativo || a.espera ? '' : ' quieta'}${estado}" ${ir} data-k="g${esc(a.sid)}" title="${a.sid === eu.sid ? 'Na sua frente' : 'Abrir'}: ${esc(a.nome)}${a.pasta ? `, projeto ${esc(a.pasta)}` : ''}, conta ${esc(o.nome)}${o.saiu ? ' (fora do painel)' : ''}. Agora: ${faz}${min ? `, gastando ${k(min)} por minuto` : ''}. Contexto: ${a.ctx == null ? 'começando' : `${k(a.ctx)} de ${k(a.teto || 0)}, ${pct}% cheio`}${nomes}"><i class="ponto ${a.espera ? 'pede' : ativo ? 'on' : ''}"></i><span class="l1"><b class="nome">${esc(a.nome)}</b>${lugar ? `<small>${esc(lugar)}</small>` : ''}`
       const pede = a.espera ? '<span class="resp">responda</span>' : ''
-      if (gosto.compacto) return { html: `${comeco}</span><span class="l2">${n ? agentes(n) : ''}${pede}<b class="num pct ${cheio}">${a.ctx == null ? '–' : `${pct}%${pct >= 85 ? '<span class="cheia"> cheia</span>' : ''}`}</b></span></button>`, conta: a.conta }
-      const html = `${comeco}${a.cinzas || (n && some('agentes')) ? `<span class="num robos" title="${n} ${n1(n, 'ajudante')} desta conversa">${ROBO}${n}</span>` : ''}</span><span class="l2"><span class="num pct"><b>${a.ctx == null ? '–' : k(a.ctx)}</b>${a.ctx != null && a.teto ? `<span class="de"> de ${k(a.teto)}</span>` : ''}</span>${pede}${ativo && min ? `<span class="num">${k(min)}/min</span>` : ''}</span>${a.ctx == null ? '' : `<span class="enche ${cheio}"><i class="regua" style="--p:${Math.min(100, pct)}%"></i><b class="num">${pct}%</b></span>`}</button>${ramos && muitos ? `<div class="rola${estado}"><b>${aj.length} ajudantes</b><div class="arv" tabindex="0" role="group" aria-label="${aj.length} ajudantes desta conversa" data-k="m${esc(a.sid)}">${ramos}</div></div>` : ramos ? `<div class="rola poucos${estado}"><div class="arv">${ramos}</div></div>` : ''}`
-      return { html, conta: a.conta }
+      if (gosto.compacto) return { a, html: `${comeco}${conta}</span><span class="l2">${n ? agentes(n) : ''}${pede}<b class="num pct ${cheio}">${a.ctx == null ? '–' : `${pct}%${pct >= 85 ? '<span class="cheia"> cheia</span>' : ''}`}</b></span></button>` }
+      const html = `${comeco}${a.cinzas || (n && some('agentes')) ? `<span class="num robos" title="${n} ${n1(n, 'ajudante')} desta conversa">${ROBO}${n}</span>` : ''}</span><span class="l2"><span class="num pct"><b>${a.ctx == null ? '–' : k(a.ctx)}</b>${a.ctx != null && a.teto ? `<span class="de"> de ${k(a.teto)}</span>` : ''}</span>${pede}${ativo && min ? `<span class="num">${k(min)}/min</span>` : ''}</span>${a.ctx == null ? `<span class="enche">${conta}</span>` : `<span class="enche ${cheio}">${conta}<i class="regua" style="--p:${Math.min(100, pct)}%"></i><b class="num">${pct}%</b></span>`}</button>${ramos && muitos ? `<div class="rola${estado}"><b>${aj.length} ajudantes</b><div class="arv" tabindex="0" role="group" aria-label="${aj.length} ajudantes desta conversa" data-k="m${esc(a.sid)}">${ramos}</div></div>` : ramos ? `<div class="rola poucos${estado}"><div class="arv">${ramos}</div></div>` : ''}`
+      return { a, html }
     })
 }
 function maisUma() {
@@ -237,19 +235,35 @@ function maisUma() {
     : eu.parou ? [`Continuar o login da ${eu.parou}`, 'Esse login parou no meio. Clique para continuar, ou para dar outro nome'] : ['Adicionar assinatura', 'Mais uma conta do Claude, o Codex ou o Antigravity']
   return `<button class="soma1" data-assina data-k="assina" title="${dica}">${MAIS}<span>${esc(diz)}</span></button>`
 }
-function rotulo(o, n) {
-  const vivo = o.serie[o.serie.length - 1]
-  return `<h3 class="rotulo"${o.saiu ? ' title="Fora do painel. Fica aqui enquanto tiver conversa aberta"' : ''}>${placa(o)}${falas(n)}${vivo ? `<span class="num" title="Gasto da conta no último minuto">${k(vivo)}/min</span>` : ''}</h3>`
+function projetos(agentes) {
+  const l = agentes.filter(a => a.tipo === 'conversa')
+  const dela = a => (a.repo === '?' ? '' : a.repo)
+  const nomes = Object.fromEntries(l.filter(a => dela(a) && a.pasta).map(a => [a.pasta, a.repo]))
+  const nome = a => dela(a) || nomes[a.pasta] || a.pasta || ''
+  const reto = a => String(a.cwd || '').replace(/\\/g, '/').replace(/\/+$/, '')
+  const pastas = {}
+  for (const a of l) if (!dela(a) && !nomes[a.pasta] && a.cwd) (pastas[nome(a)] = pastas[nome(a)] || new Set()).add(reto(a).toLowerCase())
+  return a => {
+    const n = nome(a), p = pastas[n] && pastas[n].size > 1 && a.cwd ? reto(a) : ''
+    return { id: n + (p && '|' + p.toLowerCase()), nome: n, de: p.split('/').slice(-2, -1)[0] || '' }
+  }
+}
+const SETA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg>'
+function rotulo(g, aberto) {
+  const diz = g.nome || 'Sem pasta', la = g.l.find(x => x.a.pasta === g.nome) || g.l[0]
+  return `<h3 class="rotulo"><button class="dobra" data-dobra="${esc(g.id)}" data-k="j${esc(g.id)}" aria-expanded="${aberto}" title="${aberto ? 'Recolher' : 'Mostrar'} ${esc(diz)}: ${g.l.length} ${n1(g.l.length, 'conversa')}">${SETA}<b>${esc(diz)}</b>${g.de ? `<small>${esc(g.de)}</small>` : ''}<span class="num">${g.l.length}</span></button>${g.nome ? `<button class="mais" data-nova data-perto="${esc(la.a.sid)}" data-conta="${esc(la.a.conta.id)}" data-k="n${esc(g.id)}" title="Nova conversa em ${esc(diz)}" aria-label="Nova conversa em ${esc(diz)}">${MAIS}</button>` : ''}</h3>`
 }
 const limpo = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 function lista(c, recentes, agora) {
   const acha = limpo(busca || '')
   const serve = (...t) => limpo(t.join(' ')).includes(acha)
+  c.projeto = projetos(c.agentes)
   const cards = cartoes(c, serve)
-  const html = l => (l.length ? `<div class="delas">${l.map(x => x.html).join('')}</div>` : '')
-  const grupos = c.grupos.length < 2 ? cards.length ? `<div class="grupo" data-k="w"${c.l[0].tom ? ` style="--k:${c.l[0].tom}"` : ''}>${html(cards)}</div>` : '' : c.grupos.map(o => {
-    const dela = cards.filter(x => x.conta === o)
-    return dela.length ? `<div class="grupo" data-k="w${esc(o.id)}"${o.cor ? ` style="--k:${o.cor}"` : ''}>${rotulo(o, dela.length)}${html(dela)}</div>` : ''
+  const por = {}
+  for (const x of cards) { const p = c.projeto(x.a); (por['p' + p.id] = por['p' + p.id] || { ...p, l: [] }).l.push(x) }
+  const grupos = Object.values(por).sort((x, y) => !x.nome - !y.nome || x.nome.localeCompare(y.nome, 'pt', { sensitivity: 'base', numeric: true }) || x.id.localeCompare(y.id)).map(g => {
+    const aberto = !!acha || !(gosto.dobra || []).includes(g.id)
+    return `<div class="grupo" data-k="w${esc(g.id)}">${rotulo(g, aberto)}${aberto ? g.l.map(x => `<div class="delas" style="--k:${x.a.conta.cor || x.a.conta.tom || 'var(--fraco)'}">${x.html}</div>`).join('') : ''}</div>`
   }).join('')
   const achadas = acha ? recentes.filter(x => serve(x.nome, x.pasta, x.conta.nome)).map(x => item(x, agora)).join('') : ''
   const topo = busca == null ? `<h2>${quantas(c, cards.length)}${botaoPasta()}${cards.length + recentes.length ? icone('busca', `Achar uma conversa pelo nome (${/Mac/.test(navigator.platform) ? 'Cmd' : 'Ctrl'}+F)`, 'M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0zM10.3 10.3l3.4 3.4') : ''}${icone('compacto', 'Modo compacto: cabe mais na tela', 'M3 8h10M8 1.8v3.4M6.2 3.6 8 5.4l1.8-1.8M8 14.2v-3.4M6.2 12.4 8 10.6l1.8 1.8', gosto.compacto === true)}${icone('daltonico', 'Cores para daltônicos', 'M1.6 8S3.9 3.9 8 3.9 14.4 8 14.4 8 12.1 12.1 8 12.1 1.6 8 1.6 8zM9.9 8a1.9 1.9 0 1 1-3.8 0 1.9 1.9 0 0 1 3.8 0z', gosto.daltonico === true)}${icone('edita', 'Mudar as contas, a ordem e o que aparece aqui', 'm3 13 .6-2.8 7-7a1.2 1.2 0 0 1 1.7 0l.5.5a1.2 1.2 0 0 1 0 1.7l-7 7z')}${eu.solto ? icone('lado', LADO, 'M2.5 3.5h11v9h-11zM6 3.5v9M12 8H8.4M9.9 6.4 8.3 8l1.6 1.6', undefined, `<span>${LADO}</span>`) : APP ? icone('casa', 'Mais opções', 'M4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM8.5 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM13 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z') : eu.topo ? '' : icone('solta', 'Soltar o painel em uma janela só dele', 'M7 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9M9.5 2.5h4v4M13.5 2.5 7.8 8.2')}</h2>`
@@ -459,12 +473,13 @@ raiz.addEventListener('click', ev => {
   if ('solta' in b.dataset || 'lado' in b.dataset) return anota(), vs.postMessage({ tipo: 'solta' in b.dataset ? 'solta' : 'lado' })
   if ('casa' in b.dataset) return vs.postMessage({ tipo: 'casa', faz: 'mais' })
   if ('automatica' in b.dataset) return guarda({ ordem: undefined })
+  if (b.dataset.dobra != null) return guarda({ dobra: (gosto.dobra || []).includes(b.dataset.dobra) ? gosto.dobra.filter(p => p !== b.dataset.dobra) : [b.dataset.dobra, ...(gosto.dobra || [])] })
   if (b.dataset.peca) return guarda({ some: some(b.dataset.peca) ? gosto.some.filter(p => p !== b.dataset.peca) : [...(gosto.some || []), b.dataset.peca] })
   if ('ultimas' in b.dataset) return ultimas(!vendoUltimas)
   if (vendoUltimas && b.dataset.ir) ultimas(false)
   if (busca != null && b.dataset.ir) procura(false)
   if ('pasta' in b.dataset) vs.postMessage({ tipo: 'pasta' })
-  else if ('nova' in b.dataset) vs.postMessage({ tipo: 'nova', conta: b.dataset.conta })
+  else if ('nova' in b.dataset) vs.postMessage({ tipo: 'nova', conta: b.dataset.conta, ...(b.dataset.perto ? { perto: b.dataset.perto } : {}) })
   else if ('atualiza' in b.dataset) vs.postMessage({ tipo: 'atualiza' })
   else if (b.dataset.troca) vs.postMessage({ tipo: 'troca', conta: b.dataset.troca })
   else if (b.dataset.desfaz) vs.postMessage({ tipo: 'desfaz', pasta: b.dataset.desfaz })

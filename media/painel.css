@@ -91,8 +91,10 @@ h2 > .onde { flex: 0 99999 auto; display: flex; align-items: center; gap: 4px; m
 .busca { height: 24px; margin-left: -8px; padding: 0 7px; border: 1px solid var(--vscode-input-border, var(--linha)); border-radius: 6px; background: var(--vscode-input-background, transparent); color: var(--vscode-input-foreground, var(--texto)); font: inherit; } .busca::placeholder { color: var(--fraco); }
 .cartoes { display: flex; flex-direction: column; gap: 5px; min-height: 0; margin-right: -8px; padding-right: 8px; overflow: hidden auto; scrollbar-width: thin; scroll-padding-top: 24px; } .cartoes > .fraco { padding: 0 8px; }
 .grupo { flex: none; display: flex; flex-direction: column; gap: 5px; } .grupo:not(:last-child) { margin-bottom: 6px; }
-.rotulo { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; margin: 0; padding: 1px 8px 1px 0; background: var(--caixa); color: var(--fraco); font-size: var(--pq); font-weight: 400; white-space: nowrap; } .rotulo .num { margin-left: auto; color: var(--link); font-weight: 600; }
-.delas { flex: none; overflow: hidden; border-left: 3px solid var(--kf); border-radius: 7px; background: color-mix(in srgb, var(--texto) 5%, transparent); } .delas > .cartao:not(:first-child) { border-top: 1px solid var(--caixa); }
+.rotulo { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; margin: 0; padding: 1px 2px 1px 0; background: var(--caixa); color: var(--fraco); font-size: var(--pq); font-weight: 400; white-space: nowrap; } 
+.dobra { flex: 0 1 auto; display: flex; align-items: center; gap: 6px; min-width: 0; height: 24px; padding: 0 4px 0 0; border-radius: 5px; } .dobra svg { flex: none; } .dobra[aria-expanded=false] svg { transform: rotate(-90deg); } .dobra b { overflow: hidden; color: var(--texto); font-size: var(--f); font-weight: 600; text-overflow: ellipsis; } .dobra small { overflow: hidden; font-size: var(--pq); text-overflow: ellipsis; } .dobra .num { flex: none; }
+.rotulo .mais { flex: none; padding: 0; background: none; display: grid; place-items: center; width: 24px; height: 24px; margin-left: auto; border-radius: 5px; color: var(--fraco); } .rotulo button:hover { background: var(--sob); color: var(--texto); }
+.delas { flex: none; overflow: hidden; border-left: 3px solid var(--kf); border-radius: 7px; background: color-mix(in srgb, var(--texto) 5%, transparent); }
 .esta { background: color-mix(in srgb, var(--azul) 15%, transparent); box-shadow: inset 0 0 0 1.5px var(--azul); }
 .cartao.esta:has(+ .rola.esta) { box-shadow: inset 1.5px 0 var(--azul), inset -1.5px 0 var(--azul), inset 0 1.5px var(--azul); }
 .rola.esta { box-shadow: inset 1.5px 0 var(--azul), inset -1.5px 0 var(--azul), inset 0 -1.5px var(--azul); }
@@ -103,7 +105,8 @@ h2 > .onde { flex: 0 99999 auto; display: flex; align-items: center; gap: 4px; m
 .nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cartao .nome { flex: 0 1 auto; color: var(--texto); font-size: var(--f); font-weight: 600; } .cartao.quieta .nome { font-weight: 400; }
 :is(.l1, .item) small { flex: none; max-width: 45%; margin-right: auto; overflow: hidden; color: var(--fraco); font-size: var(--pq); text-overflow: ellipsis; white-space: nowrap; }
 .resp { color: var(--alerta); font-weight: 600; } .pct b { color: var(--c, var(--texto)); font-weight: 600; }
-.enche { grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 2.6em; gap: 8px; align-items: center; margin-top: -2px; font-size: var(--pq); line-height: 1; } .enche .regua { height: 4px; } .enche b { color: var(--c, var(--fraco)); font-weight: 600; text-align: right; }
+.cartao .selo { min-width: 0; height: 15px; padding: 0 5px; border-radius: 4px; font-size: calc(var(--f) * .74); line-height: 15px; } .enche .selo { min-width: min(100%, calc(var(--n, 5) * .62em + 10px)); } .compacto .l1 > .selo { margin-left: auto; }
+.enche { grid-column: 2 / -1; display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr) 2.6em; gap: 8px; align-items: center; margin-top: -2px; font-size: var(--pq); line-height: 1; } .enche .regua { height: 4px; } .enche b { color: var(--c, var(--fraco)); font-weight: 600; text-align: right; }
 .ponto { width: 8px; height: 8px; border: 1.5px solid var(--fraco); border-radius: 50%; }
 .ponto.on { border: 0; background: var(--bom); }
 .robos { display: inline-flex; align-items: center; gap: 3px; } .robo { flex: none; width: 14px; height: 14px; stroke: none; } .robo .olho { fill: var(--fundo); } .robo .boca { stroke: var(--fundo); stroke-width: 1.2; }
@@ -165,7 +168,8 @@ h2 > .onde { flex: 0 99999 auto; display: flex; align-items: center; gap: 4px; m
 .compacto .meio { gap: 1px; } .compacto .meio > .regua { height: 3px; } .compacto .diz em { display: none; }
 .compacto .cartao { grid-template-columns: 8px minmax(0, 1fr) auto; min-height: 22px; padding-block: 0; } 
 .compacto .l2 { grid-column: auto; } .compacto .l2 .pct { min-width: 0; color: var(--c, var(--texto)); } .compacto .l1 small { max-width: 34%; }
-@media (max-width: 270px) { .compacto .meio:has(.regua, .soma):has(.diz) { grid-area: 2 / 1 / auto / 4; padding-bottom: 3px; } .cheia { display: none; } }
+@media (max-width: 270px) { .compacto .meio:has(.regua, .soma):has(.diz) { grid-area: 2 / 1 / auto / 4; padding-bottom: 3px; } }
+@media (max-width: 340px) { .cheia { display: none; } }
 @media (max-width: 230px) { .compacto .conta > .meio:not(:has(.diz)) { visibility: hidden; } }
 
 @media (min-width: 560px) { .solto main { zoom: 1.15; } }

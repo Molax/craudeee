@@ -1,5 +1,10 @@
 # Novidades
 
+## 1.37.0 · 24 de dezembro de 2026
+
+- **As conversas agora ficam juntas por projeto.** Cada pasta tem o seu título, com a quantidade de conversas, uma seta para recolher e um **+** que abre outra conversa ali mesmo.
+- **Cada conversa mostra de qual conta é**, sempre, em uma etiqueta colorida ao lado da barra.
+
 ## 1.36.1 · 24 de dezembro de 2026
 
 - **O limite do Codex no painel ficou certo.** Ele podia ficar horas parado, porque o CRAUDE não percebia as chamadas do próprio Claude ao Codex. Agora atualiza uns 2 minutos depois de cada uso.

@@ -4,13 +4,13 @@
 
 **[Instalar pela loja do VS Code](https://marketplace.visualstudio.com/items?itemName=molax.craude)** · [baixar o pacote (.vsix)](https://github.com/Molax/craudeee/releases/latest/download/craude.vsix)
 
-![O painel com as contas e as conversas, ao lado de uma conversa com os passos e a resposta](https://joaoamorim.dev/craude/loja-1.webp?v=1.36.1)
+![O painel com as contas e as conversas, ao lado de uma conversa com os passos e a resposta](https://joaoamorim.dev/craude/loja-1.webp?v=1.37.0)
 
 Uma tela fácil de ler, em português, para o Claude Code dentro do VS Code. Quem trabalha continua sendo o primo famoso; o CRAUDE segura a carteira. É grátis e independente: **não é feito pela Anthropic**. [In English](#in-english)
 
 ## Token diet: a conta do primo
 
-![A notinha com 36% e 62% ao lado da conversa, onde você escolhe até onde ela cresce](https://joaoamorim.dev/craude/loja-2.webp?v=1.36.1)
+![A notinha com 36% e 62% ao lado da conversa, onde você escolhe até onde ela cresce](https://joaoamorim.dev/craude/loja-2.webp?v=1.37.0)
 
 | De onde vem | Quanto | Como medimos |
 |---|---|---|
@@ -24,13 +24,13 @@ As porcentagens não se somam: o primo é econômico, não é mágico.
 
 ## O limite em cima da mesa
 
-![O painel com o limite da semana e o das 5 horas](https://joaoamorim.dev/craude/loja-3.webp?v=1.36.1)
+![O painel com o limite da semana e o das 5 horas](https://joaoamorim.dev/craude/loja-3.webp?v=1.37.0)
 
 Quanto você já usou, quando volta a zero e se dá até lá: do Claude e, se você assina, do Codex e do Antigravity. Acabou no meio? A conversa diz a hora e quase sempre continua sozinha; quando não, um botão deixa isso marcado.
 
 ## Agilidade: mande e vá passar um café
 
-![Uma permissão que virou botão, uma mensagem na fila e os quatro atalhos](https://joaoamorim.dev/craude/loja-4.webp?v=1.36.1)
+![Uma permissão que virou botão, uma mensagem na fila e os quatro atalhos](https://joaoamorim.dev/craude/loja-4.webp?v=1.37.0)
 
 - Cada passo em palavras simples, e a resposta já desenhada: tabela, foto, página, o que mudou.
 - Permissão e pergunta viram botão. Mensagem nova entra na fila.
