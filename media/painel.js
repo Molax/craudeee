@@ -561,7 +561,7 @@ raiz.addEventListener('keydown', ev => {
   ;[l[i], l[i + n]] = [l[i + n], l[i]]
   guarda({ ordem: l })
 })
-for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, () => setTimeout(() => (apertado = false), 0))
+for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, () => setTimeout(() => apertado && ((apertado = false), desenha()), 0))
 function corta(id) {
   for (const c of Object.values((ultimo.estado || {}).contas || {})) for (const a of c.agentes) if (a.id === id) a.x = { st: 'indo' }
   apertado = false

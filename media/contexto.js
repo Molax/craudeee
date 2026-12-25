@@ -21,7 +21,7 @@ function menuContexto() {
   volume = { l, maior, n: at, foi: at }
   return `<h2>Até onde esta conversa cresce</h2><div class="vol" style="--n:${l.length}"><p><output></output><button type="button" data-padrao="${g.padrao || ''}"></button></p>
 <div class="pista"><span aria-hidden="true">${l.map((n, i) => `<i style="--h:${Math.round(18 + (82 * i) / (l.length - 1))}%"></i>`).join('')}</span><b></b><input type="range" min="0" max="${l.length - 1}" value="${Math.max(0, l.indexOf(at))}" aria-label="Até onde esta conversa cresce"></div>
-<p class="pontas"><span>${mil(l[0])}</span><span>${maior > 200000 ? '1M' : mil(maior)}</span></p><small></small></div>${g.ctx ? '<hr>' + resumir : ''}${info.status === 'busy' ? '<p>Muda quando ele terminar o que faz agora.</p>' : ''}`
+<p class="pontas"><span>${mil(l[0])}</span><span>${maior > 200000 ? '1M' : mil(maior)}</span></p><small></small></div>${g.ctx ? '<hr>' + resumir : ''}${['busy', 'shell'].includes(info.status) ? `<p>Vale na hora, sem parar o trabalho.${info.nuvem ? ' As suas conversas na nuvem passam a usar esse tamanho também.' : ''}</p>` : ''}`
 }
 function pintaVolume() {
   const v = $('menu').querySelector('.vol')

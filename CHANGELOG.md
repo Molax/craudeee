@@ -1,5 +1,12 @@
 # Novidades
 
+## 1.42.0 · 25 de dezembro de 2026
+
+- **O tamanho da conversa muda na hora.** Você escolhe até onde ela cresce e vale já, mesmo com o Claude trabalhando ou com ajudantes ao fundo. Antes a troca esperava tudo terminar, e em tarefa longa isso nunca chegava. Nada para, e as outras conversas da conta ficam como estavam.
+- **A barra só mostra o que está valendo.** Ela podia dizer 450k com a conversa ainda se resumindo em 367k.
+- **O tamanho econômico chegou a mais gente.** Conversa nova se resume em 250k se você não escolheu outro número. Quem tinha um ajuste antigo do Claude escrito como "0" ficava de fora sem saber.
+- **Devolve mais memória ao Windows.** No WSL, volta também a memória picada em pedaços pequenos, que o Linux soltava e o Windows nunca recebia. E um aviso sem resposta não faz mais o CRAUDE parar de olhar.
+
 ## 1.41.0 · 24 de dezembro de 2026
 
 - **Devolve memória ao Windows.** No WSL, o Linux segura memória com arquivos que já leu. Quando o Windows fica com pouca, o CRAUDE pergunta e devolve. No nosso computador, de 0,7 a 2,2 GB em menos de um minuto, sem fechar nada.
