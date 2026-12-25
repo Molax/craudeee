@@ -260,7 +260,7 @@
     calado = false
     olha()
   }, true)
-  const convite = globalThis.convite = () => { t.placeholder = planoNaTela() ? 'Escreva o que mudar no plano' : info.pede && info.pede.motivo ? 'Se não permitir, escreva aqui o motivo' : 'Escreva para o Claude' + (innerWidth < 520 ? '' : '  ·  / comandos  ·  @ arquivos') }
+  const convite = globalThis.convite = () => { t.placeholder = planoNaTela() ? 'Escreva o que mudar no plano' : info.pede && info.pede.motivo ? 'Se não permitir, escreva aqui o motivo' : `Escreva para o ${info.deepseek ? 'DeepSeek' : 'Claude'}` + (innerWidth < 520 ? '' : '  ·  / comandos  ·  @ arquivos') }
   addEventListener('resize', convite)
   convite()
 })()

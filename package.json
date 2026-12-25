@@ -8,7 +8,7 @@
   },
   "homepage": "https://joaoamorim.dev",
   "publisher": "molax",
-  "version": "1.42.0",
+  "version": "1.46.0",
   "icon": "media/icone.png",
   "license": "SEE LICENSE IN LICENSE.txt",
   "pricing": "Free",
@@ -221,7 +221,7 @@
         "craude.liveTitles": {
           "type": "boolean",
           "default": true,
-          "description": "Dá a cada conversa um nome curto que diz o que ela está fazendo agora. Renova no máximo a cada 10 minutos, só enquanto ela trabalha, com o Haiku da própria conta. Cada nome gasta de mil a dois mil tokens do Haiku, menos de um centavo."
+          "description": "Dá a cada conversa um nome curto: o assunto dela inteira e, depois, a parte em que ela está. Só confere de novo quando você pede algo novo, no máximo a cada 20 minutos depois dos primeiros pedidos, com o Sonnet da própria conta. Cada nome gasta cerca de 2 mil tokens, até uns 5 centavos."
         },
         "craude.liveTitlesExclude": {
           "type": "array",
@@ -255,7 +255,7 @@
         "craude.readLimits": {
           "type": "boolean",
           "default": true,
-          "description": "Mostrar o limite da conta, quando o próprio Claude informa. Não gasta tokens nem usa a internet."
+          "description": "Mostrar o limite da conta, quando o próprio Claude informa. Não gasta tokens nem usa a internet. Com uma conta do DeepSeek, o saldo é perguntado ao DeepSeek, e o dólar do dia ao Banco Central."
         },
         "craude.configDirs": {
           "type": "array",

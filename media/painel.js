@@ -44,14 +44,15 @@ function veredito(c, r, geral) {
   const l = c.limite
   const varias = geral.l.length > 1
   const na = varias ? c.nome + ' ' : ''
+  if (c.saldo && c.saldo.fim) return ['grave', `${na}${c.saldo.fim}`, 'veja nos três pontos dela']
   if (l && l.pct >= 100) return ['grave', 'Limite cheio', `${na}volta ${hora(l.zera)}`]
   if (l && l.fora) return ['alerta', 'Conta bloqueada', 'confira o plano e o e-mail dela']
   if (c.cinco && c.cinco.pct >= 100) return ['grave', 'Limite de 5 horas cheio', `${na}volta ${hora(c.cinco.zera)}`]
   const passo = r == null || some('ritmo') ? '' : `Ritmo ${r.toFixed(1).replace('.', ',')}x`
   if (l && c.previsao.agora.acaba) return [r >= 1.1 ? nivel(r, 1.1, 1.4) : 'alerta', passo || 'Acaba antes de zerar', `${na}acaba ${hora(c.previsao.agora.acaba)}`]
-  if (r >= 1.1) return [nivel(r, 1.1, 1.4), passo || 'Acaba antes de zerar', COMPLETA && !some('todas') && daoConta(geral.l).length > 1 ? '' : 'nesse ritmo acaba antes de zerar']
+  if (r >= 1.1) return [nivel(r, 1.1, 1.4), passo || 'Acaba antes de zerar', COMPLETA && !some('todas') && somam(geral.l).length > 1 ? '' : 'nesse ritmo acaba antes de zerar']
   if (!geral.min && !geral.sem_registro && !geral.vps && !geral.agentes.some(a => a.roda)) return ['', 'Nada rodando', '']
-  if (c.semLimite) return ['bom', 'Tudo normal', 'sem limite da semana']
+  if (c.semLimite) return ['bom', 'Tudo normal', c.saldo ? `saldo de ${c.saldo.diz}` : c.chave ? 'pago por uso' : 'sem limite da semana']
   if (!l && c.desligado) return ['', 'Limite não lido', 'a leitura está desligada nas configurações']
   if (!l) return ['', 'Limite não informado', 'o Claude ainda não disse quanto resta']
   return ['bom', passo || 'Tudo normal', 'dura até zerar']
@@ -100,7 +101,8 @@ function dizer(o, so, agora) {
   const q = o.limite
   const fim = (o.previsao && o.previsao.agora.acaba) || 0
   if (semEntrar(o)) return ['', 'sem login']
-  if (o.semLimite) return ['', 'sem limite da semana']
+  if (o.saldo) return [o.saldo.nivel || (o.saldo.fim && 'grave') || '', o.saldo.curto || `saldo<em>, ${o.saldo.gasto}</em>`]
+  if (o.semLimite) return ['', o.chave ? 'pago por uso' : 'sem limite da semana']
   if (!q) return ['', o.desligado ? 'leitura desligada' : 'limite não informado']
   if (q.fora) return ['', 'bloqueada, confira o plano']
   if (q.pct >= 100) return ['grave', `cheia, volta ${quando(q.zera, agora)}`]
@@ -135,12 +137,12 @@ function linha(o, so, agora) {
   const barrada = cls === 'grave' || parada(o)
   const vivo = !so && o.serie[o.serie.length - 1]
   const vai = q && q.zera && o.previsao ? Math.min(100, q.pct + o.previsao.agora.ph * Math.max(0, (q.zera - agora) / 3600)) : 0
-  const dica = `Opções da ${o.nome}. ${vivo ? `Gasta ${k(vivo)} por minuto. ` : ''}${email(o) || o.nome}${q ? `: usou ${por(q.pct)} da semana${q.zera ? ', zera ' + hora(q.zera) : ''}${q.idade_min > 9 ? `. Lido há ${dur(q.idade_min * 60)}` : ''}. A parte clara da barra é até onde vai nesse ritmo${o.id === eu.primeira && !so ? `. Sobram ${por(100 - q.pct)}, que se perdem quando zerar` : ''}${o.cinco ? `. Limite de 5 horas: ${por(o.cinco.pct)}, zera ${hora(o.cinco.zera)}` : ''}` : ''}.`
+  const dica = `Opções da ${o.nome}. ${vivo ? `Gasta ${k(vivo)} por minuto. ` : ''}${o.saldo && o.saldo.dica ? `${o.saldo.dica}. ${o.saldo.gasto[0].toUpperCase() + o.saldo.gasto.slice(1)}` : email(o) || o.nome}${q ? `: usou ${por(q.pct)} da semana${q.zera ? ', zera ' + hora(q.zera) : ''}${q.idade_min > 9 ? `. Lido há ${dur(q.idade_min * 60)}` : ''}. A parte clara da barra é até onde vai nesse ritmo${o.id === eu.primeira && !so ? `. Sobram ${por(100 - q.pct)}, que se perdem quando zerar` : ''}${o.cinco ? `. Limite de 5 horas: ${por(o.cinco.pct)}, zera ${hora(o.cinco.zera)}` : ''}` : ''}.`
   const c5 = q && o.cinco && !barrada ? o.cinco.pct : 0
   const [cor, txt] = barrada || (cls === 'alerta' && c5 < 90) ? [cls, diz]
     : c5 >= 75 && !cinco ? [nivel(c5, 75, 90), `5 horas: ${por(c5)}${mini ? '' : `<em>, zera ${quando(o.cinco.zera, agora)}</em>`}`] : [cls, some('contas') || (mini && q) ? '' : diz]
   const eMail = so || mini || some('emails') || !email(o) ? '' : `<span class="mail">${esc(email(o))}</span>`
-  const miolo = `${placa(so ? { ...o, cor: o.tom || o.cor } : o, 'claude')}<span class="meio">${txt ? `<span class="diz ${cor}">${txt}</span>` : ''}${q ? `<i class="regua" style="--p:${Math.min(100, q.pct)}%;--v:${Math.round(vai)}%"></i>` : ''}</span>${q ? `<b class="num ${aperto(o, agora)}">${por(q.pct)}</b>` : ''}${PONTOS}${cinco ? barra5(cinco, agora) : ''}${eMail}`
+  const miolo = `${placa(so ? { ...o, cor: o.tom || o.cor } : o, o.chave ? '' : 'claude')}<span class="meio">${txt ? `<span class="diz ${cor}">${txt}</span>` : ''}${q ? `<i class="regua" style="--p:${Math.min(100, q.pct)}%;--v:${Math.round(vai)}%"></i>` : ''}</span>${q ? `<b class="num ${aperto(o, agora)}">${por(q.pct)}</b>` : o.saldo && o.saldo.diz && !some('contas') ? `<b class="num saldo ${o.saldo.nivel}">${o.saldo.diz}</b>` : ''}${PONTOS}${cinco ? barra5(cinco, agora) : ''}${eMail}`
   return `<button class="conta" title="${esc(dica)}" ${botao(o.id)}>${miolo}</button>`
 }
 let aberta
@@ -151,14 +153,14 @@ function opcoesDe(id) {
   if (o) {
     if (!g || g.fora) return ''
     const pede = g.velha && ({ fora: 'Entrar com sua conta', quebrado: 'Instalar de novo' }[g.porque] || 'Atualizar')
-    return `<p>${placa(o, id)}<span>${esc(o.sub(g))}</span></p>${pede ? opcao(`data-assina="${id}"`, pede) : ''}${!ajuda(id, g) ? '' : `<button role="menuitemcheckbox" aria-checked="${!pausada(id)}" class="peca" data-pausa="${id}" data-k="oppausa"><span><b>Ajudar o Claude</b><small>${pausada(id) ? 'Pausado: a cota não é gasta' : 'Desligue para guardar a cota'}</small></span><i></i></button>
+    return `<p>${placa(o, id)}<span>${esc(o.sub(g))}</span></p>${pede ? opcao(`data-assina="${id}"`, pede) : opcao(`data-nova data-conta="${id}"`, `Nova conversa no ${o.nome}`, 'Abre na tela dele')}${!ajuda(id, g) ? '' : `<button role="menuitemcheckbox" aria-checked="${!pausada(id)}" class="peca" data-pausa="${id}" data-k="oppausa"><span><b>Ajudar o Claude</b><small>${pausada(id) ? 'Pausado: a cota não é gasta' : 'Desligue para guardar a cota'}</small></span><i></i></button>
 <div class="ate" role="group" aria-label="Usar só até"${pausada(id) ? ' inert' : ''}><b>Usar só até</b><span>${[25, 50, 75, 90].map(n => `<button role="menuitemradio" aria-checked="${n === trava(id)}" data-trava="${id} ${n}" data-k="op${n}">${n}%</button>`).join('')}</span><small>${g.mins === 10080 || id === 'gemini' ? 'Da semana. ' : ''}O resto fica para você.</small></div>`}${opcao(`data-tira="${id}"`, 'Tirar do painel', 'E o Claude não usa mais')}`
   }
   const l = Object.values(((ultimo || {}).estado || {}).contas || {}).filter(x => !x.saiu && (x.soma || x.id === ((ultimo.estado.mapa || {})[eu.cfg])))
   const c = l.find(x => x.id === id)
   if (!c) return ''
   const cheia = c.limite && (c.limite.fora || c.limite.pct >= 100) || c.cinco && c.cinco.pct >= 100
-  return `<p>${placa(c, 'claude')}<span>${esc(email(c))}</span></p>${semEntrar(c) ? opcao(`data-entra="${esc(id)}"`, 'Entrar de novo') : cheia && l.length > 1 ? '' : opcao(`data-nova data-conta="${esc(id)}"`, 'Nova conversa nesta conta')}${opcao(`data-conecta="${esc(id)}"`, 'Conectores', 'Notion, Sentry e outros, nesta conta')}${opcao(`data-troca="${esc(id)}"`, 'Trocar o e-mail', 'Entrar com outra assinatura')}${l.length > 1 ? opcao(`data-tira="${esc(id)}"`, 'Tirar do painel', 'Continua com login, nada é apagado') : ''}`
+  return `<p>${placa(c, c.chave ? '' : 'claude')}<span>${c.saldo && c.saldo.diz ? `Saldo de ${c.saldo.diz}` : c.chave ? 'Pago por uso' : esc(email(c))}</span></p>${semEntrar(c) ? opcao(`data-entra="${esc(id)}"`, 'Entrar de novo') : cheia && l.length > 1 ? '' : opcao(`data-nova data-conta="${esc(id)}"`, 'Nova conversa nesta conta')}${opcao(`data-conecta="${esc(id)}"`, 'Conectores', 'Notion, Sentry e outros, nesta conta')}${opcao(`data-troca="${esc(id)}"`, c.chave ? 'Trocar a chave' : 'Trocar o e-mail', c.chave ? 'Do site do DeepSeek' : 'Entrar com outra assinatura')}${c.chave ? opcao(`data-credito="${esc(id)}"`, 'Colocar crédito', 'No site do DeepSeek') : ''}${l.length > 1 ? opcao(`data-tira="${esc(id)}"`, 'Tirar do painel', 'Continua com login, nada é apagado') : ''}`
 }
 const email = o => (eu.emails || {})[o.id] || o.email || ''
 const doEmail = o => (email(o) ? `<span title="${esc(email(o))}">${esc(email(o))}</span><button data-troca="${esc(o.id)}" data-k="t${esc(o.id)}" title="Entrar com outro e-mail nesta conta" aria-label="Trocar o e-mail de ${esc(o.nome)}">Trocar</button>` : '')
@@ -167,18 +169,23 @@ const junto = (linha, quem) => (quem ? `<div class="dupla">${linha}${quem}</div>
 const contas = (l, agora) => `<section class="contas${l.some(o => o.nome.length > 6) ? ' nomes' : ''}" data-k="contas">${l.map(o => junto(linha(o, l.length < 2, agora), quem(o, l.length < 2))).join('')}${OUTROS.map(o => outro(o, agora)).join('')}${maisUma()}</section>`
 
 const daoConta = l => l.filter(o => o.limite && !parada(o) && !o.semLimite)
+const conta = o => { const v = (gosto.conta || {})[o.id]; return v === undefined ? !OUTROS.includes(o) : v }
+const contando = l => { const x = l.filter(conta); return COMPLETA && x.length ? x : l }
+const cotas = () => naLateral().filter(o => !eu[o.id].velha && eu[o.id].pct >= 0)
+const somam = l => [...daoConta(l.filter(conta)), ...cotas().filter(conta).map(o => ({ id: o.id, nome: o.nome, cor: o.cor, limite: { pct: eu[o.id].pct, zera: eu[o.id].zera } }))]
 function total(contas, agora) {
-  const l = daoConta(contas)
+  const l = somam(contas)
   if (l.length < 2 || !COMPLETA) return ''
   const usou = o => Math.min(100, o.limite.pct)
   const pct = l.reduce((t, o) => t + usou(o), 0) / l.length
   const ph = l.reduce((t, o) => t + ((o.previsao && o.previsao.agora.ph) || 0), 0)
-  const r = ritmo(contas, agora)
-  const acaba = r >= 1.1 && ph ? agora + (((100 - pct) * l.length) / ph) * 3600 : 0
+  const r = ritmo(contando(contas), agora)
+  const resta = l.filter(o => o.previsao).reduce((t, o) => t + 100 - usou(o), 0)
+  const acaba = r >= 1.1 && ph ? agora + (resta / ph) * 3600 : 0
   const diz = !(pct >= 100) && !acaba ? '' : pct >= 100 ? `todas cheias, volta ${quando(Math.min(...l.map(o => o.limite.zera || Infinity)), agora)}` : `acaba ${quando(acaba, agora)}<em> nesse ritmo</em>`
   const cls = pct >= 100 ? 'grave' : acaba ? 'alerta' : ''
-  const dica = `Cada cor é uma conta. Sobram ${100 - Math.round(pct)}%. ${acaba ? 'Nesse ritmo tudo acaba antes de zerar.' : 'Nesse ritmo dura até zerar.'}`
-  return `<div class="todas" title="${esc(dica)}"><b>Todas</b><span class="meio"><i class="soma">${l.map(o => `<i style="--k:${o.cor};width:${usou(o) / l.length}%"><b>${esc(o.nome)}</b></i>`).join('')}</i>${diz ? `<span class="diz ${cls}">${diz}</span>` : ''}</span><b class="num ${cls}">${Math.round(pct)}%</b></div>`
+  const dica = `Cada cor é uma conta${gosto.conta ? ', só as que você escolheu no lápis' : ''}. Sobram ${100 - Math.round(pct)}%. ${acaba ? 'Nesse ritmo tudo acaba antes de zerar.' : 'Nesse ritmo dura até zerar.'}`
+  return `<div class="todas" title="${esc(dica)}"><b>${gosto.conta ? 'Total' : 'Todas'}</b><span class="meio"><i class="soma">${l.map(o => `<i style="--k:${o.cor};width:${usou(o) / l.length}%"><b>${esc(o.nome)}</b></i>`).join('')}</i>${diz ? `<span class="diz ${cls}">${diz}</span>` : ''}</span><b class="num ${cls}">${Math.round(pct)}%</b></div>`
 }
 
 function juntas(c, todas) {
@@ -303,7 +310,7 @@ const PASTA ='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12V4.2c0-.
 const botaoPasta = () => (eu.pasta ? `<button class="onde" data-pasta data-k="pasta" title="As próximas conversas nascem na pasta ${esc(eu.pasta.nome)}. Clique para mudar">${PASTA}<span>${esc(eu.pasta.nome)}</span></button>` : '')
 
 function arruma({ l, fora }) {
-  const so = l.length < 2, aqui = naLateral()
+  const so = l.length < 2, aqui = naLateral(), soma = [...l.filter(o => !o.semLimite), ...cotas()]
   const fixa = (o, botao) => `<div class="fixa">${placa({ ...o, cor: o.cor || o.tom })}${botao}</div>`
   const voltar = o => fixa(o, `<button data-volta="${esc(o.id)}" data-k="f${esc(o.id)}" aria-label="Voltar com ${esc(o.nome)} para o painel">Voltar</button>`)
   const contas = l.map(o => so ? fixa(o, '') : `<div class="pega" role="group" tabindex="0" data-conta="${esc(o.id)}" data-k="o${esc(o.id)}" aria-label="${esc(o.nome)}, use as setas para mudar a ordem" title="Arraste, ou use as setas do teclado"><i class="alca" aria-hidden="true"></i>${placa(o)}${doEmail(o)}${tirar(o, 'f' + o.id)}</div>`)
@@ -311,7 +318,8 @@ function arruma({ l, fora }) {
   const partes = [
     (!so || aqui.length > 0) && [so ? 'Contas' : 'Ordem das contas', `<div class="ordem">${contas.join('')}${aqui.map(o => fixa(o, `<span>${o.sub(eu[o.id])}</span>${tirar(o, 'f' + o.id)}`)).join('')}</div>`, !so && gosto.ordem ? '<button class="pronto" data-automatica data-k="auto" title="Volta a ordem de antes' + (COMPLETA ? ': primeiro a que zera antes' : '') + '">Automática</button>' : ''],
     saidas.length && ['Fora do painel', `<div class="ordem">${saidas.join('')}</div>`, ''],
-    ['O que mostrar aqui', `<div>${PECAS.filter(p => p[0] === 'todas' ? !so : !['agentes', 'emails'].includes(p[0]) || !gosto.compacto).map(([id, nome]) => `<button class="peca" role="switch" aria-checked="${!some(id)}" data-peca="${id}" data-k="p${id}"><span>${(so && { contas: 'Limite da semana', emails: 'E-mail da conta' }[id]) || nome}</span><i></i></button>`).join('')}</div>`, ''],
+    COMPLETA && !some('todas') && soma.length > 1 && ['O que entra no total', `<div>${soma.map(o => `<button class="peca" role="switch" aria-checked="${conta(o)}" data-soma="${esc(o.id)}" data-k="s${esc(o.id)}"><span>${esc(o.nome)}</span><i></i></button>`).join('')}</div>`, ''],
+    ['O que mostrar aqui', `<div>${PECAS.filter(p => p[0] === 'todas' ? soma.length > 1 : !['agentes', 'emails'].includes(p[0]) || !gosto.compacto).map(([id, nome]) => `<button class="peca" role="switch" aria-checked="${!some(id)}" data-peca="${id}" data-k="p${id}"><span>${(so && { contas: 'Limite da semana', emails: 'E-mail da conta' }[id]) || nome}</span><i></i></button>`).join('')}</div>`, ''],
   ].filter(Boolean)
   const app = eu.podeFora ? '<button class="soma1" data-abrefora data-k="abrefora" title="Abre o CRAUDE numa janela própria, sem o VS Code, e cria o atalho"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M7 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9M9.5 2.5h4v4M13.5 2.5 7.8 8.2"/></svg><span>Abrir fora do VS Code</span></button>' : ''
   return `<section class="abertas arruma"><div class="cartoes" data-k="lista">${partes.map(([titulo, corpo, mais], i) => `<h2><span>${titulo}</span>${mais}${i ? '' : '<button class="pronto" data-edita data-k="edita">Pronto</button>'}</h2>${corpo}`).join('')}${app}</div></section>`
@@ -347,7 +355,7 @@ function tela(m) {
   if (folha) return chama(geral) + folha
   const varias = geral.l.length > 1
   raiz.style.setProperty('--n', Math.max(eu.gemini && !eu.gemini.fora ? 6 : 5, ...geral.l.map(o => o.nome.length)))
-  const r = ritmo(COMPLETA ? geral.l : [e.contas[eu.nova] || c], agora)
+  const r = ritmo(COMPLETA ? contando(geral.l) : [e.contas[eu.nova] || c], agora)
   const [cls, titulo, frase] = veredito(e.contas[eu.nova] || c, r, geral)
   const abertas = new Set(geral.agentes.map(a => a.sid))
   const recentes = Object.entries(e.mapa)
@@ -359,7 +367,7 @@ function tela(m) {
   const passo = r == null ? '' : `Ritmo ${r.toFixed(1).replace('.', ',')}x: abaixo de 1x o limite dura até zerar, acima acaba antes.`
   const troca = m.trocando ? `<div class="troca" role="status"><b>Versão nova</b><span>Atualizando…</span></div>` : m.nova ? `<button class="troca" data-atualiza data-k="troca" title="Troca para a versão ${esc(m.nova)} sem recarregar a janela. Nenhuma conversa para"><b>Versão nova pronta</b><span>Atualizar agora</span></button>` : ''
   return `${NOVA}${troca}${agora - e.t > 20 ? `<div class="fraco">Números de ${agora - e.t < 60 ? Math.round(agora - e.t) + ' s' : dur(agora - e.t)} atrás. Atualizando.</div>` : ''}
-<section class="topo">${chama(geral)}${mudou()}${semLogin(geral.l)}<div class="fala ${cls}" title="${esc(`${frase}${frase && passo ? '. ' : ''}${passo}`)}"><b>${titulo}</b><span class="lado">${some('gasto') ? '' : vazao(geral)}</span><span class="frase">${some('contas') ? esc(frase) : ''}</span></div>${varias && !some('todas') ? total(geral.l, agora) : ''}
+<section class="topo">${chama(geral)}${mudou()}${semLogin(geral.l)}<div class="fala ${cls}" title="${esc(`${frase}${frase && passo ? '. ' : ''}${passo}`)}"><b>${titulo}</b><span class="lado">${some('gasto') ? '' : vazao(geral)}</span><span class="frase">${some('contas') ? esc(frase) : ''}</span></div>${!some('todas') ? total(geral.l, agora) : ''}
 ${contas(geral.l, agora)}${avisoSaiu(geral)}</section>
 ${PUXA}${arrumando ? arruma(geral) : lista(geral, recentes, agora)}
 ${recentes.length || conecta ? `<div class="ultimas">${vendoUltimas ? `<div class="lista" role="menu">${recentes.slice(0, 5).map(x => item(x, agora)).join('')}</div>` : ''}${recentes.length ? `<button class="rodape" data-ultimas data-k="ultimas" aria-haspopup="menu" aria-expanded="${vendoUltimas}">Últimas conversas<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 9.5 3.5-3.5 3.5 3.5"/></svg></button>` : ''}${conecta}</div>` : ''}`
@@ -582,6 +590,7 @@ function clique(ev) {
   const { opcoes, pausa, trava: ate, conecta } = b.dataset
   if (opcoes) return (apertado = false), aberta === opcoes ? fechaOpcoes(true) : abreOpcoes(opcoes)
   if (pausa) return guarda({ pausa: pausada(pausa) ? gosto.pausa.filter(x => x !== pausa) : [...(gosto.pausa || []), pausa] })
+  if (b.dataset.soma) return guarda({ conta: { ...gosto.conta, [b.dataset.soma]: b.getAttribute('aria-checked') !== 'true' } })
   if (ate) return guarda({ trava: { ...gosto.trava, [ate.split(' ')[0]]: Number(ate.split(' ')[1]) } })
   if (folha && folha.contains(b)) fechaOpcoes(true), b.dataset.tira && (vaiPara = 'f' + b.dataset.tira)
   if (conecta) return vs.postMessage({ tipo: 'conectores', faz: 'abre', conta: conecta })
@@ -605,6 +614,7 @@ function clique(ev) {
   else if ('nova' in b.dataset) vs.postMessage({ tipo: 'nova', conta: b.dataset.conta, ...(b.dataset.perto ? { perto: b.dataset.perto } : {}) })
   else if ('atualiza' in b.dataset) vs.postMessage({ tipo: 'atualiza' })
   else if (b.dataset.troca) vs.postMessage({ tipo: 'troca', conta: b.dataset.troca })
+  else if (b.dataset.credito) vs.postMessage({ tipo: 'credito' })
   else if (b.dataset.desfaz) vs.postMessage({ tipo: 'desfaz', pasta: b.dataset.desfaz })
   else if (b.dataset.certo) vs.postMessage({ tipo: 'certo', pasta: b.dataset.certo })
   else if (b.dataset.entra) vs.postMessage({ tipo: 'entra', conta: b.dataset.entra })

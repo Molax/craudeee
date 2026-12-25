@@ -486,8 +486,13 @@ function pintaGasto() {
   $('topo').style.setProperty('--k', c.cor || c.tom || 'transparent')
   const p = $('placa'), a = $('aviso'), { cls = '', diz = '', curto = '', frase } = conta(c)
   p.hidden = !(c.cor || c.tom)
-  const q = !c.semLimite && c.limite && !c.limite.fora && c.limite, f = $('cota')
-  f.hidden = !q
+  const q = !c.semLimite && c.limite && !c.limite.fora && c.limite, f = $('cota'), s = c.saldo
+  f.hidden = !q && !s
+  if (s) {
+    f.className = `saldo ${s.nivel || (s.fim && 'grave') || ''}`
+    f.lastElementChild.textContent = s.diz || s.curto
+    f.title = s.dica ? `${s.dica}. ${s.gasto[0].toUpperCase() + s.gasto.slice(1)}.` : 'O DeepSeek recusou a chave desta conta. Troque nos três pontos dela, no painel.'
+  }
   if (q) {
     f.className = c.acaba && q.pct < 85 ? 'alerta' : nivel(q.pct, 60, 85)
     f.style.setProperty('--p', Math.min(100, Math.max(q.pct && 8, q.pct)) + '%')
@@ -558,16 +563,17 @@ function pintaBarra() {
   for (const id of ['modelo', 'modo', 'celular', 'acoes', 'ultra', 'contexto']) $(id).disabled = s === 'fora'
   $('form').classList.toggle('ultra', !!a.ultra)
   $('form').classList.toggle('max', maximo)
+  $('form').classList.toggle('ds', !!info.deepseek)
   aperta()
-  const ligados = [a.ultra && 'ultra', maximo && 'max'].filter(Boolean).join()
+  const ligados = [info.deepseek && 'ds', a.ultra && 'ultra', maximo && 'max'].filter(Boolean).join()
   if (guarda.fechou && guarda.fechou !== ligados) salva({ fechou: '' })
-  const avisa = !(gasto && gasto.calado) && guarda.fechou !== ligados
+  const aberto = guarda.fechou !== ligados, avisa = aberto && !(gasto && gasto.calado)
   const diz = voz.diz()
   $('dica').title = diz ? '' : info.fria ? 'O Claude já esqueceu o que tinha lido. Para continuar aqui ele lê a conversa toda de novo, e isso pesa no limite.' : a.ultra ? 'A Anthropic só diz que gasta bem mais, sem dar número. A faixa vem de testes publicados na internet.' : ''
   const fria = diz || (info.fria && !a.espera ? `Parada há ${info.fria}: a próxima mensagem relê ${mil(info.ctx)}. <button type="button" data-diz="nova">Começar uma nova</button>` : '')
   $('dica').classList.toggle('fria', !!fria)
   if (fria) { if ($('dica').dataset.tem !== fria) $('dica').innerHTML = $('dica').dataset.tem = fria }
-  else delete $('dica').dataset.tem, $('dica').innerHTML = [avisa && a.ultra && `<span class="ultra">Ultracode ${info.semAgentes ? 'gasta mais, sem ajudantes nesta conta' : 'gasta 2 a 4x mais'}</span>`, avisa && maximo && '<span class="max">Máximo gasta bem mais</span>', travou && teto > -1 && `<span>Máximo travado: esta conta vai até ${NIVEIS[teto][1].toLowerCase()}</span>`, !a.espera ? '' : `<span>${n > -1 && a.vai ? NIVEIS[n][1] + ': ' : ''}${['idle', 'abrindo'].includes(s) ? 'trocando…' : s === 'shell' ? 'a troca vale quando terminar o que roda ao fundo' : 'a troca vale assim que ele terminar'}</span>`].filter(Boolean).join('') + (avisa && ligados ? '<button type="button" data-cala="nunca" title="Volta pelo lápis do painel">Não avisar mais</button><button type="button" data-cala="fecha" aria-label="Fechar o aviso" title="Fechar"><svg viewBox="0 0 16 16"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"/></svg></button>' : '')
+  else delete $('dica').dataset.tem, $('dica').innerHTML = [aberto && info.deepseek && '<span class="ds" title="Suas mensagens e os arquivos que ele abre vão para a empresa DeepSeek, que guarda os dados na China. Evite senhas, documentos e dados de clientes.">Cuidado: o DeepSeek é uma IA chinesa, tudo o que ele lê vai para a China</span>', avisa && a.ultra && `<span class="ultra">Ultracode ${info.semAgentes ? 'gasta mais, sem ajudantes nesta conta' : 'gasta 2 a 4x mais'}</span>`, avisa && maximo && '<span class="max">Máximo gasta bem mais</span>', travou && teto > -1 && `<span>Máximo travado: esta conta vai até ${NIVEIS[teto][1].toLowerCase()}</span>`, !a.espera ? '' : `<span>${n > -1 && a.vai ? NIVEIS[n][1] + ': ' : ''}${['idle', 'abrindo'].includes(s) ? 'trocando…' : s === 'shell' ? 'a troca vale quando terminar o que roda ao fundo' : 'a troca vale assim que ele terminar'}</span>`].filter(Boolean).join('') + (avisa && (a.ultra || maximo) ? '<button type="button" data-cala="nunca" title="Volta pelo lápis do painel">Não avisar mais</button>' : '') + (aberto && info.deepseek || avisa && ligados ? '<button type="button" data-cala="fecha" aria-label="Fechar o aviso" title="Fechar"><svg viewBox="0 0 16 16"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"/></svg></button>' : '')
 }
 
 const item = (dado, nome, sobre, lado, certo) => `<button type="button" ${dado}${certo === undefined ? '' : ` role="menuitemradio" aria-checked="${certo}"`}><span>${esc(nome)}</span>${lado ? `<em>${esc(lado)}</em>` : ''}${sobre ? `<small>${esc(sobre)}</small>` : ''}</button>`
@@ -630,8 +636,10 @@ for (const id of Object.keys(MENUS)) $(id).onclick = e => { e.stopPropagation();
 $('dica').addEventListener('click', e => {
   const b = e.target.closest('[data-cala]')
   if (!b) return
-  salva({ fechou: ['ultra', 'max'].filter(x => $('form').classList.contains(x)).join() })
-  if (b.dataset.cala === 'nunca') vs.postMessage({ tipo: 'calaAviso' })
+  const nunca = b.dataset.cala === 'nunca'
+  if (nunca) vs.postMessage({ tipo: 'calaAviso' })
+  if (nunca && info.deepseek && gasto) gasto.calado = true
+  else salva({ fechou: ['ds', 'ultra', 'max'].filter(x => $('form').classList.contains(x)).join() })
   pintaBarra()
   $('txt').focus()
 })

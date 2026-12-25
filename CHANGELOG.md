@@ -1,5 +1,29 @@
 # Novidades
 
+## 1.46.0 · 25 de dezembro de 2026
+
+- **Saldo do DeepSeek em reais.** A linha dele no painel mostra quanto ainda resta e quanto foi gasto hoje, com o dólar do dia do Banco Central. O saldo também aparece no topo da conversa, e avisa quando está acabando.
+- **Colocar crédito** nos três pontos da conta abre a página certa do site deles.
+
+## 1.45.1 · 25 de dezembro de 2026
+
+- **A chave do DeepSeek agora tem resposta.** Se ela estiver errada, a própria caixa diz e continua aberta. Se estiver certa, aparece uma janela dizendo que funcionou, com o botão **Começar uma conversa**. Antes o aviso saía só no canto da tela e passava despercebido.
+- **A conta nova aparece no painel na mesma hora.**
+
+## 1.45.0 · 25 de dezembro de 2026
+
+- **O nome da aba diz o assunto da conversa inteira.** Antes ele mudava a cada detalhe, como "Pergunta sobre o cabo". Agora vem primeiro o assunto e depois a parte em que ela está, como "Loja: cardápio e fotos". Só muda quando o trabalho muda de verdade.
+
+## 1.44.0 · 25 de dezembro de 2026
+
+- **Aviso nas conversas com o DeepSeek.** A caixa de escrever fica com a cor dele, e uma linha lembra que é uma IA chinesa e que tudo o que ele lê vai para a China. Dá para fechar a linha em cada conversa. A cor fica.
+
+## 1.43.0 · 25 de dezembro de 2026
+
+- **DeepSeek como mais uma conta.** Em **Adicionar assinatura**, escolha DeepSeek e cole a chave do site deles. Ele abre conversas como as do Claude, com dois modelos: Flash, rápido e barato, e Pro, mais forte. É pago por uso, e o CRAUDE nunca manda uma conversa para lá sozinho.
+- **Conversa direto no Codex e no Gemini.** Em **Nova conversa**, ou nos três pontos da linha deles. Abre em uma aba, na tela do próprio programa.
+- **Você escolhe o que entra no total.** No lápis do painel, ligue só as cotas que contam para você. As outras continuam na lista.
+
 ## 1.42.0 · 25 de dezembro de 2026
 
 - **O tamanho da conversa muda na hora.** Você escolhe até onde ela cresce e vale já, mesmo com o Claude trabalhando ou com ajudantes ao fundo. Antes a troca esperava tudo terminar, e em tarefa longa isso nunca chegava. Nada para, e as outras conversas da conta ficam como estavam.
