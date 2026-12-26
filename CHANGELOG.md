@@ -1,5 +1,9 @@
 # Novidades
 
+## 1.46.1 · 26 de dezembro de 2026
+
+- **O nome da conversa fala dela inteira.** Ele ainda pendia para os últimos pedidos, como "Farol com cores de alerta". Agora os pedidos antigos contam tanto quanto os novos, e o nome diz para que a conversa serve. Ele é conferido a cada 25 minutos.
+
 ## 1.46.0 · 25 de dezembro de 2026
 
 - **Saldo do DeepSeek em reais.** A linha dele no painel mostra quanto ainda resta e quanto foi gasto hoje, com o dólar do dia do Banco Central. O saldo também aparece no topo da conversa, e avisa quando está acabando.

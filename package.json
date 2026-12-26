@@ -8,7 +8,7 @@
   },
   "homepage": "https://joaoamorim.dev",
   "publisher": "molax",
-  "version": "1.46.0",
+  "version": "1.46.1",
   "icon": "media/icone.png",
   "license": "SEE LICENSE IN LICENSE.txt",
   "pricing": "Free",
@@ -221,7 +221,7 @@
         "craude.liveTitles": {
           "type": "boolean",
           "default": true,
-          "description": "Dá a cada conversa um nome curto: o assunto dela inteira e, depois, a parte em que ela está. Só confere de novo quando você pede algo novo, no máximo a cada 20 minutos depois dos primeiros pedidos, com o Sonnet da própria conta. Cada nome gasta cerca de 2 mil tokens, até uns 5 centavos."
+          "description": "Dá a cada conversa um nome curto: o assunto dela inteira e para que ela serve. Só confere de novo quando você pede algo novo, no máximo a cada 25 minutos, com o Sonnet da própria conta. Cada nome gasta cerca de 2 mil tokens, até uns 5 centavos."
         },
         "craude.liveTitlesExclude": {
           "type": "array",
