@@ -1,5 +1,13 @@
 # Novidades
 
+## 1.47.0 · 27 de dezembro de 2026
+
+- **Quanto a conversa gastou, em reais.** Ao lado do tamanho aparece o gasto até aqui, e no clique ele se divide entre a conversa e os ajudantes. É preço de tabela: no plano mensal você não paga isso.
+- **O que pesa desde o começo.** No mesmo lugar, quanto a conversa já trazia antes do seu primeiro pedido: suas instruções, conectores, habilidades. Se os conectores pesam muito, há um botão para desligar os que você não usa.
+- **O resumo automático espera os ajudantes.** Antes ele podia cair no meio do trabalho deles. Agora espera, até 100 mil tokens a mais. No Windows ainda não. Vale para conversas abertas a partir desta versão.
+- **Claude Code antigo não perde mais a economia.** Ela agora funciona a partir da versão 2.1.284. E quem ainda não tem o Opus 5.6 recebe um aviso com o botão **Atualizar**.
+- **O `/resume` acha pelos dois nomes:** o que o CRAUDE deu e o que o Claude Code mostra.
+
 ## 1.46.1 · 26 de dezembro de 2026
 
 - **O nome da conversa fala dela inteira.** Ele ainda pendia para os últimos pedidos, como "Farol com cores de alerta". Agora os pedidos antigos contam tanto quanto os novos, e o nome diz para que a conversa serve. Ele é conferido a cada 25 minutos.

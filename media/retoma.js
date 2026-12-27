@@ -23,7 +23,7 @@
   }
   function linha1(x, i) {
     const de = x.foi ? (x.pasta ? `a pasta ${x.pasta} não existe mais` : 'não achei a pasta dela') : [x.pasta, x.onde].filter(Boolean).join(' · ')
-    return `<button type="button" role="option" tabindex="-1" id="rt${i}" data-rt="${i}"${x.foi ? ' aria-disabled="true"' : ''} title="${esc([x.nome, x.dica].filter(Boolean).join('\n'))}"><span>${esc(x.nome)}</span><em>${x.aberta ? 'aberta' : quando(x.t)[1]}</em><small>${x.cor ? `<i style="--k:${esc(x.cor)}">${esc(x.letra)}</i>${esc(x.conta)} · ` : ''}${esc(de)}</small></button>`
+    return `<button type="button" role="option" tabindex="-1" id="rt${i}" data-rt="${i}"${x.foi ? ' aria-disabled="true"' : ''} title="${esc([x.nome, x.outro && 'No Claude Code: ' + x.outro, x.dica].filter(Boolean).join('\n'))}"><span>${esc(x.nome)}</span><em>${x.aberta ? 'aberta' : quando(x.t)[1]}</em><small>${x.cor ? `<i style="--k:${esc(x.cor)}">${esc(x.letra)}</i>${esc(x.conta)} · ` : ''}${esc(de)}</small></button>`
   }
   function vazia() {
     if (!dados) return '<p>Buscando as conversas…</p>'

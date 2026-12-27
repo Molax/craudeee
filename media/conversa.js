@@ -481,6 +481,10 @@ function pintaGasto() {
   de.textContent = g.teto ? ` de ${mil(g.teto)}` : ''
   diz1.textContent = mem >= 90 ? 'Quase cheio' : 'Contexto'
   x.title = g.teto ? `Contexto ${por(mem)} cheio. Quando enche, o Claude resume a conversa sozinho.` : ''
+  const v = $('custo'), q1 = g.custo
+  v.hidden = !q1
+  v.textContent = q1 ? q1.total : ''
+  v.title = q1 ? `Gasto até aqui, pelo preço de tabela${q1.ajudantes ? `: conversa ${q1.eu}, ajudantes ${q1.ajudantes}` : ''}. No plano mensal você não paga isso. ${q1.dolar}` : ''
   $('ritmo').hidden = !(g.min >= 1)
   conta1($('ritmo'), g.min, v => mil(v) + '/min')
   $('topo').style.setProperty('--k', c.cor || c.tom || 'transparent')

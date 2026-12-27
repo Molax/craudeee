@@ -189,7 +189,7 @@ svg .cheia { fill: currentColor; stroke: none; }
 .seta { width: 12px; height: 12px; color: var(--fraco); }
 @keyframes respira { 50% { opacity: .35; } }
 .bom { --c: var(--bom); --ct: var(--texto); } .alerta { --c: var(--alerta); --ct: var(--alerta-t); } .grave { --c: var(--grave); --ct: var(--grave-t); }
-#medidas { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto auto; column-gap: 8px; margin: 6px 0 4px; }
+#medidas { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto auto auto; column-gap: 8px; margin: 6px 0 4px; }
 #medida { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-width: 0; height: 26px; padding: 0 6px 0 12px; font-size: var(--fm); color: var(--fraco); white-space: nowrap; cursor: pointer; }
 #medida.grave > :first-child, #medida.cheio > :first-child { color: var(--ct); }
 #medida > i { height: 8px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--texto) 16%, transparent); }
@@ -198,6 +198,7 @@ svg .cheia { fill: currentColor; stroke: none; }
 #contexto:hover, #contexto[aria-expanded="true"] { background: var(--toque); }
 #contexto b { font-weight: 600; color: var(--ct); }
 #contexto small { font-size: var(--fm); color: var(--fraco); }
+#custo { font-variant-numeric: tabular-nums; }
 #ritmo { flex: none; padding-right: 6px; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { #medida > i > i { transition: none; } }
 
@@ -270,7 +271,7 @@ body.vscode-high-contrast .folha, body.vscode-high-contrast-light .folha { borde
   #pasta span, #aviso:has(~ #estado.alerta) { display: none; } #pasta { flex: none; }
 }
 @media (max-width: 460px) {
-  #ritmo { display: none; }
+  :is(#ritmo, #custo) { display: none; }
   #nome { min-width: 1.5em; } #aviso:not([hidden]) ~ #pasta, #pasta:has(~ #estado.alerta) { display: none; }
   #estado:not(.alerta) { flex: none; font-size: 0; } #estado:not(.alerta)::before { margin: 0; }
 }
@@ -456,6 +457,7 @@ body.vscode-high-contrast a.arqv, body.vscode-high-contrast-light a.arqv { text-
 
 .vol { padding: 2px 10px 6px; }
 #menu .vol p { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0; }
+#menu .custo { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin: 0; padding: 6px 10px 0; font-variant-numeric: tabular-nums; } .custo dt { color: var(--fraco); } .custo dd { margin: 0; text-align: right; } .custo :is(dt, dd):nth-of-type(1) { font-weight: 600; color: var(--texto); }
 .vol output { font-size: 1.7em; font-weight: 700; color: var(--texto); font-variant-numeric: tabular-nums; line-height: 1.3; }
 #menu .vol [data-padrao] { width: auto; padding: 2px 6px; margin-right: -6px; font-size: var(--fm); color: var(--link); } #menu .vol [data-padrao]:disabled { background: none; color: var(--fraco); cursor: default; }
 .pista { position: relative; height: 62px; margin-top: 4px; }
