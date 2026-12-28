@@ -40,6 +40,7 @@ function encaixa(antes, dito, depois) {
 const voz = (() => {
   const t = $('txt'), microfone = $('falar'), chave = $('emvoz')
   const Ouvido = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition
+  const doWindows = () => info.fala === 'windows' || (!!info.fala && / CRAUDE$/.test(navigator.userAgent))
   const SOM = chave.innerHTML + '<span>Ouvir</span>', PARE = $('parar').innerHTML + '<span>Parar</span>'
   const POR_MAO = 'Clique na caixa, aperte a tecla Windows + H e fale.'
   const SEM = 'Este navegador não transforma fala em texto agora. ' + (/Windows/.test(navigator.userAgent) ? POR_MAO : 'Veja a internet. Se ela estiver boa, instale o Google Chrome.')
@@ -205,8 +206,8 @@ const voz = (() => {
     cala()
     t.focus()
     if (!info.fala) return (recado = NO_MAC), mudou()
-    recado = info.fala === 'windows' ? (apertou ? 'Solte as teclas e fale. O Windows escreve aqui.' : 'Abrindo a escrita por voz do Windows…') : Ouvido ? 'Se o navegador perguntar, permita o microfone.' : SEM
-    if (info.fala === 'windows') vs.postMessage({ tipo: 'dita' })
+    recado = doWindows() ? (apertou ? 'Solte as teclas e fale. O Windows escreve aqui.' : 'Abrindo a escrita por voz do Windows…') : Ouvido ? 'Se o navegador perguntar, permita o microfone.' : SEM
+    if (doWindows()) vs.postMessage({ tipo: 'dita' })
     else if (Ouvido) escuta()
     mudou()
   }
@@ -248,7 +249,7 @@ const voz = (() => {
   function fala(conversa) {
     quer = !liga()
     vs.postMessage({ tipo: 'voz' })
-    papo = !!(quer && conversa && Ouvido && info.fala !== 'windows')
+    papo = !!(quer && conversa && Ouvido && !doWindows())
     if (quer && conversa && melhor && !microfone.hidden && !microfone.disabled) dita()
     else if (quer) leia(ultima(), true)
     else cala(), larga()

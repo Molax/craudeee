@@ -1,5 +1,9 @@
 # Novidades
 
+## 1.48.1 · 28 de dezembro de 2026
+
+- **O nome da conversa não insiste mais.** Quando a conta não consegue responder, o CRAUDE espera cada vez mais antes de pedir de novo, em vez de repetir o dia todo.
+
 ## 1.47.0 · 27 de dezembro de 2026
 
 - **Quanto a conversa gastou, em reais.** Ao lado do tamanho aparece o gasto até aqui, e no clique ele se divide entre a conversa e os ajudantes. É preço de tabela: no plano mensal você não paga isso.
