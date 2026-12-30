@@ -257,7 +257,7 @@ function cartoes(c, serve) {
       const ir = `data-ir="${esc(a.sid)}" data-conta="${esc(a.conta.id)}"`
       const ramos = some('agentes') ? '' : aj.map(x => ramo(x, ir)).join('')
       const nomes = gosto.compacto && aj.length ? `. Ajudantes: ${aj.slice(0, RAMOS).map(x => esc(x.nome)).join(', ')}${muitos ? ` e mais ${aj.length - RAMOS}` : ''}` : ''
-      const comeco = `<button class="cartao${ativo || chama || fim ? '' : ' quieta'}${estado}" ${ir} data-k="g${esc(a.sid)}" title="${a.sid === eu.sid ? 'Na sua frente' : 'Abrir'}: ${esc(a.nome)}${a.pasta ? `, projeto ${esc(a.pasta)}` : ''}, conta ${esc(o.nome)}${o.saiu ? ' (fora do painel)' : ''}. Agora: ${faz}${min ? `, gastando ${k(min)} por minuto` : ''}. Contexto: ${a.ctx == null ? 'começando' : `${k(a.ctx)} de ${k(a.teto || 0)}, ${pct}% cheio`}${nomes}"><i class="ponto ${chama ? 'pede' : ativo ? 'on' : fim ? 'fim' : ''}"></i><span class="l1"><b class="nome">${esc(a.nome)}</b>${lugar ? `<small>${esc(lugar)}</small>` : ''}`
+      const comeco = `<button class="cartao${ativo || chama || fim ? '' : ' quieta'}${estado}" ${ir} data-k="g${esc(a.sid)}" title="${a.sid === eu.sid ? 'Na sua frente' : 'Abrir'}: ${esc(a.nome)}${a.pasta ? `, projeto ${esc(a.pasta)}` : ''}, conta ${esc(o.nome)}${o.saiu ? ' (fora do painel)' : ''}. Agora: ${faz}${min ? `, gastando ${k(min)} por minuto` : ''}. Contexto: ${a.ctx == null ? 'começando' : `${k(a.ctx)} de ${k(a.teto || 0)}, ${pct}% cheio`}${nomes}"><i class="ponto">${MV.svg(chama ? 'pede' : ativo ? (a.roda && a.acao) || (aj.length + a.cinzas ? 'ajudante' : 'pensa') : fim ? 'pronta' : a.sinal === 'erro' ? 'erro' : 'parada')}</i><span class="l1"><b class="nome">${esc(a.nome)}</b>${lugar ? `<small>${esc(lugar)}</small>` : ''}`
       const pede = chama ? '<span class="resp">responda</span>' : fim ? '<span class="resp fim">terminou</span>' : ''
       if (gosto.compacto) return { a, html: `${comeco}${conta}</span><span class="l2">${n ? agentes(n) : ''}${pede}<b class="num pct ${cheio}">${a.ctx == null ? '–' : `${pct}%${pct >= 85 ? '<span class="cheia"> cheia</span>' : ''}`}</b></span></button>${fechar(a, ativo || a.espera)}` }
       const html = `${comeco}${a.cinzas || (n && some('agentes')) ? `<span class="num robos" title="${n} ${n1(n, 'ajudante')} desta conversa">${ROBO}${n}</span>` : ''}</span><span class="l2"><span class="num pct"><b>${a.ctx == null ? '–' : k(a.ctx)}</b>${a.ctx != null && a.teto ? `<span class="de"> de ${k(a.teto)}</span>` : ''}</span>${pede}${ativo && min ? `<span class="num">${k(min)}/min</span>` : ''}</span>${a.ctx == null ? `<span class="enche">${conta}</span>` : `<span class="enche ${cheio}">${conta}<i class="regua" style="--p:${Math.min(100, pct)}%"></i><b class="num">${pct}%</b></span>`}</button>${ramos && muitos ? `<div class="rola${estado}"><b>${aj.length} ajudantes</b><div class="arv" tabindex="0" role="group" aria-label="${aj.length} ajudantes desta conversa" data-k="m${esc(a.sid)}">${ramos}</div></div>` : ramos ? `<div class="rola poucos${estado}"><div class="arv">${ramos}</div></div>` : ''}${fechar(a, ativo || a.espera)}`
@@ -391,6 +391,7 @@ function anota() {
 }
 const anotaLogo = () => (clearTimeout(anotando), (anotando = setTimeout(anota, 200)))
 
+document.head.append(Object.assign(document.createElement('style'), { textContent: MV.css }))
 let posto = ''
 function desenha() {
   if (!ultimo || apertado) return
@@ -404,6 +405,7 @@ function desenha() {
   document.body.classList.toggle('solto', !!eu.solto || (APP && name === 'solto'))
   if (h === posto) return poeOpcoes()
   raiz.innerHTML = posto = h
+  for (const x of document.getAnimations()) if (/^mv-/.test(x.animationName)) x.startTime = 0 // a lista é refeita sem a animação voltar ao começo
   for (const e of rolam()) if (rolado[chave(e)]) [e.scrollTop, e.scrollLeft] = rolado[chave(e)]
   const vai = vaiPara && raiz.querySelector(`[data-k="${CSS.escape(vaiPara)}"]`)
   if (vai) vaiPara = undefined
