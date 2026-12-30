@@ -48,7 +48,7 @@ main > * { flex: none; min-width: 0; }
 
 .fala { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; padding: 0 8px; }
 .fala::before, .chama::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--fraco)); }
-.chama::before, .ponto.pede { border: 0; border-radius: 0; background: var(--alerta); clip-path: polygon(50% 4%, 100% 96%, 0 96%); }
+.chama::before { border: 0; border-radius: 0; background: var(--alerta); clip-path: polygon(50% 4%, 100% 96%, 0 96%); }
 .fala > b { color: var(--c, var(--texto)); } .fala.bom > b { color: var(--texto); }
 .lado { display: flex; align-items: center; gap: 8px; margin-left: auto; color: var(--fraco); font-size: var(--pq); white-space: nowrap; } .lado b { color: var(--texto); }
 .frase { flex: 1; min-width: min-content; color: var(--fraco); font-size: var(--pq); text-align: right; } .fala.alerta .frase, .fala.grave .frase { color: var(--c); } .frase:empty { display: none; }
@@ -111,8 +111,7 @@ h2 > .onde { flex: 0 99999 auto; display: flex; align-items: center; gap: 4px; m
 .resp { color: var(--alerta); font-weight: 600; } .resp.fim { color: var(--bom); } .pct b { color: var(--c, var(--texto)); font-weight: 600; }
 .cartao .selo { min-width: 0; height: 15px; padding: 0 5px; border-radius: 4px; font-size: calc(var(--f) * .74); line-height: 15px; } .enche .selo { min-width: min(100%, calc(var(--n, 5) * .62em + 10px)); } .compacto .l1 > .selo { margin-left: auto; }
 .enche { grid-column: 2 / -1; display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr) 2.6em; gap: 8px; align-items: center; margin-top: -2px; font-size: var(--pq); line-height: 1; } .enche .regua { height: 4px; } .enche b { color: var(--c, var(--fraco)); font-weight: 600; text-align: right; }
-.ponto { width: 8px; height: 8px; border: 1.5px solid var(--fraco); border-radius: 50%; }
-.ponto.on { border: 0; background: var(--bom); } .ponto.fim { border-color: var(--bom); }
+.ponto { width: 16px; height: 16px; margin: -4px; } .ponto svg { display: block; overflow: visible; }
 .robos { display: inline-flex; align-items: center; gap: 3px; } .robo { flex: none; width: 14px; height: 14px; stroke: none; } .robo .olho { fill: var(--fundo); } .robo .boca { stroke: var(--fundo); stroke-width: 1.2; }
 .arv { grid-column: 2 / -1; color: var(--fraco); font-size: var(--pq); line-height: 18px; }
 .arv > span { position: relative; display: flex; gap: 8px; padding-left: 16px; } .arv > span > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .arv b { font-weight: 600; }

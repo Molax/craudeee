@@ -208,6 +208,7 @@ svg .cheia { fill: currentColor; stroke: none; }
 #form:focus-within { border-color: color-mix(in srgb, var(--vscode-focusBorder) 65%, var(--fundo)); }
 #txt { width: 100%; resize: none; border: 0; outline: 0; padding: 2px 8px; background: none; color: var(--texto); font: inherit; }
 #txt::placeholder { color: var(--fraco); }
+#txt.palpite::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #barra { display: flex; align-items: center; gap: 2px; min-width: 0; }
 #barra > button { background: none; }
 #barra > button:hover, #barra > button[aria-expanded="true"] { background: var(--toque); color: var(--texto); }
