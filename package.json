@@ -218,6 +218,11 @@
           "default": true,
           "description": "O Claude responde curto e em palavras simples, só o que você precisa saber. Peça detalhes quando quiser mais. Vale para conversas abertas a partir de agora."
         },
+        "craude.suggestions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Depois de cada resposta, sugere em cinza a sua próxima mensagem. Tab escreve, nada é enviado sozinho. Gasta um pouco do limite da sua conta."
+        },
         "craude.liveTitles": {
           "type": "boolean",
           "default": true,
